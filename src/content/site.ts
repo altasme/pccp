@@ -46,13 +46,9 @@ export const ANALYTICS = { cloudflareBeaconToken: null as string | null };
 
 export const DEFAULT_LOCALE: Locale = "en";
 
+
 /**
- * Hero background video, supplied by PCCP (zip delivered 2026-12-21: flags, Warsaw, Manila, a handshake).
- * Re-encoded without audio: 1920x1080 for desktop (about 5 MB) and 1280x720 for narrow screens (about 2.6 MB).
- * Licence for the footage should be confirmed by PCCP (HANDOVER section 9). Set to null to show the poster only.
- * To replace: 16:9, no audio, 20 to 40 seconds, loopable, H.264 MP4; keep the file names or edit HERO_VIDEO.
+ * Home hero slideshow, supplied by the client on 2026-12-21 (assets-src/hero). Order is set here; each slide shows for 4 s.
+ * Files: public/assets/hero/slide-N-{900,1672}.webp, produced from assets-src/hero/slide-N.webp.
  */
-export const HERO_VIDEO: { src: string; srcSmall: string; type: string; poster: string; width: number; height: number } | null = {
-  src: "/assets/video/hero-1080.mp4", srcSmall: "/assets/video/hero-720.mp4", type: "video/mp4",
-  poster: "/assets/video/hero-poster-1280.webp", width: 1280, height: 720,
-};
+export const HERO_SLIDES: { base: string; position?: string }[] = [1, 2, 3, 4, 5, 6, 7].map((n) => ({ base: `/assets/hero/slide-${n}` }));

@@ -173,3 +173,20 @@ html.intro .route-end, html.intro .route-dot { animation-delay: 3.6s; }
 html { scrollbar-color: color-mix(in srgb, var(--color-navy) 45%, transparent) transparent; accent-color: var(--color-red); caret-color: var(--color-red); }
 time, .tnum { font-variant-numeric: tabular-nums; }
 
+
+/* Hero slideshow: crossfade plus a slow drift on the shown slide. */
+.slide { opacity: 0; transform: scale(1.08); transition: opacity 1.4s var(--ease-out-expo); will-change: opacity, transform; }
+.slide.is-active { opacity: 1; }
+.slide.is-moving { animation: slide-drift calc(var(--slide-ms) + 1600ms) linear both; }
+.slide.is-moving[data-dir="1"] { animation-name: slide-drift-1; }
+.slide.is-moving[data-dir="2"] { animation-name: slide-drift-2; }
+.slide.is-moving[data-dir="3"] { animation-name: slide-drift-3; }
+@keyframes slide-drift { from { transform: scale(1.12) translate3d(-1.5%, 0, 0); } to { transform: scale(1.02) translate3d(0.5%, -0.5%, 0); } }
+@keyframes slide-drift-1 { from { transform: scale(1.02) translate3d(1%, 0.5%, 0); } to { transform: scale(1.12) translate3d(-1%, -0.5%, 0); } }
+@keyframes slide-drift-2 { from { transform: scale(1.12) translate3d(1.5%, -0.5%, 0); } to { transform: scale(1.03) translate3d(-0.5%, 0.5%, 0); } }
+@keyframes slide-drift-3 { from { transform: scale(1.03) translate3d(-1%, 0.5%, 0); } to { transform: scale(1.12) translate3d(1%, -0.5%, 0); } }
+.slide-bar { transform: scaleX(0); }
+.slide-bar.is-done { transform: scaleX(1); }
+.slide-bar.is-running { animation: slide-bar var(--slide-ms) linear both; }
+@keyframes slide-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; transform: none; } }

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowUpRight } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
-import { HeroVideo } from "../../components/sections/HeroVideo";
+import { HeroSlideshow } from "../../components/sections/HeroSlideshow";
 import { Logo } from "../../components/layout/Logo";
 import { RiseWords } from "../../components/ui/RiseWords";
 import { Still } from "../../components/ui/Still";
@@ -11,7 +11,7 @@ import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { getAbout, getLeadership, getMembership, getNewsList } from "../../content/getContent";
-import { CONTACT, HERO_VIDEO, ORG } from "../../content/site";
+import { CONTACT, HERO_SLIDES, ORG } from "../../content/site";
 import type { Locale, Localized, Leader, MembershipCategory, NewsSummary } from "../../content/types";
 import { contactSubject, mailto } from "../../lib/cta";
 import { formatDate } from "../../lib/format";
@@ -65,7 +65,7 @@ export function Component() {
 
       {/* 1. Hero: footage with film grain, a kinetic headline, a route line between the two capitals, quick links. */}
       <section className="dark-surface relative isolate flex min-h-[min(54rem,calc(100svh-4.5rem))] flex-col overflow-hidden bg-navy-deep text-white">
-        {HERO_VIDEO ? <HeroVideo {...HERO_VIDEO} /> : null}
+        <HeroSlideshow slides={HERO_SLIDES} interval={4000} />
         <div aria-hidden className="absolute inset-0 bg-navy-deep/40" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy-deep/70 to-navy-deep/15" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-navy-deep/90 to-transparent" />
