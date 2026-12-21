@@ -32,9 +32,9 @@ export function HeroVideo({ src, srcSmall, type, poster, width, height }: Props)
 
   return (
     <>
-      <img src={poster} alt="" width={width} height={height} decoding="async" {...{ fetchpriority: "high" }} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={poster} alt="" width={width} height={height} decoding="async" {...{ fetchpriority: "high" }} className="hero-zoom absolute inset-0 h-full w-full object-cover" />
       {allowed && (
-        <video key={small ? "s" : "l"} ref={ref} className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden tabIndex={-1} disablePictureInPicture>
+        <video key={small ? "s" : "l"} ref={ref} className="hero-zoom absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden tabIndex={-1} disablePictureInPicture>
           <source src={small && srcSmall ? srcSmall : src} type={type} />
         </video>
       )}

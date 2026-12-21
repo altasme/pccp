@@ -80,5 +80,10 @@
   "cta": {
     "title": "Budujmy silniejsze relacje biznesowe.",
     "body": "Zachęcamy do zadawania pytań dotyczących możliwości biznesowych, partnerstw i handlu między Polską a Filipinami."
+  },
+  "cities": {
+    "title": "Dwa kraje, jedno partnerstwo.",
+    "poland": "Polska",
+    "philippines": "Filipiny"
   }
 }

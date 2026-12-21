@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <script>document.documentElement.classList.add("js");</script>
+    <script>document.documentElement.classList.add("js");try{if(/^\/(en|pl)\/?$/.test(location.pathname)&&!sessionStorage.getItem("pccp-intro")){document.documentElement.classList.add("intro");sessionStorage.setItem("pccp-intro","1")}}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

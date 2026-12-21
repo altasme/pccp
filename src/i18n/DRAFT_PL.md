@@ -48,6 +48,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `skip` | Skip to main content | Przejdź do treści głównej |
 | `brand.descriptor` | A platform connecting Polish and Filipino entrepreneurs, investors, and institutions. | Platforma łącząca polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje. |
 | `brand.homeLabel` | PCCP, home page | PCCP, strona główna |
+| `brand.seal` | Polish Chamber of Commerce in the Philippines | Polska Izba Handlowa na Filipinach |
 | `nav.home` | Home | Strona główna |
 | `nav.about` | About PCCP | O PCCP |
 | `nav.overview` | Overview | Przegląd |
@@ -127,6 +128,8 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `gallery.title` | Photograph viewer | Przeglądarka zdjęć |
 | `gallery.prev` | Previous photograph | Poprzednie zdjęcie |
 | `gallery.next` | Next photograph | Następne zdjęcie |
+| `video.pause` | Pause background video | Wstrzymaj wideo w tle |
+| `video.play` | Play background video | Odtwórz wideo w tle |
 | `time.local` | Local time | Czas lokalny |
 | `time.warsaw` | Warsaw | Warszawa |
 | `time.manila` | Manila | Manila |
@@ -219,6 +222,9 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `events.cta` | View events and activities | Zobacz wydarzenia i działania |
 | `cta.title` | Let's Build Stronger Business Connections. | Budujmy silniejsze relacje biznesowe. |
 | `cta.body` | Feel free to ask us anything about business opportunities, partnerships, and trade between Poland and the Philippines. | Zachęcamy do zadawania pytań dotyczących możliwości biznesowych, partnerstw i handlu między Polską a Filipinami. |
+| `cities.title` | Two countries, one partnership. | Dwa kraje, jedno partnerstwo. |
+| `cities.poland` | Poland | Polska |
+| `cities.philippines` | The Philippines | Filipiny |
 
 ## membership.json
 

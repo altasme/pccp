@@ -80,5 +80,10 @@
   "cta": {
     "title": "Let's Build Stronger Business Connections.",
     "body": "Feel free to ask us anything about business opportunities, partnerships, and trade between Poland and the Philippines."
+  },
+  "cities": {
+    "title": "Two countries, one partnership.",
+    "poland": "Poland",
+    "philippines": "The Philippines"
   }
 }

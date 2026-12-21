@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { LLink } from "../../lib/locale-context";
 import { Img } from "../ui/Img";
+import { RiseWords } from "../ui/RiseWords";
 
 type Crumb = { label: string; to: string };
 const DEFAULT_IMAGE = "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/03";
@@ -16,12 +17,12 @@ export function PageHero({ title, lede, crumbs = [], children, image }: Props) {
     <section className="dark-surface relative isolate overflow-hidden bg-navy text-white">
       {photo && (
         <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[44%] lg:block">
-          <Img k={photo} alt="" sizes="45vw" eager className="h-full w-full object-cover" />
+          <Img k={photo} alt="" sizes="45vw" eager className="hero-zoom h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/40 to-navy/10" />
         </div>
       )}
       <div aria-hidden className="grain grain-static" />
-      <div className="container-x relative py-14 md:py-20 lg:py-24">
+      <div className="container-x relative py-16 md:py-24 lg:py-32">
         {crumbs.length > 0 && (
           <nav aria-label={t("nav.breadcrumb")} className="mb-8 text-sm text-white/75">
             <ol className="flex flex-wrap items-center gap-2">
@@ -33,7 +34,7 @@ export function PageHero({ title, lede, crumbs = [], children, image }: Props) {
           </nav>
         )}
         <div className="hero-in max-w-3xl lg:max-w-[52%]">
-          <h1 className="display text-white" style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)" }}>{title}</h1>
+          <h1 className="display text-white" style={{ fontSize: "clamp(2.4rem, 5vw, 4.4rem)" }}><RiseWords text={title} step={55} /></h1>
           {lede && <p className="lede mt-6">{lede}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-4">{children}</div>}
         </div>

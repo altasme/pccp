@@ -30,7 +30,7 @@ body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; color:
 h1, h2, h3, h4, .font-display { font-family: var(--font-display); font-weight: 700; }
 h1, h2, h3, h4 { color: var(--color-navy); letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
 p { text-wrap: pretty; }
-img { max-width: 100%; height: auto; }
+@layer base { img { max-width: 100%; height: auto; } }
 ::selection { background: var(--color-navy); color: #fff; }
 .dark-surface ::selection { background: #fff; color: var(--color-navy-deep); }
 a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
@@ -39,7 +39,7 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 ::-webkit-scrollbar { width: 12px; } ::-webkit-scrollbar-thumb { background: #b8c3cf; border: 3px solid var(--color-paper); }
 
 .container-x { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-.section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+.section { padding-block: clamp(5rem, 10vw, 9.5rem); }
 .section-tight { padding-block: clamp(3rem, 6vw, 5rem); }
 
 /* Quiet meta text: dates, positions, captions. Never placed above a heading. */
@@ -47,7 +47,7 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .dark-surface .label { color: rgba(255,255,255,0.72); }
 
 .display { font-size: clamp(2.5rem, 5.6vw, 4.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.03; }
-.h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); letter-spacing: -0.03em; }
+.h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); letter-spacing: -0.03em; }
 .h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.25; }
 .lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.7; color: var(--color-slate); max-width: 40rem; }
 .dark-surface .lede, .on-dark .lede { color: #cfdae6; }
@@ -111,6 +111,46 @@ a:hover > .hover-rule, a:focus-visible > .hover-rule, .hover-rule:hover { backgr
 
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-navy); color: #fff; padding: 0.75rem 1.25rem; border-radius: 6px; transition: top 0.2s; }
 .skip-link:focus { top: 1rem; }
+
+/* First-visit curtain: navy panel with the logo, wipes upward. Only when the head script marked the page (home, once per session). */
+.intro-curtain { display: none; }
+html.intro .intro-curtain { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--color-navy-deep); pointer-events: none; animation: curtain 1.9s cubic-bezier(0.77, 0, 0.18, 1) forwards; }
+html.intro .intro-curtain > * { animation: curtain-logo 1.9s ease forwards; }
+@keyframes curtain { 0%, 58% { transform: none; } 100% { transform: translateY(-101%); } }
+@keyframes curtain-logo { 0% { opacity: 0; transform: translateY(10px); } 24%, 52% { opacity: 1; transform: none; } 62%, 100% { opacity: 0; } }
+
+/* Kinetic headline: each word rises out of a mask. */
+.rise-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.rise-word { display: inline-block; animation: rise-word 1.1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+@keyframes rise-word { from { transform: translateY(108%); } to { transform: none; } }
+html.intro .rise-word { animation-delay: calc(var(--d, 0ms) + 1.2s); }
+.hero-in > h1 { animation: none; }
+html.intro .hero-in > *:not(h1) { animation-delay: 1.9s; }
+
+/* Footage settles in. */
+.hero-zoom { animation: hero-zoom 3.4s var(--ease-out-expo) both; transform-origin: 62% 50%; }
+@keyframes hero-zoom { from { transform: scale(1.14); } to { transform: none; } }
+html.intro .hero-zoom { animation-delay: 0.7s; }
+
+/* Route line from Warsaw to Manila. */
+.route-path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: route-draw 2.4s 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+html.intro .route-path { animation-delay: 2.3s; }
+.route-end, .route-dot { opacity: 0; animation: fade-in 0.6s 2.4s ease forwards; }
+html.intro .route-end, html.intro .route-dot { animation-delay: 3.6s; }
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+
+/* Horizontal photo reel. */
+.reel { scrollbar-width: thin; scrollbar-color: #9fb0c3 transparent; scroll-padding-inline: max(1.25rem, calc((100vw - 80rem) / 2 + 2.5rem)); }
+.reel:focus-visible { outline-offset: -3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro .intro-curtain { display: none; }
+  .rise-word, .hero-zoom { animation: none; }
+  .route-path { animation: none; stroke-dashoffset: 0; }
+  .route-end { animation: none; opacity: 1; }
+  .route-dot { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
