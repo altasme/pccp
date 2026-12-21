@@ -56,7 +56,7 @@ export const HERO_SLIDES: { base: string; position?: string }[] = [1, 2, 3, 4, 6
 /** Membership fee payment by bank transfer. Bank details as published on PCCP's own membership Google Form (supplied
  *  by the client, 2026-12-21). They are shown only on the payment screen after an application is submitted. */
 export const PAYMENT = {
-  method: "bank_transfer" as const, // an online gateway (card, GCash) needs PCCP's own merchant account; not set up
+  method: "bank_transfer" as const, // bank transfer only, by client decision (2026-12-21); no online card or GCash payment
   feeCentavos: 3_000_000,
   currency: "PHP",
   bank: {
