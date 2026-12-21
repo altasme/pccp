@@ -48,7 +48,7 @@ export type Leader = {
 };
 
 export type MembershipCategory = {
-  slug: "corporate" | "individual" | "institutional";
+  slug: "corporate";
   name: Localized;
   description: Localized | null;
   eligibility: Localized | null;

@@ -58,9 +58,6 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
             <h2 className={head}>{t("footer.membership")}</h2>
             <ul className="space-y-2.5">
               <li><LLink to="membership" className={col}>{t("nav.whyJoin")}</LLink></li>
-              <li><LLink to="membership#corporate" className={col}>{t("nav.corporate")}</LLink></li>
-              <li><LLink to="membership#individual" className={col}>{t("nav.individual")}</LLink></li>
-              <li><LLink to="membership#institutional" className={col}>{t("nav.institutional")}</LLink></li>
               <li><LLink to="membership/apply" className={col}>{t("nav.apply")}</LLink></li>
             </ul>
           </nav>

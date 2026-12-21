@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLoaderData, useSearchParams } from "react-router-dom";
+import { useLoaderData } from "react-router-dom";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
@@ -58,27 +57,26 @@ export function Membership() {
       <section className="section-tight bg-warm" aria-labelledby="cats">
         <div className="container-x">
           <h2 id="cats" className="sr-only">{t("cat.title")}</h2>
-          <div className="grid gap-14 lg:grid-cols-3 lg:gap-10">
-            {categories.map((c, i) => {
-              const name = pickText(c.name, locale);
-              const desc = pickAny(c.description, locale);
-              const elig = pickAny(c.eligibility, locale);
-              const fee = c.fee && c.feeVisible ? pickText(c.fee, locale) : null;
-              const ph = <Placeholder id="PH-07" className="ph-flat"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>;
-              return (
-                <Reveal as="article" key={c.slug} className="flex flex-col border-t-2 border-navy pt-7" delay={i * 80}>
-                  <div id={c.slug} className="scroll-mt-28" />
-                  <h3 className="font-display text-[clamp(1.7rem,2.4vw,2.1rem)] font-extrabold leading-tight tracking-[-0.03em] text-navy">{name}</h3>
-                  {desc && <p className="mt-3 text-slate">{desc}</p>}
-                  <div className="mt-6 flex-1 divide-y divide-line border-y border-line">
-                    <Field label={t("cat.eligibility")}>{elig ? <p className="text-slate">{elig}</p> : ph}</Field>
-                    <Field label={t("cat.fee")}>{fee ? <p className="text-slate">{fee}</p> : ph}</Field>
-                  </div>
-                  <div className="mt-8"><ButtonLink to={`membership/apply?category=${c.slug}`} variant="outline" className="w-full" onClick={() => track("membership_apply_click", { channel: "category", category: c.slug })}>{t("cat.apply", { category: name })}</ButtonLink></div>
-                </Reveal>
-              );
-            })}
-          </div>
+          {categories.map((c) => {
+            const name = pickText(c.name, locale);
+            const desc = pickAny(c.description, locale);
+            const elig = pickAny(c.eligibility, locale);
+            const fee = c.fee && c.feeVisible ? pickText(c.fee, locale) : null;
+            const ph = <Placeholder id="PH-07" className="ph-flat"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>;
+            return (
+              <Reveal as="article" key={c.slug} className="grid gap-12 border-t-2 border-navy pt-10 lg:grid-cols-12 lg:gap-8">
+                <div id={c.slug} className="scroll-mt-28 lg:col-span-5">
+                  <h3 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-navy">{name}</h3>
+                  {desc && <p className="mt-4 text-lg text-slate">{desc}</p>}
+                  <div className="mt-9"><ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "category", category: c.slug })}>{t("cat.apply")}</ButtonLink></div>
+                </div>
+                <div className="divide-y divide-navy/15 border-y border-navy/15 lg:col-span-6 lg:col-start-7">
+                  <Field label={t("cat.eligibility")}>{elig ? <p className="text-slate">{elig}</p> : ph}</Field>
+                  <Field label={t("cat.fee")}>{fee ? <p className="text-slate">{fee}</p> : ph}</Field>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
     </>
@@ -90,56 +88,29 @@ export function Apply() {
   const { categories } = useLoaderData() as Data;
   const { t } = useTranslation(["membership", "common", "seo"]);
   const locale = useLocale();
-  const [params, setParams] = useSearchParams();
-  const [slug, setSlug] = useState<string | undefined>(categories[0]?.slug);
-  // Read ?category= after hydration so the prerendered HTML and the first client render match.
-  useEffect(() => {
-    const fromUrl = categories.find((c) => c.slug === params.get("category"))?.slug;
-    if (fromUrl) setSlug(fromUrl);
-  }, [categories, params]);
-  const chosen = categories.find((c) => c.slug === slug) ?? categories[0];
+  const chosen = categories[0];
   const catName = pickText(chosen?.name, locale);
-  const href = mailto(applySubject(locale, catName), t("apply.mailBody", { category: catName }));
+  const href = mailto(applySubject(locale, catName), t("apply.mailBody"));
   const form = CTA.externalApplicationForm;
-  const card = "plate p-8";
-  const step = "inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-white";
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.apply.title")} description={t("seo:seo.apply.desc")} />
       <PageHero eyebrow={t("common:nav.membership")} title={t("apply.title")} lede={t("apply.lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }, { label: t("common:nav.apply"), to: "membership/apply" }]} />
       <section className="section bg-warm">
-        <div className="container-x grid gap-6 lg:grid-cols-3">
-          <Reveal className={card}>
-            <p className={step}>1</p>
-            <h2 className="h3 mt-5">{t("apply.step1")}</h2>
-            <p className="mt-2 text-sm text-slate">{t("apply.step1b")}</p>
-            <fieldset className="mt-6">
-              <legend className="sr-only">{t("apply.category")}</legend>
-              <div className="grid gap-2">
-                {categories.map((c) => (
-                  <label key={c.slug} className={`flex min-h-[3rem] cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-2 transition-colors ${slug === c.slug ? "border-navy bg-navy/5" : "border-line hover:border-slate/60"}`}>
-                    <input type="radio" name="category" value={c.slug} checked={slug === c.slug} onChange={() => { setSlug(c.slug); setParams({ category: c.slug }, { replace: true }); }} className="h-4 w-4 accent-[#142b45]" />
-                    <span className="font-semibold text-navy">{pickText(c.name, locale)}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </Reveal>
-          <Reveal delay={90} className={card}>
-            <p className={step}>2</p>
-            <h2 className="h3 mt-5">{t("apply.step2")}</h2>
-            <p className="mt-2 text-sm text-slate">{t("apply.step2b")}</p>
-            <div className="mt-6">
-              {href ? <ButtonExternal href={href} variant="red" onClick={() => track("membership_apply_click", { channel: "email", category: slug ?? "" })}>{t("apply.emailCta")}</ButtonExternal> : <Placeholder id="PH-09">{t("apply.noEmail")}</Placeholder>}
+        <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-10">
+          <Reveal className="border-t-2 border-navy pt-8">
+            <h2 className="font-display text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em] text-navy">{t("apply.step2")}</h2>
+            <p className="mt-4 max-w-md text-lg text-slate">{t("apply.step2b")}</p>
+            <div className="mt-8">
+              {href ? <ButtonExternal href={href} variant="red" onClick={() => track("membership_apply_click", { channel: "email", category: chosen?.slug ?? "" })}>{t("apply.emailCta")}</ButtonExternal> : <Placeholder id="PH-09">{t("apply.noEmail")}</Placeholder>}
             </div>
             {CONTACT.email && <p className="mt-4 break-all text-sm text-slate">{CONTACT.email}</p>}
           </Reveal>
           {form && (
-            <Reveal delay={180} className={card}>
-              <p className={step}>3</p>
-              <h2 className="h3 mt-5">{t("apply.step3")}</h2>
-              <p className="mt-2 text-sm text-slate">{t("apply.step3b")}</p>
-              <div className="mt-6"><ButtonExternal href={form} variant="outline" newTabLabel={t("common:btn.openLink")} onClick={() => track("membership_apply_click", { channel: "external_form", category: slug ?? "" })}>{t("apply.formCta")}</ButtonExternal></div>
+            <Reveal delay={120} className="border-t-2 border-navy/30 pt-8">
+              <h2 className="font-display text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em] text-navy">{t("apply.step3")}</h2>
+              <p className="mt-4 max-w-md text-lg text-slate">{t("apply.step3b")}</p>
+              <div className="mt-8"><ButtonExternal href={form} variant="outline" newTabLabel={t("common:btn.openLink")} onClick={() => track("membership_apply_click", { channel: "external_form", category: chosen?.slug ?? "" })}>{t("apply.formCta")}</ButtonExternal></div>
             </Reveal>
           )}
         </div>

@@ -6,21 +6,21 @@
     "body": "PCCP jest platformą networkingu, kontaktów biznesowych, relacji instytucjonalnych i udziału w działaniach izby, skupioną na współpracy między Polską a Filipinami."
   },
   "cat": {
-    "title": "Kategorie członkostwa",
+    "title": "Członkostwo korporacyjne",
     "description": "Opis",
     "eligibility": "Zasady przyjęcia",
     "benefits": "Korzyści",
     "fee": "Opłata",
-    "apply": "Złóż wniosek jako: {{category}}",
-    "pending": "Szczegóły tej kategorii są ustalane z PCCP."
+    "apply": "Złóż wniosek o członkostwo",
+    "pending": "Szczegóły członkostwa są ustalane z PCCP."
   },
   "benefits": {
     "title": "Korzyści z członkostwa, zgodnie z informacjami PCCP",
-    "note": "Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady dla każdej kategorii."
+    "note": "Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady członkostwa."
   },
   "cta": {
     "title": "Chcesz wziąć udział?",
-    "body": "Napisz do PCCP i wskaż, która kategoria Ci odpowiada."
+    "body": "Napisz do PCCP i przedstaw swoją firmę."
   },
   "apply": {
     "title": "Jak złożyć wniosek",
@@ -36,6 +36,6 @@
     "noEmail": "Dane kontaktowe są w trakcie potwierdzania.",
     "privacy": "Zobacz, jak przetwarzamy dane osobowe, w Polityce prywatności.",
     "category": "Kategoria",
-    "mailBody": "Dzień dobry,\n\nChcę złożyć wniosek o członkostwo ({{category}}).\n\nImię i nazwisko:\nOrganizacja (jeśli dotyczy):\nKraj:\n"
+    "mailBody": "Dzień dobry,\n\nChcę złożyć wniosek o członkostwo korporacyjne w imieniu mojej firmy.\n\nImię i nazwisko:\nFirma lub organizacja:\nKraj:\n"
   }
 }

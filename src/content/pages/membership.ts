@@ -1,23 +1,13 @@
 import type { Localized, MembershipCategory } from "../types";
 
-// Category names and slugs are fixed. Source of the short descriptions and the benefits list: the legacy pccp.ph
-// "Membership" page (English) and its Polish version. Verified by PCCP: no. Eligibility rules and fees were not supplied
-// (PH-07), so they stay null: no eligibility, price, or extra benefit is shown. A fee renders only when `fee` is set and
+// PCCP offers one membership, and it is corporate (confirmed by the client on 2026-12-21; it has no other name).
+// Source of the short description and the benefits list: the legacy pccp.ph "Membership" page and its Polish version.
+// Eligibility rules and fees were not supplied (PH-07), so they stay null. A fee renders only when `fee` is set and
 // `feeVisible` is true.
 export const MEMBERSHIP_CATEGORIES: MembershipCategory[] = [
   {
-    slug: "corporate", name: { en: "Corporate Member", pl: "Członek korporacyjny" },
+    slug: "corporate", name: { en: "Corporate Membership", pl: "Członkostwo korporacyjne" },
     description: { en: "For companies and organizations.", pl: "Dla firm i organizacji." },
-    eligibility: null, benefits: [], fee: null, feeVisible: false,
-  },
-  {
-    slug: "individual", name: { en: "Individual Member", pl: "Członek indywidualny" },
-    description: { en: "For entrepreneurs and professionals.", pl: "Dla przedsiębiorców i profesjonalistów." },
-    eligibility: null, benefits: [], fee: null, feeVisible: false,
-  },
-  {
-    slug: "institutional", name: { en: "Institutional Partner", pl: "Partner instytucjonalny" },
-    description: { en: "For chambers, associations, and government bodies.", pl: "Dla izb, stowarzyszeń i organów rządowych." },
     eligibility: null, benefits: [], fee: null, feeVisible: false,
   },
 ];

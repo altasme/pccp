@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
 import { HeroVideo } from "../../components/sections/HeroVideo";
@@ -30,7 +30,6 @@ export async function loader(): Promise<Data> {
 }
 
 const DOES = [0, 1, 2, 3, 4, 5] as const;
-const MEMBER_STILLS = ["manila", "meeting", "flags-pl"] as const;
 const HERO_LINKS = [
   { to: "membership", key: "common:nav.membership" },
   { to: "trade-investment", key: "common:nav.trade" },
@@ -174,35 +173,26 @@ export function Component() {
         </section>
       )}
 
-      {/* 8. Membership: three photographed categories */}
+      {/* 8. Membership: PCCP offers one corporate membership */}
       <section className="section">
-        <div className="container-x">
-          <Reveal className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
-            <div>
-              <h2 className="h2" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("membership.title")}</h2>
-              <p className="lede mt-5">{t("membership:lede")}</p>
-            </div>
-            <div className="flex flex-wrap gap-4 lg:justify-end">
-              <ButtonLink to="membership" variant="outline">{t("common:btn.exploreMembership")}</ButtonLink>
+        <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-6">
+            <div className="zoom overflow-hidden rounded-xl"><Still name="meeting" className="aspect-[4/3] w-full object-cover object-[28%_50%]" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
+            <h2 className="h2" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("membership.title")}</h2>
+            <p className="lede mt-5">{t("membership:lede")}</p>
+            {data.categories[0] && (
+              <div className="mt-9 border-t-2 border-navy pt-6">
+                <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-navy">{pickText(data.categories[0].name, locale)}</p>
+                <p className="mt-2 text-slate">{pickText(data.categories[0].description, locale)}</p>
+              </div>
+            )}
+            <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "home" })}>{t("common:btn.applyMembership")}</ButtonLink>
+              <ButtonLink to="membership" variant="outline">{t("common:btn.exploreMembership")}</ButtonLink>
             </div>
           </Reveal>
-          <ul className="mt-14 grid gap-6 md:grid-cols-3">
-            {data.categories.map((c, i) => (
-              <Reveal as="li" key={c.slug} delay={i * 100}>
-                <LLink to={`membership#${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white no-underline transition-shadow duration-500 hover:shadow-[0_28px_60px_-34px_rgba(11,29,48,0.45)]">
-                  <div className="overflow-hidden">
-                    <Still name={MEMBER_STILLS[i % MEMBER_STILLS.length]} className="aspect-[3/2] w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]" sizes="(min-width: 768px) 33vw, 100vw" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-8">
-                    <h3 className="h3 !text-2xl">{pickText(c.name, locale)}</h3>
-                    <p className="mt-3 flex-1 text-slate">{pickText(c.description, locale)}</p>
-                    <span className="link-arrow mt-8 self-start">{t("common:btn.learnMore")}<ArrowRight size={16} aria-hidden className="arrow" /></span>
-                  </div>
-                </LLink>
-              </Reveal>
-            ))}
-          </ul>
         </div>
       </section>
 

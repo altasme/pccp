@@ -234,17 +234,17 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `lede` | Join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations. | Dołącz do rosnącej społeczności profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
 | `why.title` | Why Join | Dlaczego warto dołączyć |
 | `why.body` | PCCP is a platform for networking, business connections, institutional relationships, and participation in the chamber's activities, all focused on cooperation between Poland and the Philippines. | PCCP jest platformą networkingu, kontaktów biznesowych, relacji instytucjonalnych i udziału w działaniach izby, skupioną na współpracy między Polską a Filipinami. |
-| `cat.title` | Membership categories | Kategorie członkostwa |
+| `cat.title` | Corporate membership | Członkostwo korporacyjne |
 | `cat.description` | Description | Opis |
 | `cat.eligibility` | Eligibility | Zasady przyjęcia |
 | `cat.benefits` | Benefits | Korzyści |
 | `cat.fee` | Fee | Opłata |
-| `cat.apply` | Apply as {{category}} | Złóż wniosek jako: {{category}} |
-| `cat.pending` | Details for this category are being confirmed with PCCP. | Szczegóły tej kategorii są ustalane z PCCP. |
+| `cat.apply` | Apply for membership | Złóż wniosek o członkostwo |
+| `cat.pending` | Details of membership are being confirmed with PCCP. | Szczegóły członkostwa są ustalane z PCCP. |
 | `benefits.title` | Membership benefits, as published by PCCP | Korzyści z członkostwa, zgodnie z informacjami PCCP |
-| `benefits.note` | These points come from PCCP's website. PCCP is confirming the final terms for each category. | Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady dla każdej kategorii. |
+| `benefits.note` | These points come from PCCP's website. PCCP is confirming the final terms of membership. | Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady członkostwa. |
 | `cta.title` | Ready to take part? | Chcesz wziąć udział? |
-| `cta.body` | Write to PCCP and tell the team which category fits you. | Napisz do PCCP i wskaż, która kategoria Ci odpowiada. |
+| `cta.body` | Write to PCCP and tell the team about your company. | Napisz do PCCP i przedstaw swoją firmę. |
 | `apply.title` | How to Apply | Jak złożyć wniosek |
 | `apply.lede` | Applications are handled by the PCCP team directly. There is no form on this website. | Wnioski obsługuje bezpośrednio zespół PCCP. Na tej stronie nie ma formularza. |
 | `apply.step1` | Choose a category | Wybierz kategorię |
@@ -258,7 +258,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `apply.noEmail` | Contact details are being confirmed. | Dane kontaktowe są w trakcie potwierdzania. |
 | `apply.privacy` | See how personal data is handled in our Privacy Policy. | Zobacz, jak przetwarzamy dane osobowe, w Polityce prywatności. |
 | `apply.category` | Category | Kategoria |
-| `apply.mailBody` | Hello PCCP team,  I would like to apply for membership ({{category}}).  Name: Organization (if applicable): Country:  | Dzień dobry,  Chcę złożyć wniosek o członkostwo ({{category}}).  Imię i nazwisko: Organizacja (jeśli dotyczy): Kraj:  |
+| `apply.mailBody` | Hello PCCP team,  I would like to apply for corporate membership on behalf of my company.  Name: Company or organization: Country:  | Dzień dobry,  Chcę złożyć wniosek o członkostwo korporacyjne w imieniu mojej firmy.  Imię i nazwisko: Firma lub organizacja: Kraj:  |
 
 ## news.json
 
@@ -309,7 +309,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `seo.leadership.title` | Leadership | Zarząd |
 | `seo.leadership.desc` | The leadership of the Polish Chamber of Commerce in the Philippines. | Kierownictwo Polskiej Izby Handlowej na Filipinach. |
 | `seo.membership.title` | Membership | Członkostwo |
-| `seo.membership.desc` | Membership of the Polish Chamber of Commerce in the Philippines: corporate, individual, and institutional partner categories. | Członkostwo w Polskiej Izbie Handlowej na Filipinach: kategorie korporacyjna, indywidualna i partnera instytucjonalnego. |
+| `seo.membership.desc` | Membership of the Polish Chamber of Commerce in the Philippines is corporate: it is open to companies and organizations. | Członkostwo w Polskiej Izbie Handlowej na Filipinach ma charakter korporacyjny: jest przeznaczone dla firm i organizacji. |
 | `seo.apply.title` | How to Apply for Membership | Jak złożyć wniosek o członkostwo |
 | `seo.apply.desc` | How to apply for membership of the Polish Chamber of Commerce in the Philippines. | Jak złożyć wniosek o członkostwo w Polskiej Izbie Handlowej na Filipinach. |
 | `seo.trade.title` | Trade and Investment | Handel i inwestycje |

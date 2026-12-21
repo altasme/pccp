@@ -89,7 +89,8 @@ export function Header({ flags }: { flags: Flags }) {
           <Logo height={scrolled ? 36 : 42} />
         </LLink>
         <nav aria-label={t("nav.primary")} className="hidden items-center gap-0.5 xl:flex 2xl:gap-2" ref={bar}>
-          {nav.map((item) => (
+          {/* The logo is the home link on desktop, so the nav starts at About. */}
+          {nav.filter((item) => item.to !== "").map((item) => (
             <DesktopItem key={item.id} item={item} open={open === item.id} onToggle={() => setOpen(open === item.id ? null : item.id)} onClose={() => setOpen(null)} />
           ))}
         </nav>

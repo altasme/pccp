@@ -6,21 +6,21 @@
     "body": "PCCP is a platform for networking, business connections, institutional relationships, and participation in the chamber's activities, all focused on cooperation between Poland and the Philippines."
   },
   "cat": {
-    "title": "Membership categories",
+    "title": "Corporate membership",
     "description": "Description",
     "eligibility": "Eligibility",
     "benefits": "Benefits",
     "fee": "Fee",
-    "apply": "Apply as {{category}}",
-    "pending": "Details for this category are being confirmed with PCCP."
+    "apply": "Apply for membership",
+    "pending": "Details of membership are being confirmed with PCCP."
   },
   "benefits": {
     "title": "Membership benefits, as published by PCCP",
-    "note": "These points come from PCCP's website. PCCP is confirming the final terms for each category."
+    "note": "These points come from PCCP's website. PCCP is confirming the final terms of membership."
   },
   "cta": {
     "title": "Ready to take part?",
-    "body": "Write to PCCP and tell the team which category fits you."
+    "body": "Write to PCCP and tell the team about your company."
   },
   "apply": {
     "title": "How to Apply",
@@ -36,6 +36,6 @@
     "noEmail": "Contact details are being confirmed.",
     "privacy": "See how personal data is handled in our Privacy Policy.",
     "category": "Category",
-    "mailBody": "Hello PCCP team,\n\nI would like to apply for membership ({{category}}).\n\nName:\nOrganization (if applicable):\nCountry:\n"
+    "mailBody": "Hello PCCP team,\n\nI would like to apply for corporate membership on behalf of my company.\n\nName:\nCompany or organization:\nCountry:\n"
   }
 }

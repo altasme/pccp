@@ -107,8 +107,8 @@ a:hover > .hover-rule, a:focus-visible > .hover-rule, .hover-rule:hover { backgr
 .zoom img { transition: transform 1.4s var(--ease-out-expo); }
 .zoom:hover img, .zoom:focus-visible img { transform: scale(1.03); }
 
-.nav-link { position: relative; font-weight: 600; font-size: 0.95rem; color: var(--color-navy); text-decoration: none; padding: 0.6rem 0.55rem; display: inline-flex; white-space: nowrap; align-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; font-family: var(--font-sans); }
-.nav-link::after { content: ""; position: absolute; left: 0.55rem; right: 0.55rem; bottom: 0.2rem; height: 2px; background: var(--color-red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease-out-expo); }
+.nav-link { position: relative; font-weight: 600; font-size: 0.93rem; color: var(--color-navy); text-decoration: none; padding: 0.6rem 0.4rem; display: inline-flex; white-space: nowrap; align-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; font-family: var(--font-sans); }
+.nav-link::after { content: ""; position: absolute; left: 0.4rem; right: 0.4rem; bottom: 0.2rem; height: 2px; background: var(--color-red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease-out-expo); }
 .nav-link:hover::after, .nav-link[aria-current="page"]::after, .nav-link[data-open="true"]::after { transform: scaleX(1); }
 
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-navy); color: #fff; padding: 0.75rem 1.25rem; border-radius: 6px; transition: top 0.2s; }
@@ -172,3 +172,4 @@ html.intro .route-end, html.intro .route-dot { animation-delay: 3.6s; }
 .dark-surface ::selection { background: #fff; color: var(--color-navy); }
 html { scrollbar-color: color-mix(in srgb, var(--color-navy) 45%, transparent) transparent; accent-color: var(--color-red); caret-color: var(--color-red); }
 time, .tnum { font-variant-numeric: tabular-nums; }
+

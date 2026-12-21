@@ -21,9 +21,6 @@ export function buildNav(flags: { hasHistory: boolean; hasLeadership: boolean })
       id: "membership", label: "nav.membership", match: "membership",
       children: [
         { label: "nav.whyJoin", to: "membership" },
-        { label: "nav.corporate", to: "membership#corporate" },
-        { label: "nav.individual", to: "membership#individual" },
-        { label: "nav.institutional", to: "membership#institutional" },
         { label: "nav.apply", to: "membership/apply" },
       ],
     },
