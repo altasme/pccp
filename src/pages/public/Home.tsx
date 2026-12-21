@@ -130,7 +130,7 @@ export function Component() {
             <div aria-hidden className="grain grain-static" />
             <Reveal className="relative p-8 sm:p-12 lg:p-16">
               <p className="label">{t(c.city)}</p>
-              <p className="mt-2 font-display text-[clamp(3.6rem,8.5vw,7.5rem)] font-extrabold leading-none tabular-nums tracking-tight">{c.time}</p>
+              <p className="mt-2 font-display text-[clamp(3.2rem,7vw,6rem)] font-extrabold leading-none tabular-nums tracking-tight">{c.time}</p>
               <p className="mt-4 font-display text-2xl font-bold sm:text-3xl">{t(c.country)}</p>
             </Reveal>
           </div>

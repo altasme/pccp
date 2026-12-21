@@ -34,14 +34,14 @@ function DesktopItem({ item, open, onToggle, onClose }: { item: NavItem; open: b
         <ChevronDown size={15} aria-hidden className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <ul id={id} className="menu-in absolute left-[-1.25rem] top-full z-50 mt-3 min-w-[19rem] overflow-hidden rounded-lg border border-line bg-white py-2 shadow-[0_28px_60px_-30px_rgba(11,29,48,0.45)]">
+        <ul id={id} className="menu-in absolute left-[-1.25rem] top-full z-50 mt-3 min-w-[19rem] rounded-lg border border-line bg-white py-2 shadow-[0_28px_60px_-30px_rgba(11,29,48,0.45)]">
           {item.children.map((c) => {
             const current = rest.replace(/\/$/, "") === c.to;
             return (
               <li key={c.to}>
-                <LLink to={c.to} onClick={onClose} aria-current={current ? "page" : undefined} className={`group flex items-center justify-between gap-6 border-l-[3px] px-5 py-3 text-[0.95rem] font-semibold no-underline transition-colors hover:border-red hover:bg-warm hover:text-navy ${current ? "border-red text-navy" : "border-transparent text-navy/85"}`}>
+                <LLink to={c.to} onClick={onClose} aria-current={current ? "page" : undefined} className={`group mx-2 flex items-center justify-between gap-6 rounded-md px-4 py-3 text-[0.95rem] font-semibold no-underline transition-colors hover:bg-warm hover:text-navy ${current ? "bg-warm text-navy" : "text-navy/85"}`}>
                   {t(c.label)}
-                  <ArrowRight size={16} aria-hidden className="-translate-x-1 text-red opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                  <ArrowRight size={16} aria-hidden className={`text-red transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 ${current ? "opacity-100" : "-translate-x-1 opacity-0"}`} />
                 </LLink>
               </li>
             );
@@ -95,7 +95,7 @@ export function Header({ flags }: { flags: Flags }) {
         </nav>
         <div className="flex items-center gap-3">
           <div className="hidden xl:block"><LanguageSwitcher /></div>
-          <ButtonLink to="membership/apply" variant="red" arrow={false} className="hidden !min-h-[2.75rem] !px-5 whitespace-nowrap xl:inline-flex" onClick={() => track("membership_apply_click", { channel: "header" })}>
+          <ButtonLink to="membership/apply" variant="red" arrow={false} className="!min-h-[2.75rem] !px-5 whitespace-nowrap max-xl:!hidden" onClick={() => track("membership_apply_click", { channel: "header" })}>
             {t("btn.becomeMember")}
           </ButtonLink>
           <Dialog.Root open={mobile} onOpenChange={setMobile}>

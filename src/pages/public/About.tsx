@@ -61,14 +61,14 @@ export function Overview() {
       <section className="section-tight bg-navy-deep dark-surface">
         <div className="container-x">
           <Reveal><SectionHeading title={t("explore")} as="h2" /></Reveal>
-          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l, i) => (
-              <Reveal as="li" key={l.to} delay={i * 80}>
-                <LLink to={l.to} className="group flex h-full min-h-[8rem] items-end justify-between rounded-xl bg-white/[0.06] p-6 text-white no-underline transition-colors hover:bg-white/10">
-                  <span className="font-display text-xl font-bold">{t(`common:${l.key}`)}</span>
-                  <ArrowRight aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
+          <ul className="mt-10 border-t border-white/25">
+            {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l) => (
+              <li key={l.to} className="border-b border-white/15">
+                <LLink to={l.to} className="group flex items-center justify-between gap-6 py-6 text-white no-underline md:py-7">
+                  <span className="font-display text-[clamp(1.6rem,3.2vw,2.6rem)] font-extrabold tracking-[-0.03em] transition-transform duration-500 group-hover:translate-x-2">{t(`common:${l.key}`)}</span>
+                  <ArrowRight aria-hidden size={26} className="flex-none text-white/60 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" />
                 </LLink>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>

@@ -9,8 +9,8 @@ export function Clocks({ className = "" }: { className?: string }) {
   const time = "font-sans text-lg font-semibold tabular-nums text-white";
   return (
     <div className={`flex flex-col gap-1.5 ${className}`} aria-label={t("time.local")} role="group">
-      <div className={cell}><span className="label">{t("time.warsaw")}</span><span className={time}>{warsaw}</span></div>
-      <div className={cell}><span className="label">{t("time.manila")}</span><span className={time}>{manila}</span></div>
+      <div className={cell}><span className="label">{t("time.warsaw")}</span><span className={`${time} tnum`}>{warsaw}</span></div>
+      <div className={cell}><span className="label">{t("time.manila")}</span><span className={`${time} tnum`}>{manila}</span></div>
       <p className="text-sm text-white/70">{t("time.ahead", { count: diff })}</p>
     </div>
   );

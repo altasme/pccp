@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLoaderData, useSearchParams } from "react-router-dom";
@@ -46,11 +45,10 @@ export function Membership() {
         <section className="section-tight bg-navy-deep dark-surface" aria-labelledby="benefits">
           <div className="container-x">
             <Reveal><h2 id="benefits" className="h2 !text-[clamp(1.6rem,3vw,2.4rem)]">{t("benefits.title")}</h2><p className="lede mt-3">{t("benefits.note")}</p></Reveal>
-            <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            <ul className="mt-12 grid border-t border-white/25 md:grid-cols-2 md:gap-x-12">
               {benefits.map((b, i) => (
-                <Reveal as="li" key={i} delay={i * 70} className="flex gap-4 rounded-xl bg-white/[0.06] p-6">
-                  <Check size={20} aria-hidden className="mt-1 flex-none text-white/70" />
-                  <span className="text-lg text-white">{pickText(b, locale)}</span>
+                <Reveal as="li" key={i} delay={i * 70} className="border-b border-white/15 py-7">
+                  <span className="font-display text-[clamp(1.25rem,1.9vw,1.6rem)] font-bold leading-snug tracking-tight text-white">{pickText(b, locale)}</span>
                 </Reveal>
               ))}
             </ul>
@@ -60,17 +58,17 @@ export function Membership() {
       <section className="section-tight bg-warm" aria-labelledby="cats">
         <div className="container-x">
           <h2 id="cats" className="sr-only">{t("cat.title")}</h2>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-14 lg:grid-cols-3 lg:gap-10">
             {categories.map((c, i) => {
               const name = pickText(c.name, locale);
               const desc = pickAny(c.description, locale);
               const elig = pickAny(c.eligibility, locale);
               const fee = c.fee && c.feeVisible ? pickText(c.fee, locale) : null;
-              const ph = <Placeholder id="PH-07"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>;
+              const ph = <Placeholder id="PH-07" className="ph-flat"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>;
               return (
-                <Reveal as="article" key={c.slug} className="plate flex flex-col p-8" delay={i * 80}>
+                <Reveal as="article" key={c.slug} className="flex flex-col border-t-2 border-navy pt-7" delay={i * 80}>
                   <div id={c.slug} className="scroll-mt-28" />
-                  <h3 className="h3 !text-2xl">{name}</h3>
+                  <h3 className="font-display text-[clamp(1.7rem,2.4vw,2.1rem)] font-extrabold leading-tight tracking-[-0.03em] text-navy">{name}</h3>
                   {desc && <p className="mt-3 text-slate">{desc}</p>}
                   <div className="mt-6 flex-1 divide-y divide-line border-y border-line">
                     <Field label={t("cat.eligibility")}>{elig ? <p className="text-slate">{elig}</p> : ph}</Field>

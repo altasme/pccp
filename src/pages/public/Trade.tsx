@@ -1,10 +1,10 @@
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";
 import { NewsCard } from "../../components/cards/NewsCard";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
-import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { TRADE_PAGES } from "../../content/pages/trade";
 import { getRelatedNews } from "../../content/getContent";
@@ -22,19 +22,16 @@ export function TradeIndex() {
       <PageHero image="news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/06" eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
       <section className="section">
         <div className="container-x">
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {TRADE_PAGES.map((p, i) => {
-              return (
-                <Reveal as="li" key={p.slug} delay={(i % 3) * 90}>
-                  <LLink to={`trade-investment/${p.slug}`} className="plate group flex h-full flex-col p-8 no-underline transition-shadow hover:shadow-[0_18px_40px_-24px_rgba(11,29,48,0.35)]">
-                    <h2 className="h3">{t(`common:trade.${p.slug}`)}</h2>
-                    <p className="mt-4 flex-1 text-slate">{t(`intro.${p.slug}`)}</p>
-                    <span className="link-arrow mt-9 self-start">{t("common:btn.learnMore")}</span>
-                  </LLink>
-                </Reveal>
-              );
-            })}
-            <Reveal as="li" className="hidden md:block"><div className="zoom h-full min-h-[16rem]"><Img k="news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/03" alt="" sizes="(min-width: 1024px) 33vw, 50vw" className="h-full w-full object-cover" /></div></Reveal>
+          <ul className="border-t-2 border-navy">
+            {TRADE_PAGES.map((p) => (
+              <li key={p.slug} className="border-b border-navy/20">
+                <LLink to={`trade-investment/${p.slug}`} className="group grid items-baseline gap-3 py-8 no-underline md:grid-cols-[1.1fr_1fr_auto] md:gap-12 md:py-10">
+                  <h2 className="font-display text-[clamp(1.7rem,3vw,2.7rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy transition-transform duration-500 group-hover:translate-x-2">{t(`common:trade.${p.slug}`)}</h2>
+                  <p className="max-w-lg text-lg text-slate">{t(`intro.${p.slug}`)}</p>
+                  <ArrowRight aria-hidden size={26} className="hidden text-navy/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-red md:block" />
+                </LLink>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

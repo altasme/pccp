@@ -80,6 +80,7 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 /* Placeholders look like placeholders (spec 2.1). */
 .ph { border: 1px dashed #aab6c3; border-radius: 6px; background: var(--color-warm); padding: 0.75rem 1rem; color: var(--color-slate); }
 .ph-label { font-size: 0.8rem; font-weight: 700; color: var(--color-navy); display: inline-flex; gap: 0.5rem; align-items: center; }
+.ph-flat { border: 0; background: none; padding: 0; }
 .ph-label::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--color-red); border-radius: 50%; }
 
 /* Card: white, 1px hairline, 10px corners. */
@@ -165,3 +166,9 @@ html.intro .route-end, html.intro .route-dot { animation-delay: 3.6s; }
 .menu-in { animation: menu-in 0.22s var(--ease-out-expo) both; }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .menu-in { animation: none; } }
+
+/* Browser surfaces themed from the palette. */
+::selection { background: var(--color-navy); color: #fff; }
+.dark-surface ::selection { background: #fff; color: var(--color-navy); }
+html { scrollbar-color: color-mix(in srgb, var(--color-navy) 45%, transparent) transparent; accent-color: var(--color-red); caret-color: var(--color-red); }
+time, .tnum { font-variant-numeric: tabular-nums; }

@@ -30,3 +30,6 @@
 
 ## First-impression layer
 Once-per-session logo curtain, kinetic headline (words rise out of masks), route line between Warsaw and Manila with live clocks, two-countries split band, horizontal photo reel, red closing band, and a footer call to action on every inner page. Large Manrope display type, generous section spacing, real photography only. No seals, ornaments or glow.
+
+## Registers, not cards (polish pass, 2026-12-21)
+Lists of things PCCP does or offers are ruled typographic registers: a 2px navy top rule, hairline row dividers, large Manrope titles with the description in a second column (Home work index, Trade index, About links, Membership benefits and categories, Contact details). Card grids remain only for news and event items, which carry photographs. Dropdown items use a tint for hover and current page, never a one-sided bar. Selection, caret, scrollbar and clock numerals are themed from the palette.

@@ -1,8 +1,7 @@
-import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonExternal } from "../../components/ui/Button";
-import { InstagramIcon, LinkedInIcon } from "../../components/ui/Icons";
 import { Reveal } from "../../components/ui/Reveal";
 import { CONTACT, ORG } from "../../content/site";
 import { track } from "../../lib/analytics";
@@ -14,8 +13,6 @@ export function Contact() {
   const { t } = useTranslation(["contact", "common", "seo"]);
   const locale = useLocale();
   const email = mailto(contactSubject(locale), t("mail.body"));
-  const card = "flex h-full flex-col  border border-line bg-white p-8";
-  const label = "text-sm font-semibold text-slate";
   const none = !CONTACT.email && !CONTACT.phone && !CONTACT.address && CONTACT.socials.length === 0;
   const maps = CONTACT.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address.mapQuery)}` : null;
   return (
@@ -27,36 +24,39 @@ export function Contact() {
       <section className="section bg-warm">
         <div className="container-x">
           {none && <p className="text-lg text-slate">{t("noChannel")}</p>}
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
             {CONTACT.email && email && (
-              <Reveal as="li"><div className={card}>
-                <Mail aria-hidden className="text-red" /><p className={`${label} mt-5`}>{t("common:channels.email")}</p>
-                <a href={email} className="mt-2 break-all font-display text-xl font-bold text-navy no-underline hover:text-red" onClick={() => track("contact_click", { channel: "email_card" })}>{CONTACT.email}</a>
-              </div></Reveal>
+              <Reveal className="lg:col-span-6">
+                <p className="text-sm font-semibold text-slate">{t("common:channels.email")}</p>
+                <a href={email} className="mt-3 block break-words font-display text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-navy no-underline decoration-red decoration-2 underline-offset-[0.18em] hover:underline" onClick={() => track("contact_click", { channel: "email_card" })}>{CONTACT.email}</a>
+                <p className="mt-6 max-w-md text-slate">{t("noForm")}</p>
+              </Reveal>
             )}
-            {CONTACT.address && (
-              <Reveal as="li" delay={80}><div className={card}>
-                <MapPin aria-hidden className="text-red" /><p className={`${label} mt-5`}>{t("common:channels.address")}</p>
-                <address className="mt-2 text-lg not-italic text-navy">{CONTACT.address.lines.map((l) => <span key={l} className="block">{l}</span>)}</address>
-                {maps && <a href={maps} target="_blank" rel="noopener noreferrer" className="link-arrow mt-5 self-start">{t("common:channels.openMap")}<ExternalLink size={14} aria-hidden /><span className="sr-only">({t("common:btn.openLink")})</span></a>}
-              </div></Reveal>
-            )}
-            {CONTACT.phone && (
-              <Reveal as="li" delay={120}><div className={card}>
-                <Phone aria-hidden className="text-red" /><p className={`${label} mt-5`}>{t("common:channels.phone")}</p>
-                <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`} className="mt-2 font-display text-2xl font-bold text-navy no-underline hover:text-red">{CONTACT.phone}</a>
-              </div></Reveal>
-            )}
-            {CONTACT.socials.map((s, i) => (
-              <Reveal as="li" key={s.platform} delay={160 + i * 60}><div className={card}>
-                <span className="text-red">{s.platform === "linkedin" ? <LinkedInIcon size={24} /> : <InstagramIcon size={24} />}</span>
-                <p className={`${label} mt-5`}>{t(`common:channels.${s.platform}`)}</p>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-arrow mt-3 self-start">{t("visit")} {t(`common:channels.${s.platform}`)}<ExternalLink size={14} aria-hidden /><span className="sr-only">({t("common:btn.openLink")})</span></a>
-              </div></Reveal>
-            ))}
-          </ul>
-          <div className="mt-10 grid gap-3 text-sm text-slate">
-            <p>{t("noForm")}</p>
+            <Reveal as="dl" delay={100} className="border-t-2 border-navy lg:col-span-5 lg:col-start-8">
+              {CONTACT.address && (
+                <div className="grid gap-2 border-b border-navy/15 py-6 sm:grid-cols-[8rem_1fr]">
+                  <dt className="text-sm font-semibold text-slate">{t("common:channels.address")}</dt>
+                  <dd>
+                    <address className="text-lg not-italic text-navy">{CONTACT.address.lines.map((l) => <span key={l} className="block">{l}</span>)}</address>
+                    {maps && <a href={maps} target="_blank" rel="noopener noreferrer" className="link-arrow mt-3">{t("common:channels.openMap")}<ExternalLink size={14} aria-hidden /><span className="sr-only">({t("common:btn.openLink")})</span></a>}
+                  </dd>
+                </div>
+              )}
+              {CONTACT.phone && (
+                <div className="grid gap-2 border-b border-navy/15 py-6 sm:grid-cols-[8rem_1fr]">
+                  <dt className="text-sm font-semibold text-slate">{t("common:channels.phone")}</dt>
+                  <dd><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`} className="text-lg font-semibold text-navy no-underline hover:text-red">{CONTACT.phone}</a></dd>
+                </div>
+              )}
+              {CONTACT.socials.map((s) => (
+                <div key={s.platform} className="grid gap-2 border-b border-navy/15 py-6 sm:grid-cols-[8rem_1fr]">
+                  <dt className="text-sm font-semibold text-slate">{t(`common:channels.${s.platform}`)}</dt>
+                  <dd><a href={s.url} target="_blank" rel="noopener noreferrer" className="link-arrow">{t("visit")} {t(`common:channels.${s.platform}`)}<ExternalLink size={14} aria-hidden /><span className="sr-only">({t("common:btn.openLink")})</span></a></dd>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+          <div className="mt-16 grid gap-3 border-t border-navy/15 pt-6 text-sm text-slate">
             <p>{t("common:channels.sensitive")}</p>
             <p><span className="font-semibold text-navy">{t("legal")}:</span> {ORG.name}. <LLink to="privacy" className="underline underline-offset-4 hover:text-red">{t("common:footer.privacy")}</LLink></p>
           </div>

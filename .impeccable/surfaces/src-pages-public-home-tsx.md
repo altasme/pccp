@@ -11,14 +11,14 @@ Scope: full public site redesign, home first. Mode: Persuade. Audience: prospect
 
 ## Direction contract
 
-THESIS: The site is a credential. A chamber earns trust the way a diplomatic document does: engraved line work, ruled columns, a seal, and nothing decorative that is not also a mark of authenticity. It refuses the category default of cards, icon tiles, eyebrow labels, and a startup glow.
+THESIS: A chamber earns trust with real people, real places and a rigorous editorial system. Photo-led and modern: real PCCP photography and footage, large Manrope display type, ruled typographic registers instead of card grids, navy fields for ceremony, red only for action.
 
-OWN-WORLD: Intaglio navy ink on cool document white (not cream), deep navy fields for ceremony. Engraved guilloche rosettes and bands drawn as fine line work, one blind-embossed seal, hairline double rules, gold-foil hairline on navy only, red only as the seal and tiny marks. Libre Caslon Display for headings, Inter for text and small caps labels. Square corners, no shadows except a paper lift.
+OWN-WORLD: White and cool off-white grounds, deep navy fields, red reserved for primary actions and small marks. Manrope (headings) and Inter (text, pinned by the spec). Hairline and 2px navy rules carry structure; no icon tiles, no eyebrow labels, no ornament, no glow.
 
-STORY: Visitor sees a real record (photography, names, dated entries) set inside a rigorous system, understands PCCP is the institutional bridge between Poland and the Philippines, and takes the membership action.
+STORY: Visitor sees the two countries and the real record, understands PCCP is the institutional bridge between Poland and the Philippines, and takes the membership action.
 
-FIRST VIEWPORT: Full-bleed muted video under a flat navy tint, a thin engraved double-rule frame inset from the edges with guilloche corners, serif headline at left in white, primary button Explore Membership beside a quiet outline button, a guilloche seal at lower right, Warsaw and Manila clocks as a small caps strip on the bottom rule.
+FIRST VIEWPORT: Full-bleed muted footage under a navy scrim with film grain, kinetic headline at left, Explore Membership beside Discover PCCP, a four-cell link bar on the bottom edge.
 
-FORM: Credential letterhead (certificate and credential world), seed: 3ab6f4d7f63af216, position 1 of the user-chosen alternate (impeccable's pick card, chosen over the assigned wayfinding direction after the degraded roll).
+FORM: Photo-led modern, chosen by the user on 2026-12-21 after rejecting the credential letterhead.
 
-FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+FINISH: "unreviewed and undocumented is unfinished"
