@@ -1,7 +1,7 @@
 // Turns the legacy source images (assets-src/, fetched from the old pccp.ph by scripts/legacy-assets.json) into
 // responsive WebP files under public/assets/img and writes src/content/image-manifest.json with real dimensions.
 // Run: npm run images
-import { renameSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { renameSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import sharp from "sharp";
 
@@ -59,6 +59,13 @@ for (const s of sources) {
     continue;
   }
   await emit(key, () => sharp(s.file, { failOn: "none" }).rotate(), WIDTHS, { width: meta.width });
+}
+
+// Client photographs supplied directly (not from the legacy site): every file in assets-src/gallery/.
+for (const f of existsSync(`${SRC}/gallery`) ? readdirSync(`${SRC}/gallery`) : []) {
+  const file = `${SRC}/gallery/${f}`;
+  const meta = await sharp(file).metadata();
+  await emit(`gallery/${f.replace(extname(f), "")}`, () => sharp(file), WIDTHS, { width: meta.width });
 }
 
 // Logo: the supplied file, only resized. Never redrawn.

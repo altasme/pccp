@@ -19,7 +19,7 @@ export function TradeIndex() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.trade.title")} description={t("seo:seo.trade.desc")} />
-      <PageHero image="news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/06" eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
+      <PageHero image="gallery/poland-pavilion" eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
       <section className="section">
         <div className="container-x">
           <ul className="border-t-2 border-navy">

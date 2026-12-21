@@ -230,7 +230,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `events.title` | Upcoming Events | Nadchodzące wydarzenia |
 | `events.empty` | No upcoming events have been announced yet. | Nie ogłoszono jeszcze nadchodzących wydarzeń. |
 | `events.cta` | View events and activities | Zobacz wydarzenia i działania |
-| `cta.title` | Let's Build Stronger Business Connections. | Budujmy silniejsze relacje biznesowe. |
+| `cta.title` | Let's build stronger business connections. | Budujmy silniejsze relacje biznesowe. |
 | `cta.body` | Feel free to ask us anything about business opportunities, partnerships, and trade between Poland and the Philippines. | Zachęcamy do zadawania pytań dotyczących możliwości biznesowych, partnerstw i handlu między Polską a Filipinami. |
 | `cities.title` | Two countries, one partnership. | Dwa kraje, jedno partnerstwo. |
 | `cities.poland` | Poland | Polska |

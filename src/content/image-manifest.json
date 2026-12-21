@@ -611,5 +611,145 @@
   "ratio": 3.5735,
   "w": 997,
   "h": 279
+ },
+ "gallery/christmas-business-mixer": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "gallery/community-gathering": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "gallery/it-business-summit-2026": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "gallery/launch-address": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4911,
+  "w": 1600,
+  "h": 1073
+ },
+ "gallery/launch-conversation": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "gallery/launch-guests": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5152,
+  "w": 1600,
+  "h": 1056
+ },
+ "gallery/launch-networking": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "gallery/launch-reception": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "gallery/launch-toast": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "gallery/launch-venue": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "gallery/launch-welcome-address": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5717,
+  "w": 1600,
+  "h": 1018
+ },
+ "gallery/launch-welcome-screen": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "gallery/pavilion-opening": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.3333,
+  "w": 1600,
+  "h": 1200
+ },
+ "gallery/poland-pavilion": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.3333,
+  "w": 1600,
+  "h": 1200
  }
 }

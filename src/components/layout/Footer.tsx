@@ -5,8 +5,8 @@ import { CONTACT, ORG } from "../../content/site";
 import { mailto, contactSubject } from "../../lib/cta";
 import { splitPath } from "../../lib/locale";
 import { LLink, useLocale } from "../../lib/locale-context";
-import { ButtonLink } from "../ui/Button";
 import { Clocks } from "../sections/Clocks";
+import { ClosingBand } from "../sections/ClosingBand";
 import { InstagramIcon, LinkedInIcon } from "../ui/Icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
@@ -15,21 +15,14 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
   const { t } = useTranslation(["common", "home"]);
   const locale = useLocale();
   const rest = splitPath(useLocation().pathname).rest;
-  const onHome = rest === "" || rest === "contact" || rest === "privacy" || rest === "membership/apply";
+  const onHome = rest === "contact" || rest === "privacy" || rest === "membership/apply";
   const email = mailto(contactSubject(locale));
   const year = 2026;
   const col = "text-[0.95rem] text-white/75 no-underline hover:text-white";
   const head = "mb-5 block text-base font-bold text-white";
   return (
     <footer className="dark-surface relative overflow-hidden bg-navy-deep text-white">
-      {!onHome && (
-        <div className="border-b border-white/15">
-          <div className="container-x grid items-end gap-8 py-16 md:py-24 lg:grid-cols-[1.6fr_1fr]">
-            <p className="font-display text-[clamp(2.2rem,4.8vw,4.4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-white">{t("home:cta.title")}</p>
-            <div className="flex lg:justify-end"><ButtonLink to="contact" variant="red">{t("btn.contactPccp")}</ButtonLink></div>
-          </div>
-        </div>
-      )}
+      {!onHome && <ClosingBand />}
       <div className="container-x relative pb-8 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>

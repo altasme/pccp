@@ -36,7 +36,7 @@ export function Overview() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.about.title")} description={t("seo:seo.about.desc")} />
-      <PageHero eyebrow={t("common:nav.about")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }]} />
+      <PageHero image="gallery/launch-reception" eyebrow={t("common:nav.about")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }]} />
       <section className="section">
         <div className="container-x grid gap-14 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
@@ -106,7 +106,7 @@ export function MissionVision() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.missionVision.title")} description={t("seo:seo.missionVision.desc")} />
-      <PageHero eyebrow={t("common:nav.about")} title={t("mv.title")} lede={t("mv.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.missionVision"), to: "about/mission-vision" }]} />
+      <PageHero image="gallery/launch-welcome-address" eyebrow={t("common:nav.about")} title={t("mv.title")} lede={t("mv.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.missionVision"), to: "about/mission-vision" }]} />
       <section className="section bg-warm">
         <div className="container-x grid gap-6 lg:grid-cols-[1.7fr_1fr]">
           {block(t("mv.mission"), d.mission, "PH-03", true)}
@@ -127,7 +127,7 @@ export function Goals() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.goals.title")} description={t("seo:seo.goals.desc")} />
-      <PageHero eyebrow={t("common:nav.about")} title={t("goals.title")} lede={t("goals.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.goals"), to: "about/goals" }]} />
+      <PageHero image="gallery/pavilion-opening" eyebrow={t("common:nav.about")} title={t("goals.title")} lede={t("goals.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.goals"), to: "about/goals" }]} />
       <section className="section">
         <div className="container-x">
           {goals.length === 0 ? <Placeholder id="PH-04" /> : (
@@ -156,7 +156,7 @@ export function History() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.history.title")} description={t("seo:seo.history.desc")} />
-      <PageHero eyebrow={t("common:nav.about")} title={t("history.title")} lede={t("history.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.history"), to: "about/history" }]} />
+      <PageHero image="gallery/launch-venue" eyebrow={t("common:nav.about")} title={t("history.title")} lede={t("history.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.history"), to: "about/history" }]} />
       <section className="section">
         <div className="container-x grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <div>
@@ -192,7 +192,7 @@ export function Leadership() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.leadership.title")} description={t("seo:seo.leadership.desc")} />
-      <PageHero eyebrow={t("common:nav.about")} title={t("leadership.title")} lede={t("leadership.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.leadership"), to: "about/leadership" }]} />
+      <PageHero image="gallery/launch-address" eyebrow={t("common:nav.about")} title={t("leadership.title")} lede={t("leadership.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.leadership"), to: "about/leadership" }]} />
       <section className="section">
         <div className="container-x">
           <ul className="grid gap-14 sm:grid-cols-2 lg:grid-cols-3">

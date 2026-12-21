@@ -31,7 +31,7 @@ export function Membership() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.membership.title")} description={t("seo:seo.membership.desc")} />
-      <PageHero image="news/poland-philippines-it-business-summit-2025/05" eyebrow={t("common:nav.membership")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }]}>
+      <PageHero image="gallery/launch-networking" eyebrow={t("common:nav.membership")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }]}>
         <ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "membership_hero" })}>{t("common:btn.applyMembership")}</ButtonLink>
       </PageHero>
       <section className="section">
@@ -94,7 +94,7 @@ export function Apply() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.apply.title")} description={t("seo:seo.apply.desc")} />
-      <PageHero eyebrow={t("common:nav.membership")} title={t("apply.title")} lede={t("apply.lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }, { label: t("common:nav.apply"), to: "membership/apply" }]} />
+      <PageHero image="gallery/launch-conversation" eyebrow={t("common:nav.membership")} title={t("apply.title")} lede={t("apply.lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }, { label: t("common:nav.apply"), to: "membership/apply" }]} />
       <section className="section bg-warm">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-10">
           <Reveal className="border-t-2 border-navy pt-8">

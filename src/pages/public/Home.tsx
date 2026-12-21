@@ -5,13 +5,12 @@ import { LeaderCard } from "../../components/cards/LeaderCard";
 import { HeroSlideshow } from "../../components/sections/HeroSlideshow";
 import { Logo } from "../../components/layout/Logo";
 import { RiseWords } from "../../components/ui/RiseWords";
-import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
+import { ButtonLink } from "../../components/ui/Button";
 import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { getAbout, getLeadership, getMembership, getNewsList } from "../../content/getContent";
 import { CONTACT, HERO_SLIDES, ORG } from "../../content/site";
 import type { Locale, Localized, Leader, MembershipCategory, NewsSummary } from "../../content/types";
-import { contactSubject, mailto } from "../../lib/cta";
 import { formatDate } from "../../lib/format";
 import { LLink, isFallback, pickText, useLocale } from "../../lib/locale-context";
 import { abs, Seo } from "../../lib/seo";
@@ -27,6 +26,7 @@ export async function loader(): Promise<Data> {
   return { overview: about.overview, news: news.slice(0, 3), leaders, categories: membership.categories, benefits: membership.benefits };
 }
 
+const DOES_PHOTOS = ["gallery/launch-networking", "gallery/poland-pavilion", "gallery/launch-address", "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/04", "gallery/it-business-summit-2026", "gallery/launch-guests"];
 const DOES = [0, 1, 2, 3, 4, 5] as const;
 const HERO_LINKS = [
   { to: "membership", key: "common:nav.membership" },
@@ -52,7 +52,6 @@ export function Component() {
   const data = useLoaderData() as Data;
   const { t } = useTranslation(["home", "common", "news", "about", "membership"]);
   const locale = useLocale();
-  const email = mailto(contactSubject(locale));
   return (
     <>
       <HomeSeo locale={locale} />
@@ -126,8 +125,9 @@ export function Component() {
           </Reveal>
           <ul className="mt-14 border-t-2 border-navy">
             {DOES.map((i) => (
-              <Reveal as="li" key={i} className="group grid gap-3 border-b border-navy/20 py-8 transition-colors hover:bg-white md:grid-cols-[1.1fr_1fr] md:items-baseline md:gap-14 md:px-4 md:py-10 md:-mx-4">
-                <h3 className="font-display text-[clamp(1.8rem,3.4vw,3.1rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-navy transition-transform duration-500 group-hover:translate-x-2">{t(`does.items.${i}.title`)}</h3>
+              <Reveal as="li" key={i} className="group grid items-center gap-5 border-b border-navy/20 py-7 md:grid-cols-[11rem_1fr_1fr] md:gap-10 md:py-8">
+                <div className="hidden overflow-hidden rounded-md md:block"><Img k={DOES_PHOTOS[i]} alt="" sizes="11rem" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" /></div>
+                <h3 className="font-display text-[clamp(1.7rem,3vw,2.7rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-navy">{t(`does.items.${i}.title`)}</h3>
                 <p className="max-w-lg text-lg text-slate">{t(`does.items.${i}.body`)}</p>
               </Reveal>
             ))}
@@ -208,23 +208,6 @@ export function Component() {
         </div>
       </section>
 
-      {/* 10. Closing: brand red, a large invitation and a photograph */}
-      <section className="dark-surface relative isolate overflow-hidden bg-red py-[clamp(5rem,11vw,9.5rem)] text-white">
-        <div aria-hidden className="grain grain-static" />
-        <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-          <Reveal>
-            <h2 className="display text-white" style={{ fontSize: "clamp(2.4rem, 5.2vw, 4.8rem)" }}>{t("cta.title")}</h2>
-            <p className="mt-6 max-w-xl text-lg text-white/95">{t("cta.body")}</p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <ButtonLink to="contact" variant="light">{t("common:btn.contactPccp")}</ButtonLink>
-              {email && CONTACT.email && <ButtonExternal href={email} variant="ghost-light" onClick={() => track("contact_click", { channel: "email" })}>{CONTACT.email}</ButtonExternal>}
-            </div>
-          </Reveal>
-          <Reveal delay={120} className="hidden lg:block">
-            <div className="zoom shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]"><Img k="news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/01" alt="" sizes="40vw" className="aspect-[4/3] w-full object-cover" /></div>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

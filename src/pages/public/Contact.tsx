@@ -18,7 +18,7 @@ export function Contact() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.contact.title")} description={t("seo:seo.contact.desc")} />
-      <PageHero image="news/polish-community-gathering-in-manila/02" eyebrow={t("common:nav.contact")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.contact"), to: "contact" }]}>
+      <PageHero image="gallery/launch-toast" eyebrow={t("common:nav.contact")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.contact"), to: "contact" }]}>
         {email && CONTACT.email && <ButtonExternal href={email} variant="red" icon={<Mail size={18} aria-hidden />} onClick={() => track("contact_click", { channel: "email" })}>{t("email.cta")}</ButtonExternal>}
       </PageHero>
       <section className="section bg-warm">
