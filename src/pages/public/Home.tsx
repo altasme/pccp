@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
-import { NewsCard } from "../../components/cards/NewsCard";
 import { HeroRoute } from "../../components/sections/HeroRoute";
 import { HeroVideo } from "../../components/sections/HeroVideo";
 import { Logo } from "../../components/layout/Logo";
@@ -12,24 +11,23 @@ import { useCityTimes } from "../../lib/useCityTimes";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
-import { TRADE_PAGES } from "../../content/pages/trade";
-import { getAbout, getHistory, getLeadership, getMembership, getNewsList } from "../../content/getContent";
+import { getAbout, getLeadership, getMembership, getNewsList } from "../../content/getContent";
 import { CONTACT, HERO_VIDEO, ORG } from "../../content/site";
-import type { Locale, Localized, Leader, Milestone, MembershipCategory, NewsSummary } from "../../content/types";
+import type { Locale, Localized, Leader, MembershipCategory, NewsSummary } from "../../content/types";
 import { contactSubject, mailto } from "../../lib/cta";
-import { formatDate, formatDayMonth } from "../../lib/format";
+import { formatDate } from "../../lib/format";
 import { LLink, isFallback, pickAny, pickText, useLocale } from "../../lib/locale-context";
 import { abs, Seo } from "../../lib/seo";
 import { track } from "../../lib/analytics";
 
 type Data = {
   overview: Localized<string[]>;
-  news: NewsSummary[]; mosaic: NewsSummary[]; leaders: Leader[]; milestones: Milestone[]; categories: MembershipCategory[];
+  news: NewsSummary[]; leaders: Leader[]; categories: MembershipCategory[];
 };
 
 export async function loader(): Promise<Data> {
-  const [about, news, leaders, history, membership] = await Promise.all([getAbout(), getNewsList(), getLeadership(), getHistory(), getMembership()]);
-  return { overview: about.overview, news: news.slice(0, 3), mosaic: news.slice(3, 8), leaders, milestones: history.slice(0, 4), categories: membership.categories };
+  const [about, news, leaders, membership] = await Promise.all([getAbout(), getNewsList(), getLeadership(), getMembership()]);
+  return { overview: about.overview, news: news.slice(0, 3), leaders, categories: membership.categories };
 }
 
 const DOES = [0, 1, 2, 3, 4, 5] as const;
@@ -142,60 +140,21 @@ export function Component() {
         <div className="absolute left-1/2 top-1/2 z-10 hidden h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red font-display text-lg font-bold text-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] md:flex" role="img" aria-label={t("common:time.ahead", { count: times.diff })}>+{times.diff}h</div>
       </section>
 
-      {/* 4. What PCCP does: sticky photograph, large list */}
+      {/* 4. What PCCP does: a large typographic index of the six areas of work */}
       <section className="section bg-warm">
-        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <h2 className="h2" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("does.title")}</h2>
-              <p className="mt-5 max-w-sm text-slate">{t("does.note")}</p>
-              <div className="zoom mt-10"><Still name="meeting" className="aspect-[4/3] w-full object-cover object-[28%_50%]" sizes="(min-width: 1024px) 40vw, 100vw" /></div>
-            </div>
+        <div className="container-x">
+          <Reveal className="max-w-3xl">
+            <h2 className="h2" style={{ fontSize: "clamp(2.4rem, 4.6vw, 4.2rem)" }}>{t("does.title")}</h2>
+            <p className="mt-5 max-w-xl text-lg text-slate">{t("does.note")}</p>
           </Reveal>
-          <ul className="divide-y divide-navy/15 border-y border-navy/15 lg:col-span-6 lg:col-start-7">
+          <ul className="mt-14 border-t-2 border-navy">
             {DOES.map((i) => (
-              <Reveal as="li" key={i} className="group py-9 transition-colors">
-                <h3 className="font-display text-[clamp(1.5rem,2.3vw,2.1rem)] font-bold leading-tight tracking-tight text-navy">{t(`does.items.${i}.title`)}</h3>
-                <p className="mt-3 max-w-xl text-slate">{t(`does.items.${i}.body`)}</p>
+              <Reveal as="li" key={i} className="group grid gap-3 border-b border-navy/20 py-8 transition-colors hover:bg-white md:grid-cols-[1.1fr_1fr] md:items-baseline md:gap-14 md:px-4 md:py-10 md:-mx-4">
+                <h3 className="font-display text-[clamp(1.8rem,3.4vw,3.1rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-navy transition-transform duration-500 group-hover:translate-x-2">{t(`does.items.${i}.title`)}</h3>
+                <p className="max-w-lg text-lg text-slate">{t(`does.items.${i}.body`)}</p>
               </Reveal>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* 5. The Poland-Philippines connection: dated entries */}
-      <section className="dark-surface bg-navy py-[clamp(5rem,10vw,9rem)] text-white">
-        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
-          <Reveal>
-            <h2 className="h2 text-white" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("bridge.title")}</h2>
-            <p className="lede mt-5">{t("bridge.body")}</p>
-            <div className="mt-8"><LLink to="about/history" className="link-arrow">{t("bridge.timeline")}</LLink></div>
-            <div className="mt-12 text-sm text-white/75">
-              <p className="mb-2 font-semibold text-white">{t("bridge.trade")}</p>
-              <ul className="flex flex-col">
-                {TRADE_PAGES.map((p) => (
-                  <li key={p.slug}><LLink to={`trade-investment/${p.slug}`} className="inline-flex min-h-[2.75rem] items-center text-white underline decoration-white/40 hover:decoration-white">{t(`common:trade.${p.slug}`)}</LLink></li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-          {data.milestones.length > 0 && (
-            <ol className="divide-y divide-white/20 border-y border-white/20">
-              {data.milestones.map((m, i) => (
-                <Reveal as="li" key={m.id} delay={i * 80} className="grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-8">
-                  <p className="label">
-                    {m.precision === "range" && m.endDate ? `${formatDayMonth(m.date, locale)} to ${formatDate(m.endDate, locale, "medium")}` : formatDate(m.date, locale, "medium")}
-                  </p>
-                  <div>
-                    <h3 className="text-xl text-white sm:text-2xl">
-                      {m.href ? <LLink to={m.href} className="text-white no-underline hover:underline" lang={isFallback(m.title, locale) ? "en" : undefined}>{pickText(m.title, locale)}</LLink> : pickText(m.title, locale)}
-                    </h3>
-                    <p className="mt-2 text-[0.95rem] text-white/75" lang={isFallback(m.body, locale) ? "en" : undefined}>{pickText(m.body, locale)}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
-          )}
         </div>
       </section>
 
@@ -211,29 +170,6 @@ export function Component() {
             <ul className="grid gap-8 sm:grid-cols-3">
               {data.leaders.map((l, i) => (
                 <Reveal as="li" key={l.id} delay={i * 110}><LeaderCard leader={l} size="sm" /></Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* 7. Recent activity: a horizontal photo reel that bleeds off the right edge */}
-      {data.mosaic.length >= 3 && (
-        <section className="section-tight overflow-hidden bg-warm">
-          <div className="container-x flex flex-wrap items-baseline justify-between gap-6">
-            <Reveal><h2 className="h2" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("activity.title")}</h2></Reveal>
-            <Reveal><LLink to="events" className="link-arrow">{t("activity.cta")}</LLink></Reveal>
-          </div>
-          <div role="region" aria-label={t("activity.title")} tabIndex={0} className="reel mt-10 snap-x snap-mandatory overflow-x-auto pb-6">
-            <ul className="flex w-max gap-5 pl-[max(1.25rem,calc((100vw-80rem)/2+2.5rem))] pr-8">
-              {data.mosaic.map((n) => (
-                <li key={n.slug} className="w-[78vw] max-w-[26rem] flex-none snap-start sm:w-[26rem]">
-                  <LLink to={`news/${n.slug}`} className="group relative block overflow-hidden rounded-xl no-underline">
-                    <Img k={n.cover.key} alt="" sizes="26rem" className="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent" />
-                    <p className="absolute inset-x-0 bottom-0 p-6 font-display text-xl font-bold leading-snug tracking-tight text-white group-hover:underline" lang={isFallback(n.title, locale) ? "en" : undefined}>{pickText(n.title, locale)}</p>
-                  </LLink>
-                </li>
               ))}
             </ul>
           </div>
@@ -272,29 +208,25 @@ export function Component() {
         </div>
       </section>
 
-      {/* 9. News and events */}
-      <section className="section bg-warm">
-        <div className="container-x grid gap-16 lg:grid-cols-[2fr_1fr]">
-          <div>
-            <Reveal className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className="h2" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("news.title")}</h2>
-              <LLink to="news" className="link-arrow">{t("common:btn.viewAll")}</LLink>
-            </Reveal>
-            {data.news.length ? (
-              <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
-                {data.news.map((n, i) => (
-                  <Reveal as="li" key={n.slug} delay={i * 90} className={i === 0 ? "sm:col-span-2" : ""}><NewsCard item={n} variant={i === 0 ? "feature" : "default"} /></Reveal>
-                ))}
-              </ul>
-            ) : <p className="mt-10 text-slate">{t("news.empty")}</p>}
-          </div>
-          <div>
-            <Reveal><h2 className="h2" style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.8rem)" }}>{t("events.title")}</h2></Reveal>
-            <Reveal delay={100} className="plate mt-10 p-7">
-              <p className="font-display text-xl font-bold leading-snug tracking-tight text-navy">{t("events.empty")}</p>
-              <div className="mt-6"><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
-            </Reveal>
-          </div>
+      {/* 9. Latest from PCCP: a quiet, text-only list so the page does not read as a news site */}
+      <section className="section-tight bg-warm">
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-4">
+            <h2 className="h2" style={{ fontSize: "clamp(1.9rem, 3.2vw, 2.8rem)" }}>{t("news.title")}</h2>
+            <p className="mt-4 text-slate">{t("events.empty")}</p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2"><LLink to="news" className="link-arrow">{t("common:btn.viewAll")}</LLink><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
+          </Reveal>
+          <ul className="divide-y divide-navy/15 border-y border-navy/15 lg:col-span-7 lg:col-start-6">
+            {data.news.map((n, i) => (
+              <Reveal as="li" key={n.slug} delay={i * 70}>
+                <LLink to={`news/${n.slug}`} lang={isFallback(n.title, locale) ? "en" : undefined} className="group grid items-baseline gap-1 py-6 no-underline sm:grid-cols-[8.5rem_1fr_auto] sm:gap-6">
+                  <time dateTime={n.date} className="text-sm font-semibold text-slate">{formatDate(n.date, locale)}</time>
+                  <span className="font-display text-xl font-bold leading-snug tracking-tight text-navy group-hover:underline">{pickText(n.title, locale)}</span>
+                  <ArrowUpRight size={20} aria-hidden className="hidden text-navy/60 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block" />
+                </LLink>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
