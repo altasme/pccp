@@ -340,14 +340,101 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | Key | English | Polish (draft) |
 |---|---|---|
 | `title` | Trade and Investment | Handel i inwestycje |
-| `lede` | PCCP supports business between Poland and the Philippines. These pages will carry verified guidance as PCCP supplies it. | PCCP wspiera biznes między Polską a Filipinami. Te strony będą zawierać zweryfikowane wskazówki, gdy PCCP je dostarczy. |
-| `intro.poland-philippines-cooperation` | PCCP works to strengthen economic, cultural, and social cooperation between Poland and the Philippines, together with public institutions including the Polish Embassy and the Polish Investment and Trade Agency (PAIH). | PCCP działa na rzecz wzmacniania współpracy gospodarczej, kulturalnej i społecznej między Polską a Filipinami, wspólnie z instytucjami publicznymi, w tym Ambasadą RP i Polską Agencją Inwestycji i Handlu (PAIH). |
-| `intro.doing-business-in-the-philippines` | PCCP supports Polish businesses entering the Philippine market. | PCCP wspiera polskie firmy wchodzące na rynek filipiński. |
-| `intro.doing-business-in-poland` | PCCP supports Filipino companies seeking partnerships in Poland, and looks toward the European Union. | PCCP wspiera filipińskie przedsiębiorstwa poszukujące partnerów w Polsce i patrzy w kierunku Unii Europejskiej. |
-| `intro.investment-opportunities` | PCCP facilitates meetings, B2B contacts, and investment missions between companies, investors, and public institutions. | PCCP ułatwia spotkania, kontakty B2B i misje inwestycyjne między firmami, inwestorami i instytucjami publicznymi. |
-| `intro.networking-partnerships` | PCCP facilitates networking and B2B meetings between Polish and Filipino companies and institutions. | PCCP ułatwia networking i spotkania B2B między polskimi i filipińskimi firmami oraz instytucjami. |
+| `lede` | Whether you are entering the Philippines, looking toward Poland and Europe, or searching for partners and investment, this is where to start. | Niezależnie od tego, czy wchodzisz na Filipiny, patrzysz w stronę Polski i Europy, czy szukasz partnerów i inwestycji, zacznij tutaj. |
+| `intro.poland-philippines-cooperation` | Two countries, one growing partnership. PCCP works with public institutions on both sides, so your business can build on the relations between Poland and the Philippines. | Dwa kraje, jedno rosnące partnerstwo. PCCP współpracuje z instytucjami publicznymi po obu stronach, aby Twoja firma mogła budować na relacjach między Polską a Filipinami. |
+| `intro.doing-business-in-the-philippines` | Enter the Philippine market with a chamber that connects both sides. PCCP supports Polish businesses taking their first and next steps in the Philippines. | Wejdź na rynek filipiński z izbą, która łączy obie strony. PCCP wspiera polskie firmy w ich pierwszych i kolejnych krokach na Filipinach. |
+| `intro.doing-business-in-poland` | Poland can be your way into the European Union. PCCP supports Filipino companies seeking partners in Poland and across the EU. | Polska może być Twoją drogą do Unii Europejskiej. PCCP wspiera filipińskie firmy szukające partnerów w Polsce i w całej UE. |
+| `intro.investment-opportunities` | Opportunity is built on the right meetings. PCCP brings companies, investors, and public institutions to the same table. | Okazje rodzą się z właściwych spotkań. PCCP zaprasza firmy, inwestorów i instytucje publiczne do jednego stołu. |
+| `intro.networking-partnerships` | Your next partner may be one conversation away. PCCP connects Polish and Filipino entrepreneurs, investors, and institutions. | Twój kolejny partner może być o jedną rozmowę stąd. PCCP łączy polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje. |
 | `body.pending` | Detailed guidance for this page is being prepared with PCCP. It will be published only once it has been verified. | Szczegółowe wskazówki dla tej strony są przygotowywane wraz z PCCP. Zostaną opublikowane dopiero po weryfikacji. |
 | `related.title` | Related activity from PCCP | Powiązane działania PCCP |
 | `related.empty` | No related activity has been published yet. | Nie opublikowano jeszcze powiązanych działań. |
-| `help.title` | Questions about this topic? | Pytania w tym temacie? |
-| `help.body` | Write to the chamber and describe what you are looking for. | Napisz do izby i opisz, czego szukasz. |
+| `help.title` | Tell us what you are looking for. | Napisz, czego szukasz. |
+| `help.body` | Write to the chamber with a short description of your company and your plans. | Napisz do izby, krótko opisując swoją firmę i plany. |
+| `how.title` | How the chamber can help you | Jak izba może Ci pomóc |
+| `for.title` | Who it is for | Dla kogo |
+| `page.poland-philippines-cooperation.lead` | Strong business starts with strong relations between countries. | Silny biznes zaczyna się od silnych relacji między krajami. |
+| `page.poland-philippines-cooperation.body.0` | PCCP works to strengthen economic, cultural, and social cooperation between Poland and the Philippines. It does this together with public institutions, including the Polish Embassy in Manila and the Polish Investment and Trade Agency (PAIH), and with local chambers of commerce. | PCCP działa na rzecz wzmacniania współpracy gospodarczej, kulturalnej i społecznej między Polską a Filipinami. Robi to wspólnie z instytucjami publicznymi, w tym z Ambasadą RP w Manili i Polską Agencją Inwestycji i Handlu (PAIH), oraz z lokalnymi izbami gospodarczymi. |
+| `page.poland-philippines-cooperation.body.1` | For your company, that cooperation means a clearer path: the right introductions, a place at the events where both business communities meet, and a chamber that works alongside the institutions shaping relations between the two countries. | Dla Twojej firmy ta współpraca oznacza prostszą drogę: właściwe kontakty, miejsce na wydarzeniach, na których spotykają się obie społeczności biznesowe, oraz izbę, która działa obok instytucji kształtujących relacje między oboma krajami. |
+| `page.poland-philippines-cooperation.help.0.title` | Introductions through institutions | Kontakty przez instytucje |
+| `page.poland-philippines-cooperation.help.0.body` | Meet the people behind Polish and Philippine trade and investment through PCCP's cooperation with the Polish Embassy, PAIH, and local chambers. | Poznaj ludzi stojących za polsko-filipińskim handlem i inwestycjami dzięki współpracy PCCP z Ambasadą RP, PAIH i lokalnymi izbami. |
+| `page.poland-philippines-cooperation.help.1.title` | Events that bring both sides together | Wydarzenia łączące obie strony |
+| `page.poland-philippines-cooperation.help.1.body` | Receive invitations to business events, forums, and trade missions where Polish and Filipino companies and institutions meet. | Otrzymuj zaproszenia na wydarzenia biznesowe, fora i misje handlowe, na których spotykają się polskie i filipińskie firmy oraz instytucje. |
+| `page.poland-philippines-cooperation.help.2.title` | Visibility for your company | Widoczność Twojej firmy |
+| `page.poland-philippines-cooperation.help.2.body` | Have your company promoted on PCCP's platforms and media channels. | Promuj swoją firmę na platformach i w kanałach medialnych PCCP. |
+| `page.poland-philippines-cooperation.help.3.title` | Guidance across two frameworks | Wsparcie w dwóch systemach |
+| `page.poland-philippines-cooperation.help.3.body` | Get support in navigating the regulatory and investment frameworks of Poland and the Philippines. | Uzyskaj wsparcie w poruszaniu się po ramach regulacyjnych i inwestycyjnych Polski i Filipin. |
+| `page.poland-philippines-cooperation.who.0.title` | Polish companies | Polskie firmy |
+| `page.poland-philippines-cooperation.who.0.body` | Building a presence in the Philippines and Southeast Asia. | Budujące obecność na Filipinach i w Azji Południowo-Wschodniej. |
+| `page.poland-philippines-cooperation.who.1.title` | Filipino companies | Filipińskie firmy |
+| `page.poland-philippines-cooperation.who.1.body` | Looking for partners in Poland and the European Union. | Szukające partnerów w Polsce i Unii Europejskiej. |
+| `page.poland-philippines-cooperation.who.2.title` | Institutions and organizations | Instytucje i organizacje |
+| `page.poland-philippines-cooperation.who.2.body` | Ready to take part in Polish-Philippine cooperation. | Gotowe do udziału we współpracy polsko-filipińskiej. |
+| `page.doing-business-in-the-philippines.lead` | Your first steps in the Philippines, taken with the right partners. | Twoje pierwsze kroki na Filipinach, stawiane z właściwymi partnerami. |
+| `page.doing-business-in-the-philippines.body.0` | Entering a new market is easier when you are not starting from zero. PCCP supports Polish businesses entering the Philippine market and connects them with Filipino entrepreneurs, investors, and institutions. | Wejście na nowy rynek jest łatwiejsze, gdy nie zaczynasz od zera. PCCP wspiera polskie firmy wchodzące na rynek filipiński i łączy je z filipińskimi przedsiębiorcami, inwestorami oraz instytucjami. |
+| `page.doing-business-in-the-philippines.body.1` | Through business delegations and investment missions, PCCP has brought Polish companies into direct contact with Philippine cities and companies, from Batangas City to Malolos in Bulacan. As a member, your company can be part of that work. | Dzięki delegacjom biznesowym i misjom inwestycyjnym PCCP zapewniła polskim firmom bezpośredni kontakt z filipińskimi miastami i przedsiębiorstwami, od Batangas City po Malolos w prowincji Bulacan. Jako członek Twoja firma może być częścią tej pracy. |
+| `page.doing-business-in-the-philippines.help.0.title` | Direct introductions | Bezpośrednie kontakty |
+| `page.doing-business-in-the-philippines.help.0.body` | Access PCCP's business network and direct introductions to potential Philippine partners. | Korzystaj z sieci biznesowej PCCP i bezpośrednich kontaktów z potencjalnymi partnerami na Filipinach. |
+| `page.doing-business-in-the-philippines.help.1.title` | Delegations and missions | Delegacje i misje |
+| `page.doing-business-in-the-philippines.help.1.body` | Take part in visits and investment missions to Philippine cities and companies. | Weź udział w wizytach i misjach inwestycyjnych do filipińskich miast i firm. |
+| `page.doing-business-in-the-philippines.help.2.title` | Regulatory orientation | Orientacja w przepisach |
+| `page.doing-business-in-the-philippines.help.2.body` | Get support in navigating the Philippine regulatory and investment framework. | Uzyskaj wsparcie w poruszaniu się po filipińskich ramach regulacyjnych i inwestycyjnych. |
+| `page.doing-business-in-the-philippines.help.3.title` | A visible presence | Widoczna obecność |
+| `page.doing-business-in-the-philippines.help.3.body` | Show your products and expertise at business events and trade fairs, and on PCCP's platforms and media channels. | Pokaż swoje produkty i wiedzę na wydarzeniach biznesowych i targach oraz na platformach i w kanałach medialnych PCCP. |
+| `page.doing-business-in-the-philippines.who.0.title` | Exporters | Eksporterzy |
+| `page.doing-business-in-the-philippines.who.0.body` | Polish companies looking for buyers, distributors, or partners in the Philippines. | Polskie firmy szukające odbiorców, dystrybutorów lub partnerów na Filipinach. |
+| `page.doing-business-in-the-philippines.who.1.title` | Investors | Inwestorzy |
+| `page.doing-business-in-the-philippines.who.1.body` | Polish investors exploring the Philippine market. | Polscy inwestorzy poznający rynek filipiński. |
+| `page.doing-business-in-the-philippines.who.2.title` | Service providers | Usługodawcy |
+| `page.doing-business-in-the-philippines.who.2.body` | Polish firms ready to work with Philippine clients and partners. | Polskie firmy gotowe do pracy z filipińskimi klientami i partnerami. |
+| `page.doing-business-in-poland.lead` | From the Philippines to Poland, and on to Europe. | Z Filipin do Polski, a dalej do Europy. |
+| `page.doing-business-in-poland.body.0` | Poland is a member of the European Union and part of its single market. For a Filipino company, a partner in Poland can be the start of a wider European story. | Polska jest członkiem Unii Europejskiej i częścią jej jednolitego rynku. Dla filipińskiej firmy partner w Polsce może być początkiem szerszej europejskiej historii. |
+| `page.doing-business-in-poland.body.1` | PCCP supports Filipino companies seeking partnerships in Poland and the European Union. It works with the Polish Embassy in Manila and the Polish Investment and Trade Agency (PAIH), and connects you with Polish entrepreneurs, investors, and institutions. | PCCP wspiera filipińskie firmy poszukujące partnerów w Polsce i Unii Europejskiej. Współpracuje z Ambasadą RP w Manili i Polską Agencją Inwestycji i Handlu (PAIH) oraz łączy Cię z polskimi przedsiębiorcami, inwestorami i instytucjami. |
+| `page.doing-business-in-poland.help.0.title` | Partners in Poland | Partnerzy w Polsce |
+| `page.doing-business-in-poland.help.0.body` | Access PCCP's network and direct introductions to potential Polish partners. | Korzystaj z sieci PCCP i bezpośrednich kontaktów z potencjalnymi polskimi partnerami. |
+| `page.doing-business-in-poland.help.1.title` | Institutional contacts | Kontakty instytucjonalne |
+| `page.doing-business-in-poland.help.1.body` | Benefit from PCCP's cooperation with the Polish Embassy and PAIH. | Korzystaj ze współpracy PCCP z Ambasadą RP i PAIH. |
+| `page.doing-business-in-poland.help.2.title` | Regulatory orientation | Orientacja w przepisach |
+| `page.doing-business-in-poland.help.2.body` | Get support in navigating the Polish regulatory and investment framework. | Uzyskaj wsparcie w poruszaniu się po polskich ramach regulacyjnych i inwestycyjnych. |
+| `page.doing-business-in-poland.help.3.title` | Events and missions | Wydarzenia i misje |
+| `page.doing-business-in-poland.help.3.body` | Receive invitations to events, forums, and trade missions. | Otrzymuj zaproszenia na wydarzenia, fora i misje handlowe. |
+| `page.doing-business-in-poland.who.0.title` | Filipino exporters | Filipińscy eksporterzy |
+| `page.doing-business-in-poland.who.0.body` | Looking for buyers and distributors in Poland and the EU. | Szukający odbiorców i dystrybutorów w Polsce i UE. |
+| `page.doing-business-in-poland.who.1.title` | Growing companies | Rozwijające się firmy |
+| `page.doing-business-in-poland.who.1.body` | Ready to open a European chapter of their business. | Gotowe otworzyć europejski rozdział swojej działalności. |
+| `page.doing-business-in-poland.who.2.title` | Partners and investors | Partnerzy i inwestorzy |
+| `page.doing-business-in-poland.who.2.body` | Seeking Polish partners for joint projects. | Szukający polskich partnerów do wspólnych projektów. |
+| `page.investment-opportunities.lead` | Where investors, companies, and institutions meet. | Tu spotykają się inwestorzy, firmy i instytucje. |
+| `page.investment-opportunities.body.0` | Good investments start with good information and trusted contacts. PCCP facilitates meetings, B2B contacts, and investment missions between companies, investors, and public institutions in Poland and the Philippines. | Dobre inwestycje zaczynają się od dobrej informacji i zaufanych kontaktów. PCCP ułatwia spotkania, kontakty B2B i misje inwestycyjne między firmami, inwestorami i instytucjami publicznymi w Polsce i na Filipinach. |
+| `page.investment-opportunities.body.1` | PCCP-facilitated delegations have explored business and investment opportunities in Philippine cities, including Batangas City and Malolos in Bulacan. | Delegacje organizowane z udziałem PCCP poznawały możliwości biznesowe i inwestycyjne w filipińskich miastach, w tym w Batangas City i Malolos w prowincji Bulacan. |
+| `page.investment-opportunities.help.0.title` | Investment missions | Misje inwestycyjne |
+| `page.investment-opportunities.help.0.body` | Join missions that explore business and investment opportunities in Philippine cities. | Dołącz do misji poznających możliwości biznesowe i inwestycyjne w filipińskich miastach. |
+| `page.investment-opportunities.help.1.title` | B2B meetings | Spotkania B2B |
+| `page.investment-opportunities.help.1.body` | Meet companies and investors through PCCP's B2B contacts and meetings. | Poznawaj firmy i inwestorów dzięki kontaktom i spotkaniom B2B organizowanym przez PCCP. |
+| `page.investment-opportunities.help.2.title` | Access to institutions | Dostęp do instytucji |
+| `page.investment-opportunities.help.2.body` | Connect with public institutions through PCCP's cooperation with the Polish Embassy, PAIH, and local chambers. | Nawiąż kontakt z instytucjami publicznymi dzięki współpracy PCCP z Ambasadą RP, PAIH i lokalnymi izbami. |
+| `page.investment-opportunities.help.3.title` | Framework support | Wsparcie w przepisach |
+| `page.investment-opportunities.help.3.body` | Get support in navigating regulatory and investment frameworks in both countries. | Uzyskaj wsparcie w poruszaniu się po ramach regulacyjnych i inwestycyjnych w obu krajach. |
+| `page.investment-opportunities.who.0.title` | Investors | Inwestorzy |
+| `page.investment-opportunities.who.0.body` | Looking at opportunities in the Philippines or in Poland. | Szukający okazji na Filipinach lub w Polsce. |
+| `page.investment-opportunities.who.1.title` | Companies | Firmy |
+| `page.investment-opportunities.who.1.body` | Seeking partners or investors for projects between the two countries. | Szukające partnerów lub inwestorów do projektów między oboma krajami. |
+| `page.investment-opportunities.who.2.title` | Public institutions | Instytucje publiczne |
+| `page.investment-opportunities.who.2.body` | Ready to present opportunities to Polish or Philippine business. | Gotowe przedstawić możliwości polskiemu lub filipińskiemu biznesowi. |
+| `page.networking-partnerships.lead` | A network built for business between Poland and the Philippines. | Sieć stworzona dla biznesu między Polską a Filipinami. |
+| `page.networking-partnerships.body.0` | Partnerships grow from trust, and trust grows from meeting people. PCCP facilitates networking and B2B meetings between Polish and Filipino companies and institutions, from business forums to community gatherings. | Partnerstwa rodzą się z zaufania, a zaufanie ze spotkań z ludźmi. PCCP ułatwia networking i spotkania B2B między polskimi i filipińskimi firmami oraz instytucjami, od forów biznesowych po spotkania społeczności. |
+| `page.networking-partnerships.body.1` | As a member, you join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations. | Jako członek dołączasz do rosnącej społeczności profesjonalistów i firm zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
+| `page.networking-partnerships.help.0.title` | An exclusive network | Ekskluzywna sieć |
+| `page.networking-partnerships.help.0.body` | Access an exclusive business network and direct introductions to potential partners. | Uzyskaj dostęp do ekskluzywnej sieci biznesowej i bezpośrednich kontaktów z potencjalnymi partnerami. |
+| `page.networking-partnerships.help.1.title` | B2B meetings | Spotkania B2B |
+| `page.networking-partnerships.help.1.body` | Meet the right companies through PCCP's networking and B2B meetings. | Poznawaj właściwe firmy podczas spotkań networkingowych i B2B organizowanych przez PCCP. |
+| `page.networking-partnerships.help.2.title` | Events and forums | Wydarzenia i fora |
+| `page.networking-partnerships.help.2.body` | Receive invitations to events, forums, and trade missions. | Otrzymuj zaproszenia na wydarzenia, fora i misje handlowe. |
+| `page.networking-partnerships.help.3.title` | Visibility | Widoczność |
+| `page.networking-partnerships.help.3.body` | Have your company promoted on PCCP's platforms and media channels. | Promuj swoją firmę na platformach i w kanałach medialnych PCCP. |
+| `page.networking-partnerships.who.0.title` | Entrepreneurs | Przedsiębiorcy |
+| `page.networking-partnerships.who.0.body` | Building business between Poland and the Philippines. | Budujący biznes między Polską a Filipinami. |
+| `page.networking-partnerships.who.1.title` | Professionals | Profesjonaliści |
+| `page.networking-partnerships.who.1.body` | Working between the Polish and Philippine business communities. | Działający między polską a filipińską społecznością biznesową. |
+| `page.networking-partnerships.who.2.title` | Institutions | Instytucje |
+| `page.networking-partnerships.who.2.body` | Looking for business partners on either side. | Szukające partnerów biznesowych po obu stronach. |

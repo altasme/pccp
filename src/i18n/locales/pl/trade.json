@@ -1,12 +1,12 @@
 {
   "title": "Handel i inwestycje",
-  "lede": "PCCP wspiera biznes między Polską a Filipinami. Te strony będą zawierać zweryfikowane wskazówki, gdy PCCP je dostarczy.",
+  "lede": "Niezależnie od tego, czy wchodzisz na Filipiny, patrzysz w stronę Polski i Europy, czy szukasz partnerów i inwestycji, zacznij tutaj.",
   "intro": {
-    "poland-philippines-cooperation": "PCCP działa na rzecz wzmacniania współpracy gospodarczej, kulturalnej i społecznej między Polską a Filipinami, wspólnie z instytucjami publicznymi, w tym Ambasadą RP i Polską Agencją Inwestycji i Handlu (PAIH).",
-    "doing-business-in-the-philippines": "PCCP wspiera polskie firmy wchodzące na rynek filipiński.",
-    "doing-business-in-poland": "PCCP wspiera filipińskie przedsiębiorstwa poszukujące partnerów w Polsce i patrzy w kierunku Unii Europejskiej.",
-    "investment-opportunities": "PCCP ułatwia spotkania, kontakty B2B i misje inwestycyjne między firmami, inwestorami i instytucjami publicznymi.",
-    "networking-partnerships": "PCCP ułatwia networking i spotkania B2B między polskimi i filipińskimi firmami oraz instytucjami."
+    "poland-philippines-cooperation": "Dwa kraje, jedno rosnące partnerstwo. PCCP współpracuje z instytucjami publicznymi po obu stronach, aby Twoja firma mogła budować na relacjach między Polską a Filipinami.",
+    "doing-business-in-the-philippines": "Wejdź na rynek filipiński z izbą, która łączy obie strony. PCCP wspiera polskie firmy w ich pierwszych i kolejnych krokach na Filipinach.",
+    "doing-business-in-poland": "Polska może być Twoją drogą do Unii Europejskiej. PCCP wspiera filipińskie firmy szukające partnerów w Polsce i w całej UE.",
+    "investment-opportunities": "Okazje rodzą się z właściwych spotkań. PCCP zaprasza firmy, inwestorów i instytucje publiczne do jednego stołu.",
+    "networking-partnerships": "Twój kolejny partner może być o jedną rozmowę stąd. PCCP łączy polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje."
   },
   "body": {
     "pending": "Szczegółowe wskazówki dla tej strony są przygotowywane wraz z PCCP. Zostaną opublikowane dopiero po weryfikacji."
@@ -16,7 +16,210 @@
     "empty": "Nie opublikowano jeszcze powiązanych działań."
   },
   "help": {
-    "title": "Pytania w tym temacie?",
-    "body": "Napisz do izby i opisz, czego szukasz."
+    "title": "Napisz, czego szukasz.",
+    "body": "Napisz do izby, krótko opisując swoją firmę i plany."
+  },
+  "how": {
+    "title": "Jak izba może Ci pomóc"
+  },
+  "for": {
+    "title": "Dla kogo"
+  },
+  "page": {
+    "poland-philippines-cooperation": {
+      "lead": "Silny biznes zaczyna się od silnych relacji między krajami.",
+      "body": {
+        "0": "PCCP działa na rzecz wzmacniania współpracy gospodarczej, kulturalnej i społecznej między Polską a Filipinami. Robi to wspólnie z instytucjami publicznymi, w tym z Ambasadą RP w Manili i Polską Agencją Inwestycji i Handlu (PAIH), oraz z lokalnymi izbami gospodarczymi.",
+        "1": "Dla Twojej firmy ta współpraca oznacza prostszą drogę: właściwe kontakty, miejsce na wydarzeniach, na których spotykają się obie społeczności biznesowe, oraz izbę, która działa obok instytucji kształtujących relacje między oboma krajami."
+      },
+      "help": {
+        "0": {
+          "title": "Kontakty przez instytucje",
+          "body": "Poznaj ludzi stojących za polsko-filipińskim handlem i inwestycjami dzięki współpracy PCCP z Ambasadą RP, PAIH i lokalnymi izbami."
+        },
+        "1": {
+          "title": "Wydarzenia łączące obie strony",
+          "body": "Otrzymuj zaproszenia na wydarzenia biznesowe, fora i misje handlowe, na których spotykają się polskie i filipińskie firmy oraz instytucje."
+        },
+        "2": {
+          "title": "Widoczność Twojej firmy",
+          "body": "Promuj swoją firmę na platformach i w kanałach medialnych PCCP."
+        },
+        "3": {
+          "title": "Wsparcie w dwóch systemach",
+          "body": "Uzyskaj wsparcie w poruszaniu się po ramach regulacyjnych i inwestycyjnych Polski i Filipin."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Polskie firmy",
+          "body": "Budujące obecność na Filipinach i w Azji Południowo-Wschodniej."
+        },
+        "1": {
+          "title": "Filipińskie firmy",
+          "body": "Szukające partnerów w Polsce i Unii Europejskiej."
+        },
+        "2": {
+          "title": "Instytucje i organizacje",
+          "body": "Gotowe do udziału we współpracy polsko-filipińskiej."
+        }
+      }
+    },
+    "doing-business-in-the-philippines": {
+      "lead": "Twoje pierwsze kroki na Filipinach, stawiane z właściwymi partnerami.",
+      "body": {
+        "0": "Wejście na nowy rynek jest łatwiejsze, gdy nie zaczynasz od zera. PCCP wspiera polskie firmy wchodzące na rynek filipiński i łączy je z filipińskimi przedsiębiorcami, inwestorami oraz instytucjami.",
+        "1": "Dzięki delegacjom biznesowym i misjom inwestycyjnym PCCP zapewniła polskim firmom bezpośredni kontakt z filipińskimi miastami i przedsiębiorstwami, od Batangas City po Malolos w prowincji Bulacan. Jako członek Twoja firma może być częścią tej pracy."
+      },
+      "help": {
+        "0": {
+          "title": "Bezpośrednie kontakty",
+          "body": "Korzystaj z sieci biznesowej PCCP i bezpośrednich kontaktów z potencjalnymi partnerami na Filipinach."
+        },
+        "1": {
+          "title": "Delegacje i misje",
+          "body": "Weź udział w wizytach i misjach inwestycyjnych do filipińskich miast i firm."
+        },
+        "2": {
+          "title": "Orientacja w przepisach",
+          "body": "Uzyskaj wsparcie w poruszaniu się po filipińskich ramach regulacyjnych i inwestycyjnych."
+        },
+        "3": {
+          "title": "Widoczna obecność",
+          "body": "Pokaż swoje produkty i wiedzę na wydarzeniach biznesowych i targach oraz na platformach i w kanałach medialnych PCCP."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Eksporterzy",
+          "body": "Polskie firmy szukające odbiorców, dystrybutorów lub partnerów na Filipinach."
+        },
+        "1": {
+          "title": "Inwestorzy",
+          "body": "Polscy inwestorzy poznający rynek filipiński."
+        },
+        "2": {
+          "title": "Usługodawcy",
+          "body": "Polskie firmy gotowe do pracy z filipińskimi klientami i partnerami."
+        }
+      }
+    },
+    "doing-business-in-poland": {
+      "lead": "Z Filipin do Polski, a dalej do Europy.",
+      "body": {
+        "0": "Polska jest członkiem Unii Europejskiej i częścią jej jednolitego rynku. Dla filipińskiej firmy partner w Polsce może być początkiem szerszej europejskiej historii.",
+        "1": "PCCP wspiera filipińskie firmy poszukujące partnerów w Polsce i Unii Europejskiej. Współpracuje z Ambasadą RP w Manili i Polską Agencją Inwestycji i Handlu (PAIH) oraz łączy Cię z polskimi przedsiębiorcami, inwestorami i instytucjami."
+      },
+      "help": {
+        "0": {
+          "title": "Partnerzy w Polsce",
+          "body": "Korzystaj z sieci PCCP i bezpośrednich kontaktów z potencjalnymi polskimi partnerami."
+        },
+        "1": {
+          "title": "Kontakty instytucjonalne",
+          "body": "Korzystaj ze współpracy PCCP z Ambasadą RP i PAIH."
+        },
+        "2": {
+          "title": "Orientacja w przepisach",
+          "body": "Uzyskaj wsparcie w poruszaniu się po polskich ramach regulacyjnych i inwestycyjnych."
+        },
+        "3": {
+          "title": "Wydarzenia i misje",
+          "body": "Otrzymuj zaproszenia na wydarzenia, fora i misje handlowe."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Filipińscy eksporterzy",
+          "body": "Szukający odbiorców i dystrybutorów w Polsce i UE."
+        },
+        "1": {
+          "title": "Rozwijające się firmy",
+          "body": "Gotowe otworzyć europejski rozdział swojej działalności."
+        },
+        "2": {
+          "title": "Partnerzy i inwestorzy",
+          "body": "Szukający polskich partnerów do wspólnych projektów."
+        }
+      }
+    },
+    "investment-opportunities": {
+      "lead": "Tu spotykają się inwestorzy, firmy i instytucje.",
+      "body": {
+        "0": "Dobre inwestycje zaczynają się od dobrej informacji i zaufanych kontaktów. PCCP ułatwia spotkania, kontakty B2B i misje inwestycyjne między firmami, inwestorami i instytucjami publicznymi w Polsce i na Filipinach.",
+        "1": "Delegacje organizowane z udziałem PCCP poznawały możliwości biznesowe i inwestycyjne w filipińskich miastach, w tym w Batangas City i Malolos w prowincji Bulacan."
+      },
+      "help": {
+        "0": {
+          "title": "Misje inwestycyjne",
+          "body": "Dołącz do misji poznających możliwości biznesowe i inwestycyjne w filipińskich miastach."
+        },
+        "1": {
+          "title": "Spotkania B2B",
+          "body": "Poznawaj firmy i inwestorów dzięki kontaktom i spotkaniom B2B organizowanym przez PCCP."
+        },
+        "2": {
+          "title": "Dostęp do instytucji",
+          "body": "Nawiąż kontakt z instytucjami publicznymi dzięki współpracy PCCP z Ambasadą RP, PAIH i lokalnymi izbami."
+        },
+        "3": {
+          "title": "Wsparcie w przepisach",
+          "body": "Uzyskaj wsparcie w poruszaniu się po ramach regulacyjnych i inwestycyjnych w obu krajach."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Inwestorzy",
+          "body": "Szukający okazji na Filipinach lub w Polsce."
+        },
+        "1": {
+          "title": "Firmy",
+          "body": "Szukające partnerów lub inwestorów do projektów między oboma krajami."
+        },
+        "2": {
+          "title": "Instytucje publiczne",
+          "body": "Gotowe przedstawić możliwości polskiemu lub filipińskiemu biznesowi."
+        }
+      }
+    },
+    "networking-partnerships": {
+      "lead": "Sieć stworzona dla biznesu między Polską a Filipinami.",
+      "body": {
+        "0": "Partnerstwa rodzą się z zaufania, a zaufanie ze spotkań z ludźmi. PCCP ułatwia networking i spotkania B2B między polskimi i filipińskimi firmami oraz instytucjami, od forów biznesowych po spotkania społeczności.",
+        "1": "Jako członek dołączasz do rosnącej społeczności profesjonalistów i firm zaangażowanych w budowanie silniejszych relacji polsko-filipińskich."
+      },
+      "help": {
+        "0": {
+          "title": "Ekskluzywna sieć",
+          "body": "Uzyskaj dostęp do ekskluzywnej sieci biznesowej i bezpośrednich kontaktów z potencjalnymi partnerami."
+        },
+        "1": {
+          "title": "Spotkania B2B",
+          "body": "Poznawaj właściwe firmy podczas spotkań networkingowych i B2B organizowanych przez PCCP."
+        },
+        "2": {
+          "title": "Wydarzenia i fora",
+          "body": "Otrzymuj zaproszenia na wydarzenia, fora i misje handlowe."
+        },
+        "3": {
+          "title": "Widoczność",
+          "body": "Promuj swoją firmę na platformach i w kanałach medialnych PCCP."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Przedsiębiorcy",
+          "body": "Budujący biznes między Polską a Filipinami."
+        },
+        "1": {
+          "title": "Profesjonaliści",
+          "body": "Działający między polską a filipińską społecznością biznesową."
+        },
+        "2": {
+          "title": "Instytucje",
+          "body": "Szukające partnerów biznesowych po obu stronach."
+        }
+      }
+    }
   }
 }

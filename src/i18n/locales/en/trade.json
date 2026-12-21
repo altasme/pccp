@@ -1,12 +1,12 @@
 {
   "title": "Trade and Investment",
-  "lede": "PCCP supports business between Poland and the Philippines. These pages will carry verified guidance as PCCP supplies it.",
+  "lede": "Whether you are entering the Philippines, looking toward Poland and Europe, or searching for partners and investment, this is where to start.",
   "intro": {
-    "poland-philippines-cooperation": "PCCP works to strengthen economic, cultural, and social cooperation between Poland and the Philippines, together with public institutions including the Polish Embassy and the Polish Investment and Trade Agency (PAIH).",
-    "doing-business-in-the-philippines": "PCCP supports Polish businesses entering the Philippine market.",
-    "doing-business-in-poland": "PCCP supports Filipino companies seeking partnerships in Poland, and looks toward the European Union.",
-    "investment-opportunities": "PCCP facilitates meetings, B2B contacts, and investment missions between companies, investors, and public institutions.",
-    "networking-partnerships": "PCCP facilitates networking and B2B meetings between Polish and Filipino companies and institutions."
+    "poland-philippines-cooperation": "Two countries, one growing partnership. PCCP works with public institutions on both sides, so your business can build on the relations between Poland and the Philippines.",
+    "doing-business-in-the-philippines": "Enter the Philippine market with a chamber that connects both sides. PCCP supports Polish businesses taking their first and next steps in the Philippines.",
+    "doing-business-in-poland": "Poland can be your way into the European Union. PCCP supports Filipino companies seeking partners in Poland and across the EU.",
+    "investment-opportunities": "Opportunity is built on the right meetings. PCCP brings companies, investors, and public institutions to the same table.",
+    "networking-partnerships": "Your next partner may be one conversation away. PCCP connects Polish and Filipino entrepreneurs, investors, and institutions."
   },
   "body": {
     "pending": "Detailed guidance for this page is being prepared with PCCP. It will be published only once it has been verified."
@@ -16,7 +16,210 @@
     "empty": "No related activity has been published yet."
   },
   "help": {
-    "title": "Questions about this topic?",
-    "body": "Write to the chamber and describe what you are looking for."
+    "title": "Tell us what you are looking for.",
+    "body": "Write to the chamber with a short description of your company and your plans."
+  },
+  "how": {
+    "title": "How the chamber can help you"
+  },
+  "for": {
+    "title": "Who it is for"
+  },
+  "page": {
+    "poland-philippines-cooperation": {
+      "lead": "Strong business starts with strong relations between countries.",
+      "body": {
+        "0": "PCCP works to strengthen economic, cultural, and social cooperation between Poland and the Philippines. It does this together with public institutions, including the Polish Embassy in Manila and the Polish Investment and Trade Agency (PAIH), and with local chambers of commerce.",
+        "1": "For your company, that cooperation means a clearer path: the right introductions, a place at the events where both business communities meet, and a chamber that works alongside the institutions shaping relations between the two countries."
+      },
+      "help": {
+        "0": {
+          "title": "Introductions through institutions",
+          "body": "Meet the people behind Polish and Philippine trade and investment through PCCP's cooperation with the Polish Embassy, PAIH, and local chambers."
+        },
+        "1": {
+          "title": "Events that bring both sides together",
+          "body": "Receive invitations to business events, forums, and trade missions where Polish and Filipino companies and institutions meet."
+        },
+        "2": {
+          "title": "Visibility for your company",
+          "body": "Have your company promoted on PCCP's platforms and media channels."
+        },
+        "3": {
+          "title": "Guidance across two frameworks",
+          "body": "Get support in navigating the regulatory and investment frameworks of Poland and the Philippines."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Polish companies",
+          "body": "Building a presence in the Philippines and Southeast Asia."
+        },
+        "1": {
+          "title": "Filipino companies",
+          "body": "Looking for partners in Poland and the European Union."
+        },
+        "2": {
+          "title": "Institutions and organizations",
+          "body": "Ready to take part in Polish-Philippine cooperation."
+        }
+      }
+    },
+    "doing-business-in-the-philippines": {
+      "lead": "Your first steps in the Philippines, taken with the right partners.",
+      "body": {
+        "0": "Entering a new market is easier when you are not starting from zero. PCCP supports Polish businesses entering the Philippine market and connects them with Filipino entrepreneurs, investors, and institutions.",
+        "1": "Through business delegations and investment missions, PCCP has brought Polish companies into direct contact with Philippine cities and companies, from Batangas City to Malolos in Bulacan. As a member, your company can be part of that work."
+      },
+      "help": {
+        "0": {
+          "title": "Direct introductions",
+          "body": "Access PCCP's business network and direct introductions to potential Philippine partners."
+        },
+        "1": {
+          "title": "Delegations and missions",
+          "body": "Take part in visits and investment missions to Philippine cities and companies."
+        },
+        "2": {
+          "title": "Regulatory orientation",
+          "body": "Get support in navigating the Philippine regulatory and investment framework."
+        },
+        "3": {
+          "title": "A visible presence",
+          "body": "Show your products and expertise at business events and trade fairs, and on PCCP's platforms and media channels."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Exporters",
+          "body": "Polish companies looking for buyers, distributors, or partners in the Philippines."
+        },
+        "1": {
+          "title": "Investors",
+          "body": "Polish investors exploring the Philippine market."
+        },
+        "2": {
+          "title": "Service providers",
+          "body": "Polish firms ready to work with Philippine clients and partners."
+        }
+      }
+    },
+    "doing-business-in-poland": {
+      "lead": "From the Philippines to Poland, and on to Europe.",
+      "body": {
+        "0": "Poland is a member of the European Union and part of its single market. For a Filipino company, a partner in Poland can be the start of a wider European story.",
+        "1": "PCCP supports Filipino companies seeking partnerships in Poland and the European Union. It works with the Polish Embassy in Manila and the Polish Investment and Trade Agency (PAIH), and connects you with Polish entrepreneurs, investors, and institutions."
+      },
+      "help": {
+        "0": {
+          "title": "Partners in Poland",
+          "body": "Access PCCP's network and direct introductions to potential Polish partners."
+        },
+        "1": {
+          "title": "Institutional contacts",
+          "body": "Benefit from PCCP's cooperation with the Polish Embassy and PAIH."
+        },
+        "2": {
+          "title": "Regulatory orientation",
+          "body": "Get support in navigating the Polish regulatory and investment framework."
+        },
+        "3": {
+          "title": "Events and missions",
+          "body": "Receive invitations to events, forums, and trade missions."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Filipino exporters",
+          "body": "Looking for buyers and distributors in Poland and the EU."
+        },
+        "1": {
+          "title": "Growing companies",
+          "body": "Ready to open a European chapter of their business."
+        },
+        "2": {
+          "title": "Partners and investors",
+          "body": "Seeking Polish partners for joint projects."
+        }
+      }
+    },
+    "investment-opportunities": {
+      "lead": "Where investors, companies, and institutions meet.",
+      "body": {
+        "0": "Good investments start with good information and trusted contacts. PCCP facilitates meetings, B2B contacts, and investment missions between companies, investors, and public institutions in Poland and the Philippines.",
+        "1": "PCCP-facilitated delegations have explored business and investment opportunities in Philippine cities, including Batangas City and Malolos in Bulacan."
+      },
+      "help": {
+        "0": {
+          "title": "Investment missions",
+          "body": "Join missions that explore business and investment opportunities in Philippine cities."
+        },
+        "1": {
+          "title": "B2B meetings",
+          "body": "Meet companies and investors through PCCP's B2B contacts and meetings."
+        },
+        "2": {
+          "title": "Access to institutions",
+          "body": "Connect with public institutions through PCCP's cooperation with the Polish Embassy, PAIH, and local chambers."
+        },
+        "3": {
+          "title": "Framework support",
+          "body": "Get support in navigating regulatory and investment frameworks in both countries."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Investors",
+          "body": "Looking at opportunities in the Philippines or in Poland."
+        },
+        "1": {
+          "title": "Companies",
+          "body": "Seeking partners or investors for projects between the two countries."
+        },
+        "2": {
+          "title": "Public institutions",
+          "body": "Ready to present opportunities to Polish or Philippine business."
+        }
+      }
+    },
+    "networking-partnerships": {
+      "lead": "A network built for business between Poland and the Philippines.",
+      "body": {
+        "0": "Partnerships grow from trust, and trust grows from meeting people. PCCP facilitates networking and B2B meetings between Polish and Filipino companies and institutions, from business forums to community gatherings.",
+        "1": "As a member, you join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations."
+      },
+      "help": {
+        "0": {
+          "title": "An exclusive network",
+          "body": "Access an exclusive business network and direct introductions to potential partners."
+        },
+        "1": {
+          "title": "B2B meetings",
+          "body": "Meet the right companies through PCCP's networking and B2B meetings."
+        },
+        "2": {
+          "title": "Events and forums",
+          "body": "Receive invitations to events, forums, and trade missions."
+        },
+        "3": {
+          "title": "Visibility",
+          "body": "Have your company promoted on PCCP's platforms and media channels."
+        }
+      },
+      "who": {
+        "0": {
+          "title": "Entrepreneurs",
+          "body": "Building business between Poland and the Philippines."
+        },
+        "1": {
+          "title": "Professionals",
+          "body": "Working between the Polish and Philippine business communities."
+        },
+        "2": {
+          "title": "Institutions",
+          "body": "Looking for business partners on either side."
+        }
+      }
+    }
   }
 }
