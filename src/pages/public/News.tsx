@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { useLoaderData, useSearchParams } from "react-router-dom";
 import { Gallery } from "../../components/cards/Gallery";
 import { NewsCard } from "../../components/cards/NewsCard";
-import { GuillocheBand } from "../../components/ui/Guilloche";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonLink } from "../../components/ui/Button";
 import { Img } from "../../components/ui/Img";
@@ -42,7 +41,7 @@ export function NewsList() {
     if (!("page" in next)) n.delete("page");
     setParams(n, { replace: true });
   };
-  const chip = (on: boolean) => `inline-flex min-h-[2.75rem] items-center border px-5 text-sm font-semibold transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`;
+  const chip = (on: boolean) => `inline-flex min-h-[2.75rem] items-center rounded-full border px-5 text-sm font-semibold transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`;
   const pageLink = (p: number) => { const n = new URLSearchParams(params); if (p > 1) n.set("page", String(p)); else n.delete("page"); const s = n.toString(); return s ? `?${s}` : "?"; };
   return (
     <>
@@ -127,7 +126,6 @@ export function Article() {
           </div>
           <div className="bg-paper p-2"><Img k={hero.key} alt={pickText(hero.alt, locale)} sizes="(min-width: 1024px) 45vw, 100vw" eager className="aspect-[4/3] w-full object-cover" /></div>
         </div>
-        <GuillocheBand height={26} className="relative block text-gold/50" />
       </section>
       <article className="section">
         <div className="container-x max-w-3xl">

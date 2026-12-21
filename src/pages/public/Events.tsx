@@ -24,8 +24,8 @@ function EventRow({ n }: { n: NewsSummary }) {
   const when = n.eventEnd ? t("common:date.range", { start: formatDate(start, locale, "medium"), end: formatDate(n.eventEnd, locale, "medium") }) : formatDate(start, locale);
   const english = isFallback(n.title, locale);
   return (
-    <article className="group relative grid gap-6 border-t border-navy/30 py-7 sm:grid-cols-[14rem_1fr] md:grid-cols-[18rem_1fr]">
-      <div className="plate-mat zoom relative overflow-hidden aspect-[16/10] sm:aspect-auto sm:min-h-[10rem]">
+    <article className="group relative grid gap-6 border-t border-line py-7 sm:grid-cols-[14rem_1fr] md:grid-cols-[18rem_1fr]">
+      <div className="zoom relative aspect-[16/10] sm:aspect-auto sm:min-h-[10rem]">
         <Img k={n.cover.key} alt="" sizes="(min-width: 768px) 18rem, 14rem" prefer={480} className="absolute inset-0 h-full w-full object-cover" />
       </div>
       <div className="flex flex-col justify-center py-1 sm:pr-4">
@@ -52,7 +52,7 @@ export function Events() {
   const active = (params.get("type") as ActivityType | null) ?? null;
   const filter = active && present.includes(active) ? active : null;
   const shown = useMemo(() => (filter ? past.filter((n) => activityTypeOf(n) === filter) : past), [past, filter]);
-  const chip = (on: boolean) => `inline-flex min-h-[2.75rem] items-center border px-5 text-sm font-semibold transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`;
+  const chip = (on: boolean) => `inline-flex min-h-[2.75rem] items-center rounded-full border px-5 text-sm font-semibold transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`;
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.events.title")} description={t("seo:seo.events.desc")} />
@@ -63,7 +63,7 @@ export function Events() {
           {upcoming.length ? (
             <div className="mt-8 grid gap-5">{upcoming.map((n) => <EventRow key={n.slug} n={n} />)}</div>
           ) : (
-            <div className="mt-8 border-y border-navy/30 py-8 font-display text-2xl text-navy">{t("upcomingEmpty")}</div>
+            <div className="mt-8 plate p-8 font-display text-xl font-bold tracking-tight text-navy">{t("upcomingEmpty")}</div>
           )}
         </div>
       </section>

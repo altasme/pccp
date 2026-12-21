@@ -1,23 +1,23 @@
-# DESIGN: PCCP (credential letterhead)
+# DESIGN: PCCP (photo-led, modern)
 
-**Thesis:** the site is a credential. Engraved line work, ruled columns, one seal. It refuses cards with icon tiles, eyebrow labels, startup glow and rounded everything.
+**Thesis:** real photography does the work. A white ground, one confident sans-serif, deep navy for emphasis, red only for actions. No ornament, no decorative patterns, no seals.
 
 ## Color
-- Navy ink `#0B1D30` (deep fields), navy for headings and rules, cool document white `#FBFCFD` and `#F3F5F8` grounds, hairline `#D5DCE5`, slate text `#4D5D6E`.
-- Gold foil hairline and gold labels on navy only; gold-ink `#7F6128` on light grounds.
-- Red `#D61B39` is the action color (buttons, seal accents). White on red measures 5.15:1.
+- Navy `#142B45` (bands, headings), deep navy `#0B1D30` (hero, footer), white `#FFFFFF` and `#F4F6F9` grounds, hairline `#D5DCE5`, slate text `#4D5D6E`.
+- Red `#D61B39` is the action color. White on red measures 5.15:1.
 
 ## Type
-- Display: Libre Caslon Display 400, no synthesis. Text and labels: Inter. Labels are small caps, 0.75rem, tracking 0.14em.
+- Headings: Manrope variable, weights 700 to 800, tight tracking. Text and UI: Inter variable. (Matches the spec's pinned pair.)
+- Meta text (dates, positions, captions) is plain 14px semibold slate. No small-caps labels, no eyebrows.
 
-## Shape and depth
-- Square corners (2px on controls). `.plate` is a 1px navy border with an inset second rule. Only soft paper shadows. No glow, glass or gradient text.
+## Shape
+- 6px controls, 10px cards and photos, 1px hairlines. Soft shadow on hover only.
 
-## Signature elements
-- Guilloche rosette and band (`src/components/ui/Guilloche.tsx`), PCCP seal with the full name around the ring, double-rule gold frame on the hero.
+## Layout
+- 1280px container, generous section spacing, two-column text and photo pairs, three-column cards, one full-bleed photo section at the close.
 
 ## Hero
-- Muted looping video under a flat navy tint, Warsaw and Manila clocks, pause control, poster fallback for reduced motion and slow connections.
+- Full-bleed muted looping video, left-weighted navy gradient, headline anchored low and left, one action pair. Poster is the LCP image and the fallback for reduced motion, data saver and slow links. A pause control is always present.
 
 ## Motion
-- One authored moment (hero entrance), gentle reveals, all off under `prefers-reduced-motion`.
+- Gentle reveals and one hero entrance, all off under `prefers-reduced-motion`.

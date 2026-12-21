@@ -42,7 +42,7 @@ export function Overview() {
             <TranslationNotice show={isFallback(d.overview, locale)} />
             <h2 className="h2">{t("who.title")}</h2>
             <div className="prose-pccp mt-6 text-lg text-slate">{paras.map((p) => <p key={p}>{p}</p>)}</div>
-            <p className="mt-6 max-w-2xl border-l-4 border-red pl-5 font-display text-xl leading-snug text-navy">{pickText(d.promise, locale)}</p>
+            <p className="mt-6 max-w-2xl font-display text-xl font-bold leading-snug tracking-tight text-navy">{pickText(d.promise, locale)}</p>
           </Reveal>
           <div className="grid content-start gap-5">
             <Reveal delay={80} className="border border-line bg-warm p-8">
@@ -91,7 +91,7 @@ export function MissionVision() {
       <Reveal className="plate p-8 md:p-12">
         <p className="label">{label}</p>
         {paras ? (
-          <div className="mt-6 space-y-5">{paras.map((p) => <p key={p} className="font-display text-2xl leading-snug text-navy md:text-[1.8rem]">{p}</p>)}</div>
+          <div className="mt-6 space-y-5">{paras.map((p) => <p key={p} className="font-display text-2xl font-bold leading-snug tracking-tight text-navy md:text-[1.8rem]">{p}</p>)}</div>
         ) : (
           <Placeholder id={ph} className="mt-6" />
         )}
@@ -126,9 +126,9 @@ export function Goals() {
       <section className="section">
         <div className="container-x">
           {goals.length === 0 ? <Placeholder id="PH-04" /> : (
-            <ol className="grid gap-x-16 border-t border-navy md:grid-cols-2">
+            <ol className="grid gap-x-16 border-t border-line md:grid-cols-2">
               {goals.map((g, i) => (
-                <Reveal as="li" key={g.id} delay={(i % 2) * 90} className="relative border-b border-navy/25 py-10">
+                <Reveal as="li" key={g.id} delay={(i % 2) * 90} className="relative border-b border-line py-10">
                   {g.title && <h2 className="h3">{pickText(g.title, locale)}</h2>}
                   <p className="mt-5 text-xl leading-relaxed text-navy" lang={isFallback(g.body, locale) ? "en" : undefined}>{pickText(g.body, locale)}</p>
                 </Reveal>
@@ -158,7 +158,7 @@ export function History() {
           <ol className="relative border-l border-navy/40 pl-8 md:pl-14">
             {items.map((m, i) => (
               <Reveal as="li" key={m.id} delay={60} className={`relative ${i === items.length - 1 ? "" : "pb-14"}`}>
-                <span aria-hidden className="absolute -left-[2.4rem] top-2 h-2.5 w-2.5 bg-navy md:-left-[3.9rem]" />
+                <span aria-hidden className="absolute -left-[2.4rem] top-2 h-2.5 w-2.5 rounded-full bg-navy md:-left-[3.9rem]" />
                 <p className="label">
                   {m.precision === "reported" ? t("common:date.reported", { date: formatDate(m.date, locale) }) : m.precision === "range" && m.endDate ? t("common:date.range", { start: formatDayMonth(m.date, locale), end: formatDate(m.endDate, locale) }) : formatDate(m.date, locale)}
                 </p>

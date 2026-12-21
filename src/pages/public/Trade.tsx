@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";
 import { NewsCard } from "../../components/cards/NewsCard";
-import { GuillocheBand } from "../../components/ui/Guilloche";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
@@ -26,8 +25,7 @@ export function TradeIndex() {
             {TRADE_PAGES.map((p, i) => {
               return (
                 <Reveal as="li" key={p.slug} delay={(i % 3) * 90}>
-                  <LLink to={`trade-investment/${p.slug}`} className="plate group flex h-full flex-col px-8 pb-9 pt-10 no-underline transition-colors hover:bg-white">
-                    <GuillocheBand height={22} className="mb-8 block text-navy/55" />
+                  <LLink to={`trade-investment/${p.slug}`} className="plate group flex h-full flex-col p-8 no-underline transition-shadow hover:shadow-[0_18px_40px_-24px_rgba(11,29,48,0.35)]">
                     <h2 className="h3">{t(`common:trade.${p.slug}`)}</h2>
                     <p className="mt-4 flex-1 text-slate">{t(`intro.${p.slug}`)}</p>
                     <span className="link-arrow mt-9 self-start">{t("common:btn.learnMore")}</span>
@@ -83,7 +81,7 @@ export function TradePage({ slug }: { slug: TradeSlug }) {
             </div>
           </div>
           <nav aria-label={t("common:nav.moreIn")}>
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gold-ink">{t("common:nav.moreIn")}</h2>
+            <h2 className="text-base font-bold text-navy">{t("common:nav.moreIn")}</h2>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {others.map((p) => <li key={p.slug}><LLink to={`trade-investment/${p.slug}`} className="flex min-h-[3rem] items-center justify-between py-3 font-semibold text-navy no-underline hover:text-red">{t(`common:trade.${p.slug}`)}<span aria-hidden>&rarr;</span></LLink></li>)}
             </ul>

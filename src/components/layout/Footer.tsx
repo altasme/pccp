@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CONTACT, ORG } from "../../content/site";
 import { mailto, contactSubject } from "../../lib/cta";
 import { LLink, useLocale } from "../../lib/locale-context";
-import { GuillocheBand } from "../ui/Guilloche";
+import { Clocks } from "../sections/Clocks";
 import { InstagramIcon, LinkedInIcon } from "../ui/Icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
@@ -14,18 +14,17 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
   const email = mailto(contactSubject(locale));
   const year = 2026;
   const col = "text-[0.95rem] text-white/75 no-underline hover:text-white";
-  const head = "label mb-5 block";
+  const head = "mb-5 block text-base font-bold text-white";
   return (
     <footer className="dark-surface relative overflow-hidden bg-navy-deep text-white">
-      <GuillocheBand height={30} className="block text-gold/55" />
-      <div className="container-x relative pb-8 pt-16">
+      <div className="container-x relative pb-8 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <LLink to="" aria-label={t("brand.homeLabel")}><Logo height={46} plate /></LLink>
             <p className="mt-6 max-w-sm text-white/75">{t("brand.descriptor")}</p>
             <div className="mt-6 flex gap-3">
               {CONTACT.socials.map((s) => (
-                <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(`channels.${s.platform}`)} (${t("btn.openLink")})`} className="inline-flex h-11 w-11 items-center justify-center border border-white/40 text-white transition-colors hover:bg-white hover:text-navy">
+                <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(`channels.${s.platform}`)} (${t("btn.openLink")})`} className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/40 text-white transition-colors hover:bg-white hover:text-navy">
                   {s.platform === "linkedin" ? <LinkedInIcon /> : <InstagramIcon />}
                 </a>
               ))}
@@ -56,12 +55,13 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
             <h2 className={head}>{t("footer.contact")}</h2>
             <ul className="space-y-3 text-[0.95rem] text-white/80">
               {CONTACT.email && email && (
-                <li className="flex gap-3"><Mail size={18} aria-hidden className="mt-1 flex-none text-gold" /><a href={email} className="break-all text-white no-underline hover:underline">{CONTACT.email}</a></li>
+                <li className="flex gap-3"><Mail size={18} aria-hidden className="mt-1 flex-none text-white/60" /><a href={email} className="break-all text-white no-underline hover:underline">{CONTACT.email}</a></li>
               )}
               {CONTACT.address && (
-                <li className="flex gap-3"><MapPin size={18} aria-hidden className="mt-1 flex-none text-gold" /><address className="not-italic">{CONTACT.address.lines.map((l) => <span key={l} className="block">{l}</span>)}</address></li>
+                <li className="flex gap-3"><MapPin size={18} aria-hidden className="mt-1 flex-none text-white/60" /><address className="not-italic">{CONTACT.address.lines.map((l) => <span key={l} className="block">{l}</span>)}</address></li>
               )}
             </ul>
+            <Clocks className="mt-6" />
             <div className="mt-6"><LanguageSwitcher tone="dark" /></div>
           </div>
         </div>

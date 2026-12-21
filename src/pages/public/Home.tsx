@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
+import { ArrowRight } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
 import { NewsCard } from "../../components/cards/NewsCard";
-import { Clocks } from "../../components/sections/Clocks";
 import { HeroVideo } from "../../components/sections/HeroVideo";
 import { SectionHeading } from "../../components/sections/SectionHeading";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
-import { GuillocheBand, Rosette, Seal } from "../../components/ui/Guilloche";
 import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { TRADE_PAGES } from "../../content/pages/trade";
@@ -54,114 +53,105 @@ export function Component() {
     <>
       <HomeSeo locale={locale} />
 
-      {/* 1. Hero: a credential over footage. Flat navy tint, engraved double-rule frame, seal, dateline. */}
-      <section className="dark-surface relative isolate flex min-h-[min(50rem,calc(100svh-5.25rem))] flex-col overflow-hidden bg-navy-deep text-white">
+      {/* 1. Hero: full-bleed footage, headline anchored low and left, one clear action pair. */}
+      <section className="dark-surface relative isolate flex min-h-[min(46rem,calc(100svh-4.5rem))] items-end overflow-hidden bg-navy-deep text-white">
         {HERO_VIDEO ? <HeroVideo {...HERO_VIDEO} /> : null}
-        <div aria-hidden className="absolute inset-0 bg-navy-deep/75" />
-        <div aria-hidden className="hero-frame pointer-events-none absolute inset-3 border border-gold/70 sm:inset-5">
-          <span className="absolute inset-1.5 border border-gold/40" />
-        </div>
-        <div className="container-x relative grid flex-1 content-center gap-12 py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:py-16">
-          <div className="hero-in">
-            <h1 className="display text-white" style={{ fontSize: "clamp(2.5rem, 5.4vw, 4.9rem)" }}>{t("hero.title")}</h1>
-            <p className="lede mt-7 max-w-[34rem] text-white/90">{t("hero.body")}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-deep/85 via-navy-deep/50 to-navy-deep/10" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-deep/70 to-transparent" />
+        <div className="container-x relative w-full pb-14 pt-32 sm:pb-20 lg:pb-24">
+          <div className="hero-in max-w-3xl">
+            <h1 className="display text-white" style={{ fontSize: "clamp(2.3rem, 4.8vw, 4.3rem)" }}>{t("hero.title")}</h1>
+            <p className="lede mt-6 max-w-[36rem] text-white/90">{t("hero.body")}</p>
+            <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink to="membership" variant="red">{t("common:btn.exploreMembership")}</ButtonLink>
               <ButtonLink to="about" variant="ghost-light">{t("common:btn.discoverPccp")}</ButtonLink>
             </div>
           </div>
-          <div className="hero-seal hidden items-center justify-center lg:flex">
-            <Seal text={t("common:brand.seal")} size={260} />
-          </div>
-        </div>
-        <div className="container-x relative pb-9 sm:pb-11">
-          <div className="rule-double mb-5 text-gold/70" aria-hidden />
-          <Clocks />
         </div>
       </section>
 
-      {/* 2. Introduction: text and a framed print */}
+      {/* 2. Introduction: a photograph and two paragraphs */}
       <section className="section">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-24">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
           <Reveal>
-            <h2 className="h2">{t("intro.title")}</h2>
-            <div className="prose-pccp mt-7 text-lg text-slate">
-              {overview.slice(0, 2).map((p) => <p key={p}>{p}</p>)}
-            </div>
-            <div className="mt-9"><ButtonLink to="about" variant="outline">{t("intro.cta")}</ButtonLink></div>
-          </Reveal>
-          <Reveal delay={120}>
             <figure>
-              <div className="plate-mat">
+              <div className="zoom">
                 <Img k="news/launch-hero" alt={t("intro.imageAlt")} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
               </div>
-              <figcaption className="label mt-4 !normal-case !tracking-[0.04em] text-slate">{t("intro.caption")}</figcaption>
+              <figcaption className="label mt-3">{t("intro.caption")}</figcaption>
             </figure>
           </Reveal>
+          <Reveal delay={120}>
+            <h2 className="h2">{t("intro.title")}</h2>
+            <div className="prose-pccp mt-6 text-lg text-slate">
+              {overview.slice(0, 2).map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <div className="mt-8"><ButtonLink to="about" variant="outline">{t("intro.cta")}</ButtonLink></div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 3. What PCCP does: a ruled ledger, no cards, no icons */}
-      <section className="section bg-warm">
-        <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-20">
-          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+      {/* 3. What PCCP does */}
+      <section className="section-tight bg-warm">
+        <div className="container-x">
+          <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
             <SectionHeading title={t("does.title")} />
-            <p className="mt-6 max-w-sm text-sm text-slate">{t("does.note")}</p>
+            <p className="max-w-md text-slate lg:justify-self-end">{t("does.note")}</p>
           </Reveal>
-          <ol className="border-t border-navy">
+          <ul className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {DOES.map((i) => (
-              <Reveal as="li" key={i} className="grid gap-3 border-b border-navy/25 py-8 md:grid-cols-[1fr_1.3fr] md:gap-10">
+              <Reveal as="li" key={i} delay={(i % 3) * 80} className="border-t-2 border-navy pt-6">
                 <h3 className="h3">{t(`does.items.${i}.title`)}</h3>
-                <p className="text-slate">{t(`does.items.${i}.body`)}</p>
+                <p className="mt-3 text-slate">{t(`does.items.${i}.body`)}</p>
               </Reveal>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      {/* 4. The Poland-Philippines connection: dated entries on a navy field with an engraved rosette watermark */}
-      <section className="dark-surface relative overflow-hidden bg-navy py-[clamp(4.5rem,9vw,8rem)] text-white">
-        <Rosette size={820} lobes={16} layers={30} strokeWidth={0.35} className="pointer-events-none absolute -bottom-72 -right-60 text-gold opacity-[0.16]" />
-        <div className="container-x relative">
-          <Reveal><SectionHeading title={t("bridge.title")}>{t("bridge.body")}</SectionHeading></Reveal>
+      {/* 4. The Poland-Philippines connection */}
+      <section className="dark-surface bg-navy py-[clamp(4.5rem,9vw,8rem)] text-white">
+        <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
+          <Reveal>
+            <SectionHeading title={t("bridge.title")}>{t("bridge.body")}</SectionHeading>
+            <div className="mt-8"><LLink to="about/history" className="link-arrow">{t("bridge.timeline")}</LLink></div>
+            <div className="mt-12 text-sm text-white/75">
+              <p className="mb-2 font-semibold text-white">{t("bridge.trade")}</p>
+              <ul className="flex flex-col">
+                {TRADE_PAGES.map((p) => (
+                  <li key={p.slug}><LLink to={`trade-investment/${p.slug}`} className="inline-flex min-h-[2.75rem] items-center text-white underline decoration-white/40 hover:decoration-white">{t(`common:trade.${p.slug}`)}</LLink></li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
           {data.milestones.length > 0 && (
-            <ol className="mt-16 grid gap-x-10 gap-y-12 border-t border-gold/70 pt-10 md:grid-cols-2 lg:grid-cols-4">
+            <ol className="divide-y divide-white/20 border-y border-white/20">
               {data.milestones.map((m, i) => (
-                <Reveal as="li" key={m.id} delay={i * 90}>
+                <Reveal as="li" key={m.id} delay={i * 80} className="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
                   <p className="label">
                     {m.precision === "range" && m.endDate ? `${formatDayMonth(m.date, locale)} to ${formatDate(m.endDate, locale, "medium")}` : formatDate(m.date, locale, "medium")}
                   </p>
-                  <h3 className="mt-4 text-[1.5rem] leading-snug text-white">
-                    {m.href ? <LLink to={m.href} className="text-white no-underline hover:underline" lang={isFallback(m.title, locale) ? "en" : undefined}>{pickText(m.title, locale)}</LLink> : pickText(m.title, locale)}
-                  </h3>
-                  <p className="mt-4 text-[0.95rem] text-white/75" lang={isFallback(m.body, locale) ? "en" : undefined}>{pickText(m.body, locale)}</p>
+                  <div>
+                    <h3 className="text-xl text-white">
+                      {m.href ? <LLink to={m.href} className="text-white no-underline hover:underline" lang={isFallback(m.title, locale) ? "en" : undefined}>{pickText(m.title, locale)}</LLink> : pickText(m.title, locale)}
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] text-white/75" lang={isFallback(m.body, locale) ? "en" : undefined}>{pickText(m.body, locale)}</p>
+                  </div>
                 </Reveal>
               ))}
             </ol>
           )}
-          <Reveal className="mt-16 grid gap-6 border-t border-white/20 pt-8 md:grid-cols-[auto_1fr] md:items-baseline md:gap-12">
-            <LLink to="about/history" className="link-arrow">{t("bridge.timeline")}</LLink>
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-white/75">
-              <span className="mr-2">{t("bridge.trade")}:</span>
-              {TRADE_PAGES.map((p, i) => (
-                <span key={p.slug} className="inline-flex items-baseline gap-2">
-                  {i > 0 && <span aria-hidden className="text-gold">|</span>}
-                  <LLink to={`trade-investment/${p.slug}`} className="inline-flex min-h-[2.75rem] items-center text-white underline decoration-white/40 hover:decoration-white">{t(`common:trade.${p.slug}`)}</LLink>
-                </span>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* 5. Leadership: three signed plates */}
+      {/* 5. Leadership */}
       {data.leaders.length > 0 && (
         <section className="section">
           <div className="container-x grid gap-14 lg:grid-cols-[0.85fr_1.5fr] lg:gap-20">
             <Reveal className="lg:self-center">
               <h2 className="h2">{t("leadership.title")}</h2>
-              <p className="lede mt-6">{t("about:leadership.lede")}</p>
-              <div className="mt-9"><ButtonLink to="about/leadership" variant="outline">{t("leadership.cta")}</ButtonLink></div>
+              <p className="lede mt-5">{t("about:leadership.lede")}</p>
+              <div className="mt-8"><ButtonLink to="about/leadership" variant="outline">{t("leadership.cta")}</ButtonLink></div>
             </Reveal>
             <ul className="grid gap-8 sm:grid-cols-3">
               {data.leaders.map((l, i) => (
@@ -172,11 +162,11 @@ export function Component() {
         </section>
       )}
 
-      {/* 6. Recent activity: framed plates with captions beneath */}
+      {/* 6. Recent activity: a photo row */}
       {data.mosaic.length >= 4 && (
         <section className="section-tight bg-warm">
           <div className="container-x">
-            <div className="flex flex-wrap items-end justify-between gap-6 border-b border-navy pb-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-6">
               <Reveal><SectionHeading title={t("activity.title")} /></Reveal>
               <Reveal><LLink to="events" className="link-arrow">{t("activity.cta")}</LLink></Reveal>
             </div>
@@ -184,10 +174,10 @@ export function Component() {
               {data.mosaic.slice(0, 4).map((n, i) => (
                 <Reveal as="li" key={n.slug} delay={i * 80}>
                   <LLink to={`news/${n.slug}`} className="group block no-underline">
-                    <div className="plate-mat zoom overflow-hidden">
+                    <div className="zoom">
                       <Img k={n.cover.key} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[3/2] w-full object-cover" />
                     </div>
-                    <p className="mt-4 font-display text-xl leading-snug text-navy group-hover:underline" lang={isFallback(n.title, locale) ? "en" : undefined}>{pickText(n.title, locale)}</p>
+                    <p className="mt-4 font-display text-lg font-bold leading-snug tracking-tight text-navy group-hover:underline" lang={isFallback(n.title, locale) ? "en" : undefined}>{pickText(n.title, locale)}</p>
                   </LLink>
                 </Reveal>
               ))}
@@ -196,7 +186,7 @@ export function Component() {
         </section>
       )}
 
-      {/* 7. Membership: three certificate plates */}
+      {/* 7. Membership */}
       <section className="section">
         <div className="container-x">
           <Reveal className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
@@ -206,14 +196,13 @@ export function Component() {
               <ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "home" })}>{t("common:btn.applyMembership")}</ButtonLink>
             </div>
           </Reveal>
-          <ul className="mt-14 grid gap-6 md:grid-cols-3">
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {data.categories.map((c, i) => (
               <Reveal as="li" key={c.slug} delay={i * 100}>
-                <LLink to={`membership#${c.slug}`} className="plate group flex h-full flex-col px-8 pb-9 pt-10 no-underline transition-colors hover:bg-white">
-                  <GuillocheBand height={22} className="mb-8 block text-navy/55" />
+                <LLink to={`membership#${c.slug}`} className="plate group flex h-full flex-col p-8 no-underline transition-shadow hover:shadow-[0_18px_40px_-24px_rgba(11,29,48,0.35)]">
                   <h3 className="h3">{pickText(c.name, locale)}</h3>
-                  <p className="mt-4 flex-1 text-slate">{pickText(c.description, locale)}</p>
-                  <span className="link-arrow mt-9 self-start">{t("common:btn.learnMore")}</span>
+                  <p className="mt-3 flex-1 text-slate">{pickText(c.description, locale)}</p>
+                  <span className="link-arrow mt-8 self-start">{t("common:btn.learnMore")}<ArrowRight size={16} aria-hidden className="arrow" /></span>
                 </LLink>
               </Reveal>
             ))}
@@ -225,7 +214,7 @@ export function Component() {
       <section className="section bg-warm">
         <div className="container-x grid gap-16 lg:grid-cols-[2fr_1fr]">
           <div>
-            <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-navy pb-6">
+            <Reveal className="flex flex-wrap items-baseline justify-between gap-4">
               <SectionHeading title={t("news.title")} />
               <LLink to="news" className="link-arrow">{t("common:btn.viewAll")}</LLink>
             </Reveal>
@@ -238,29 +227,29 @@ export function Component() {
             ) : <p className="mt-10 text-slate">{t("news.empty")}</p>}
           </div>
           <div>
-            <Reveal className="border-b border-navy pb-6"><SectionHeading title={t("events.title")} as="h2" /></Reveal>
-            <Reveal delay={100} className="mt-10">
-              <p className="font-display text-2xl leading-snug text-navy">{t("events.empty")}</p>
-              <div className="mt-8"><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
+            <Reveal><SectionHeading title={t("events.title")} as="h2" /></Reveal>
+            <Reveal delay={100} className="plate mt-10 p-7">
+              <p className="font-display text-xl font-bold leading-snug tracking-tight text-navy">{t("events.empty")}</p>
+              <div className="mt-6"><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 10. Closing: the seal and the invitation */}
-      <section className="dark-surface relative overflow-hidden bg-navy-deep py-[clamp(4.5rem,10vw,8.5rem)] text-white">
-        <div className="container-x relative grid items-center gap-12 lg:grid-cols-[auto_1.5fr_1fr] lg:gap-16">
-          <Reveal className="hidden lg:block"><Seal text={t("common:brand.seal")} size={180} /></Reveal>
+      {/* 10. Closing: a photograph and the invitation */}
+      <section className="dark-surface relative isolate overflow-hidden bg-navy-deep py-[clamp(5rem,11vw,9rem)] text-white">
+        <Img k="news/poland-philippines-it-business-summit-2025/02" alt="" sizes="100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-navy-deep/80" />
+        <div className="container-x relative grid items-end gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           <Reveal>
-            <h2 className="display text-white" style={{ fontSize: "clamp(2.1rem, 4.4vw, 3.7rem)" }}>{t("cta.title")}</h2>
-            <p className="lede mt-6">{t("cta.body")}</p>
+            <h2 className="display text-white" style={{ fontSize: "clamp(2.1rem, 4.6vw, 3.8rem)" }}>{t("cta.title")}</h2>
+            <p className="lede mt-5">{t("cta.body")}</p>
           </Reveal>
           <Reveal delay={120} className="flex flex-wrap gap-4 lg:justify-end">
             <ButtonLink to="contact" variant="light">{t("common:btn.contactPccp")}</ButtonLink>
             {email && CONTACT.email && <ButtonExternal href={email} variant="ghost-light" onClick={() => track("contact_click", { channel: "email" })}>{CONTACT.email}</ButtonExternal>}
           </Reveal>
         </div>
-        <GuillocheBand height={26} className="absolute inset-x-0 bottom-0 text-gold/45" />
       </section>
     </>
   );

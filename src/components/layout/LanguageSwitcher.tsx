@@ -13,7 +13,7 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
   const { rest } = splitPath(pathname);
   const base = tone === "dark" ? "text-white/80 hover:text-white" : "text-slate hover:text-navy";
   return (
-    <div role="group" aria-label={t("lang.label")} className="inline-flex items-center  border border-current/20 p-0.5 text-sm font-semibold">
+    <div role="group" aria-label={t("lang.label")} className="inline-flex items-center rounded-md border border-current/20 p-0.5 text-sm font-semibold">
       {LOCALES.map((l) => {
         const active = l === locale;
         return (
