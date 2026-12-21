@@ -78,12 +78,18 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .prose-pccp ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.7rem; border-top: 1px solid var(--color-navy); }
 
 /* Placeholders look like placeholders (spec 2.1). */
-.ph { border: 1px dashed #8d9cad; border-radius: 6px; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(20,43,69,0.035) 10px 20px); padding: 1.25rem 1.5rem; color: var(--color-slate); }
-.ph-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-navy); display: inline-flex; gap: 0.5rem; align-items: center; }
+.ph { border: 1px dashed #aab6c3; border-radius: 6px; background: var(--color-warm); padding: 0.75rem 1rem; color: var(--color-slate); }
+.ph-label { font-size: 0.8rem; font-weight: 700; color: var(--color-navy); display: inline-flex; gap: 0.5rem; align-items: center; }
 .ph-label::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--color-red); border-radius: 50%; }
 
 /* Card: white, 1px hairline, 10px corners. */
 .plate { background: #fff; border: 1px solid var(--color-line); border-radius: 10px; }
+
+/* Film grain over footage: fractal noise tile, overlay-blended, stepped so it flickers like stock. Static under reduced motion and on narrow screens. */
+.grain { position: absolute; inset: -50%; width: 200%; height: 200%; z-index: 0; pointer-events: none; opacity: 0.32; mix-blend-mode: overlay; background-size: 220px 220px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.6' intercept='-0.8'/><feFuncG type='linear' slope='2.6' intercept='-0.8'/><feFuncB type='linear' slope='2.6' intercept='-0.8'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); animation: grain 1s steps(1) infinite; }
+.grain-static { animation: none; opacity: 0.2; }
+@keyframes grain { 0% { transform: translate(0, 0); } 12% { transform: translate(-6%, -9%); } 25% { transform: translate(-12%, 5%); } 37% { transform: translate(7%, -14%); } 50% { transform: translate(-4%, 12%); } 62% { transform: translate(13%, 3%); } 75% { transform: translate(-9%, 8%); } 87% { transform: translate(6%, -5%); } }
+@media (max-width: 900px) { .grain { animation: none; } }
 
 /* Scroll reveals. Content is visible without JavaScript; the html.js class is set by an inline script in <head>. */
 html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); transition-delay: var(--d, 0ms); }

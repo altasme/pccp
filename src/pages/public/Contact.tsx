@@ -21,17 +21,17 @@ export function Contact() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.contact.title")} description={t("seo:seo.contact.desc")} />
-      <PageHero eyebrow={t("common:nav.contact")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.contact"), to: "contact" }]}>
+      <PageHero image="news/polish-community-gathering-in-manila/02" eyebrow={t("common:nav.contact")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.contact"), to: "contact" }]}>
         {email && CONTACT.email && <ButtonExternal href={email} variant="red" icon={<Mail size={18} aria-hidden />} onClick={() => track("contact_click", { channel: "email" })}>{t("email.cta")}</ButtonExternal>}
       </PageHero>
       <section className="section bg-warm">
         <div className="container-x">
           {none && <p className="text-lg text-slate">{t("noChannel")}</p>}
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {CONTACT.email && email && (
               <Reveal as="li"><div className={card}>
                 <Mail aria-hidden className="text-red" /><p className={`${label} mt-5`}>{t("common:channels.email")}</p>
-                <a href={email} className="mt-2 break-all font-display text-2xl font-bold text-navy no-underline hover:text-red" onClick={() => track("contact_click", { channel: "email_card" })}>{CONTACT.email}</a>
+                <a href={email} className="mt-2 break-all font-display text-xl font-bold text-navy no-underline hover:text-red" onClick={() => track("contact_click", { channel: "email_card" })}>{CONTACT.email}</a>
               </div></Reveal>
             )}
             {CONTACT.address && (

@@ -39,7 +39,7 @@ export function HeroVideo({ src, srcSmall, type, poster, width, height }: Props)
         </video>
       )}
       {allowed && (
-        <button type="button" onClick={toggle} aria-label={playing ? t("video.pause") : t("video.play")} className="absolute bottom-6 right-6 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-navy-deep/60 text-white transition-colors hover:bg-white hover:text-navy-deep sm:bottom-8 sm:right-8">
+        <button type="button" onClick={toggle} aria-label={playing ? t("video.pause") : t("video.play")} className="absolute right-5 top-5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-navy-deep/60 text-white transition-colors hover:bg-white hover:text-navy-deep sm:right-8 sm:top-8">
           {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
         </button>
       )}

@@ -19,9 +19,9 @@ export async function loader(): Promise<Data> { return getMembership(); }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-line py-5 md:grid md:grid-cols-[10rem_1fr] md:gap-6">
+    <div className="py-4">
       <h4 className="text-sm font-bold text-navy">{label}</h4>
-      <div className="mt-2 md:mt-0">{children}</div>
+      <div className="mt-2">{children}</div>
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function Membership() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.membership.title")} description={t("seo:seo.membership.desc")} />
-      <PageHero eyebrow={t("common:nav.membership")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }]}>
+      <PageHero image="news/poland-philippines-it-business-summit-2025/05" eyebrow={t("common:nav.membership")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }]}>
         <ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "membership_hero" })}>{t("common:btn.applyMembership")}</ButtonLink>
       </PageHero>
       <section className="section">
@@ -60,26 +60,23 @@ export function Membership() {
       <section className="section-tight bg-warm" aria-labelledby="cats">
         <div className="container-x">
           <h2 id="cats" className="sr-only">{t("cat.title")}</h2>
-          <div className="grid gap-8">
+          <div className="grid gap-6 lg:grid-cols-3">
             {categories.map((c, i) => {
               const name = pickText(c.name, locale);
               const desc = pickAny(c.description, locale);
               const elig = pickAny(c.eligibility, locale);
               const fee = c.fee && c.feeVisible ? pickText(c.fee, locale) : null;
+              const ph = <Placeholder id="PH-07"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>;
               return (
-                <Reveal as="article" key={c.slug} className="plate scroll-mt-28 p-8 md:p-12" delay={i * 60}>
+                <Reveal as="article" key={c.slug} className="plate flex flex-col p-8" delay={i * 80}>
                   <div id={c.slug} className="scroll-mt-28" />
-                  <div className="flex flex-wrap items-start justify-between gap-6">
-                    <div>
-                      <h3 className="h2 !text-[clamp(1.7rem,3vw,2.5rem)]">{name}</h3>
-                    </div>
-                    <ButtonLink to={`membership/apply?category=${c.slug}`} variant="outline" onClick={() => track("membership_apply_click", { channel: "category", category: c.slug })}>{t("cat.apply", { category: name })}</ButtonLink>
+                  <h3 className="h3 !text-2xl">{name}</h3>
+                  {desc && <p className="mt-3 text-slate">{desc}</p>}
+                  <div className="mt-6 flex-1 divide-y divide-line border-y border-line">
+                    <Field label={t("cat.eligibility")}>{elig ? <p className="text-slate">{elig}</p> : ph}</Field>
+                    <Field label={t("cat.fee")}>{fee ? <p className="text-slate">{fee}</p> : ph}</Field>
                   </div>
-                  {desc && <p className="mt-6 text-xl text-navy">{desc}</p>}
-                  <div className="mt-8">
-                    <Field label={t("cat.eligibility")}>{elig ? <p className="text-slate">{elig}</p> : <Placeholder id="PH-07"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>}</Field>
-                    <Field label={t("cat.fee")}>{fee ? <p className="text-slate">{fee}</p> : <Placeholder id="PH-07"><LLink to="contact" className="link-arrow">{t("common:placeholder.contactForDetails")}</LLink></Placeholder>}</Field>
-                  </div>
+                  <div className="mt-8"><ButtonLink to={`membership/apply?category=${c.slug}`} variant="outline" className="w-full" onClick={() => track("membership_apply_click", { channel: "category", category: c.slug })}>{t("cat.apply", { category: name })}</ButtonLink></div>
                 </Reveal>
               );
             })}
@@ -113,7 +110,7 @@ export function Apply() {
   const href = mailto(applySubject(locale, catName), t("apply.mailBody", { category: catName }));
   const form = CTA.externalApplicationForm;
   const card = "plate p-8";
-  const step = "font-display text-4xl font-extrabold leading-none text-red";
+  const step = "inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-white";
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.apply.title")} description={t("seo:seo.apply.desc")} />

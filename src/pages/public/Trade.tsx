@@ -4,6 +4,7 @@ import { NewsCard } from "../../components/cards/NewsCard";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
+import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { TRADE_PAGES } from "../../content/pages/trade";
 import { getRelatedNews } from "../../content/getContent";
@@ -18,7 +19,7 @@ export function TradeIndex() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.trade.title")} description={t("seo:seo.trade.desc")} />
-      <PageHero eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
+      <PageHero image="news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/06" eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
       <section className="section">
         <div className="container-x">
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -33,6 +34,7 @@ export function TradeIndex() {
                 </Reveal>
               );
             })}
+            <Reveal as="li" className="hidden md:block"><div className="zoom h-full min-h-[16rem]"><Img k="news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/03" alt="" sizes="(min-width: 1024px) 33vw, 50vw" className="h-full w-full object-cover" /></div></Reveal>
           </ul>
         </div>
       </section>

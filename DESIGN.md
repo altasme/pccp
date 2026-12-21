@@ -17,7 +17,13 @@
 - 1280px container, generous section spacing, two-column text and photo pairs, three-column cards, one full-bleed photo section at the close.
 
 ## Hero
-- Full-bleed muted looping video, left-weighted navy gradient, headline anchored low and left, one action pair. Poster is the LCP image and the fallback for reduced motion, data saver and slow links. A pause control is always present.
+- Full-bleed muted looping video, left-weighted navy gradient, headline anchored low and left, one action pair, and a quick-link bar (Membership, Trade, Events, News) along the foot. Poster is the LCP image and the fallback for reduced motion, data saver and slow links. A pause control is always present.
+
+## Film grain
+- A fractal-noise overlay (`.grain`) sits over the hero footage, stepped so it flickers like stock film. It is static on narrow screens and under reduced motion, and a lighter static version sits on inner-page title bands.
+
+## Inner pages
+- Title bands carry a real photograph on the right at large sizes (a strip below the text on phones). Cards are 10px white or light-grey blocks; Membership categories sit side by side; placeholders are quiet grey notes.
 
 ## Motion
 - Gentle reveals and one hero entrance, all off under `prefers-reduced-motion`.

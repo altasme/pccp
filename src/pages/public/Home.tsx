@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
 import { NewsCard } from "../../components/cards/NewsCard";
@@ -29,6 +29,12 @@ export async function loader(): Promise<Data> {
 }
 
 const DOES = [0, 1, 2, 3, 4, 5] as const;
+const HERO_LINKS = [
+  { to: "membership", key: "common:nav.membership" },
+  { to: "trade-investment", key: "common:nav.trade" },
+  { to: "events", key: "common:nav.events" },
+  { to: "news", key: "common:nav.news" },
+] as const;
 
 function jsonLd(locale: Locale) {
   const org: Record<string, unknown> = {
@@ -53,12 +59,13 @@ export function Component() {
     <>
       <HomeSeo locale={locale} />
 
-      {/* 1. Hero: full-bleed footage, headline anchored low and left, one clear action pair. */}
-      <section className="dark-surface relative isolate flex min-h-[min(46rem,calc(100svh-4.5rem))] items-end overflow-hidden bg-navy-deep text-white">
+      {/* 1. Hero: full-bleed footage with film grain, headline anchored low and left, quick links along the foot. */}
+      <section className="dark-surface relative isolate flex min-h-[min(48rem,calc(100svh-4.5rem))] flex-col overflow-hidden bg-navy-deep text-white">
         {HERO_VIDEO ? <HeroVideo {...HERO_VIDEO} /> : null}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-deep/85 via-navy-deep/50 to-navy-deep/10" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-deep/70 to-transparent" />
-        <div className="container-x relative w-full pb-14 pt-32 sm:pb-20 lg:pb-24">
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy-deep/80 to-transparent" />
+        <div aria-hidden className="grain" />
+        <div className="container-x relative flex w-full flex-1 items-end pb-12 pt-28 sm:pb-16 lg:pb-20">
           <div className="hero-in max-w-3xl">
             <h1 className="display text-white" style={{ fontSize: "clamp(2.3rem, 4.8vw, 4.3rem)" }}>{t("hero.title")}</h1>
             <p className="lede mt-6 max-w-[36rem] text-white/90">{t("hero.body")}</p>
@@ -68,6 +75,18 @@ export function Component() {
             </div>
           </div>
         </div>
+        <nav aria-label={t("common:footer.explore")} className="relative border-t border-white/20 bg-navy-deep/70">
+          <ul className="container-x grid grid-cols-2 sm:grid-cols-4 sm:divide-x sm:divide-white/15">
+            {HERO_LINKS.map((l) => (
+              <li key={l.to} className="border-b border-white/10 even:pl-5 sm:border-b-0 sm:even:pl-0">
+                <LLink to={l.to} className="group flex min-h-[4.25rem] items-center justify-between gap-3 text-[0.95rem] font-semibold text-white no-underline transition-colors hover:text-white sm:px-6 sm:first:pl-0">
+                  <span className="group-hover:underline group-hover:underline-offset-4">{t(l.key)}</span>
+                  <ArrowUpRight size={18} aria-hidden className="flex-none text-white/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </LLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
 
       {/* 2. Introduction: a photograph and two paragraphs */}

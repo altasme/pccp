@@ -46,7 +46,7 @@ export function NewsList() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.news.title")} description={t("seo:seo.news.desc")} />
-      <PageHero eyebrow={t("common:nav.news")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.news"), to: "news" }]} />
+      <PageHero image="news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/03" eyebrow={t("common:nav.news")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.news"), to: "news" }]} />
       <section className="section">
         <div className="container-x">
           {all.length === 0 ? <p className="text-lg text-slate">{t("empty")}</p> : (

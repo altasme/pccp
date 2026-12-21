@@ -19,7 +19,7 @@ export function Privacy() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.privacy.title")} description={t("seo:seo.privacy.desc")} />
-      <PageHero title={t("seo:seo.privacy.title")} crumbs={[{ label: t("footer.privacy"), to: "privacy" }]} />
+      <PageHero image={null} title={t("seo:seo.privacy.title")} crumbs={[{ label: t("footer.privacy"), to: "privacy" }]} />
       <section className="section">
         <div className="container-x max-w-3xl">
           <div role="note" data-ph="PH-12" className="plate mb-8 bg-warm p-5 font-semibold text-navy">{t("notice.draftPolicy")}</div>

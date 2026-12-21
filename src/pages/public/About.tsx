@@ -6,6 +6,7 @@ import { PageHero } from "../../components/sections/PageHero";
 import { SectionHeading } from "../../components/sections/SectionHeading";
 import { ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
+import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { TranslationNotice } from "../../components/ui/TranslationNotice";
 import { getAbout, getGoals, getHistory, getLeadership } from "../../content/getContent";
@@ -45,11 +46,12 @@ export function Overview() {
             <p className="mt-6 max-w-2xl font-display text-xl font-bold leading-snug tracking-tight text-navy">{pickText(d.promise, locale)}</p>
           </Reveal>
           <div className="grid content-start gap-5">
-            <Reveal delay={80} className="border border-line bg-warm p-8">
+            <Reveal delay={40}><div className="zoom"><Img k="news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/05" alt="" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[16/10] w-full object-cover" /></div></Reveal>
+            <Reveal delay={80} className="rounded-xl bg-warm p-8">
               <h3 className="h3">{t("serve.title")}</h3>
               <p className="mt-3 text-slate">{t("serve.body")}</p>
             </Reveal>
-            <Reveal delay={160} className="border border-line bg-warm p-8">
+            <Reveal delay={160} className="rounded-xl bg-warm p-8">
               <h3 className="h3">{t("how.title")}</h3>
               <ul className="prose-pccp mt-3 text-slate">{[0, 1, 2, 3].map((i) => <li key={i}>{t(`how.items.${i}`)}</li>)}</ul>
             </Reveal>
@@ -62,8 +64,8 @@ export function Overview() {
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l, i) => (
               <Reveal as="li" key={l.to} delay={i * 80}>
-                <LLink to={l.to} className="group flex h-full min-h-[8rem] items-end justify-between  border border-white/20 p-6 text-white no-underline hover:bg-white/5">
-                  <span className="font-display text-xl">{t(`common:${l.key}`)}</span>
+                <LLink to={l.to} className="group flex h-full min-h-[8rem] items-end justify-between rounded-xl bg-white/[0.06] p-6 text-white no-underline transition-colors hover:bg-white/10">
+                  <span className="font-display text-xl font-bold">{t(`common:${l.key}`)}</span>
                   <ArrowRight aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
                 </LLink>
               </Reveal>
@@ -153,7 +155,8 @@ export function History() {
       <Seo locale={locale} title={t("seo:seo.history.title")} description={t("seo:seo.history.desc")} />
       <PageHero eyebrow={t("common:nav.about")} title={t("history.title")} lede={t("history.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.history"), to: "about/history" }]} />
       <section className="section">
-        <div className="container-x max-w-4xl">
+        <div className="container-x grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <div>
           <TranslationNotice show={any} />
           <ol className="relative border-l border-navy/40 pl-8 md:pl-14">
             {items.map((m, i) => (
@@ -168,7 +171,9 @@ export function History() {
               </Reveal>
             ))}
           </ol>
-          <p className="mt-14 border-t border-navy/30 pt-5 text-sm text-slate">{t("history.note")}</p>
+          <p className="mt-14 border-t border-line pt-5 text-sm text-slate">{t("history.note")}</p>
+          </div>
+          <div className="hidden lg:block"><div className="zoom sticky top-32"><Img k="news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/03" alt="" sizes="40vw" className="aspect-[4/5] w-full object-cover" /></div></div>
         </div>
       </section>
     </>
