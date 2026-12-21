@@ -1,0 +1,41 @@
+{
+  "title": "Członkostwo",
+  "lede": "Dołącz do rosnącej społeczności profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich.",
+  "why": {
+    "title": "Dlaczego warto dołączyć",
+    "body": "PCCP jest platformą networkingu, kontaktów biznesowych, relacji instytucjonalnych i udziału w działaniach izby, skupioną na współpracy między Polską a Filipinami."
+  },
+  "cat": {
+    "title": "Kategorie członkostwa",
+    "description": "Opis",
+    "eligibility": "Zasady przyjęcia",
+    "benefits": "Korzyści",
+    "fee": "Opłata",
+    "apply": "Złóż wniosek jako: {{category}}",
+    "pending": "Szczegóły tej kategorii są ustalane z PCCP."
+  },
+  "benefits": {
+    "title": "Korzyści z członkostwa, zgodnie z informacjami PCCP",
+    "note": "Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady dla każdej kategorii."
+  },
+  "cta": {
+    "title": "Chcesz wziąć udział?",
+    "body": "Napisz do PCCP i wskaż, która kategoria Ci odpowiada."
+  },
+  "apply": {
+    "title": "Jak złożyć wniosek",
+    "lede": "Wnioski obsługuje bezpośrednio zespół PCCP. Na tej stronie nie ma formularza.",
+    "step1": "Wybierz kategorię",
+    "step1b": "Wybierz odpowiednią kategorię. To tylko przygotuje Twoją wiadomość e-mail.",
+    "step2": "Wyślij wiadomość do PCCP",
+    "step2b": "Przycisk otwiera Twoją aplikację pocztową z wypełnionym tematem. Napisz, kim jesteś i w czym chcesz uczestniczyć.",
+    "step3": "Albo skorzystaj z formularza online PCCP",
+    "step3b": "PCCP przyjmuje też wnioski przez własny formularz Google. Otwiera się w nowej karcie i jest prowadzony przez PCCP, a nie przez tę stronę.",
+    "formCta": "Otwórz formularz online PCCP",
+    "emailCta": "Wyślij wniosek e-mailem",
+    "noEmail": "Dane kontaktowe są w trakcie potwierdzania.",
+    "privacy": "Zobacz, jak przetwarzamy dane osobowe, w Polityce prywatności.",
+    "category": "Kategoria",
+    "mailBody": "Dzień dobry,\n\nChcę złożyć wniosek o członkostwo ({{category}}).\n\nImię i nazwisko:\nOrganizacja (jeśli dotyczy):\nKraj:\n"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Skontaktujmy się.",
+  "lede": "Napisz do izby w sprawie możliwości biznesowych, partnerstw, członkostwa lub handlu między Polską a Filipinami.",
+  "email": {
+    "cta": "Napisz do PCCP"
+  },
+  "other": "Inne sposoby kontaktu",
+  "noChannel": "Dane kontaktowe są w trakcie potwierdzania.",
+  "mail": {
+    "body": "Dzień dobry,\n\n"
+  },
+  "legal": "Organizacja",
+  "visit": "Odwiedź",
+  "noForm": "Na tej stronie nie ma formularza kontaktowego. Poczta elektroniczna to najszybszy sposób kontaktu z izbą."
+}

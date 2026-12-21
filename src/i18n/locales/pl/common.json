@@ -1,0 +1,117 @@
+{
+  "skip": "Przejdź do treści głównej",
+  "brand": {
+    "descriptor": "Platforma łącząca polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje.",
+    "homeLabel": "PCCP, strona główna"
+  },
+  "nav": {
+    "home": "Strona główna",
+    "about": "O PCCP",
+    "overview": "Przegląd",
+    "missionVision": "Misja i wizja",
+    "goals": "Cele",
+    "history": "Historia",
+    "leadership": "Zarząd",
+    "membership": "Członkostwo",
+    "whyJoin": "Dlaczego warto dołączyć",
+    "corporate": "Korporacyjne",
+    "individual": "Indywidualne",
+    "institutional": "Partner instytucjonalny",
+    "apply": "Złóż wniosek",
+    "trade": "Handel i inwestycje",
+    "events": "Wydarzenia i działania",
+    "news": "Aktualności i ogłoszenia",
+    "contact": "Kontakt",
+    "primary": "Nawigacja główna",
+    "menu": "Menu",
+    "closeMenu": "Zamknij menu",
+    "openMenu": "Otwórz menu",
+    "breadcrumb": "Ścieżka nawigacji",
+    "moreIn": "Więcej w tej sekcji"
+  },
+  "trade": {
+    "poland-philippines-cooperation": "Współpraca biznesowa Polska-Filipiny",
+    "doing-business-in-the-philippines": "Prowadzenie biznesu na Filipinach",
+    "doing-business-in-poland": "Prowadzenie biznesu w Polsce",
+    "investment-opportunities": "Możliwości inwestycyjne",
+    "networking-partnerships": "Networking biznesowy i partnerstwa"
+  },
+  "btn": {
+    "becomeMember": "Zostań członkiem",
+    "contactPccp": "Skontaktuj się z PCCP",
+    "learnMore": "Dowiedz się więcej",
+    "readMore": "Czytaj dalej",
+    "viewAll": "Zobacz wszystkie",
+    "backTo": "Wróć do: {{page}}",
+    "emailUs": "Napisz do PCCP",
+    "exploreMembership": "Poznaj członkostwo",
+    "applyMembership": "Złóż wniosek o członkostwo",
+    "discoverPccp": "Poznaj PCCP",
+    "close": "Zamknij",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "openLink": "Otwiera się w nowej karcie",
+    "backToTop": "Wróć na górę"
+  },
+  "lang": {
+    "label": "Język",
+    "en": "English",
+    "pl": "Polski",
+    "switchTo": "Przełącz na język polski",
+    "switchToEn": "Przełącz na język angielski"
+  },
+  "footer": {
+    "explore": "Poznaj",
+    "membership": "Członkostwo",
+    "contact": "Kontakt",
+    "legal": "Informacje prawne",
+    "follow": "Obserwuj PCCP",
+    "privacy": "Polityka prywatności",
+    "rights": "© {{year}} Polska Izba Handlowa na Filipinach. Wszelkie prawa zastrzeżone.",
+    "credit": "Strona wykonana przez ALTAVENTURES"
+  },
+  "placeholder": {
+    "awaiting": "Oczekuje na zatwierdzenie przez PCCP",
+    "contactForDetails": "Skontaktuj się z PCCP, aby poznać szczegóły"
+  },
+  "notice": {
+    "untranslated": "Ta strona nie została jeszcze przetłumaczona na język polski. Wyświetlana jest wersja angielska.",
+    "untranslatedShort": "Po angielsku",
+    "draftPolicy": "Wersja robocza, oczekuje na zatwierdzenie przez PCCP. Ten tekst nie jest jeszcze ostatecznym, zatwierdzonym prawnie dokumentem."
+  },
+  "date": {
+    "posted": "Opublikowano {{date}}",
+    "reported": "Opisano {{date}}",
+    "range": "{{start}} do {{end}}"
+  },
+  "nf": {
+    "title": "Nie znaleziono strony",
+    "body": "Strona, której szukasz, nie istnieje lub została przeniesiona. Pomocne mogą być poniższe linki."
+  },
+  "channels": {
+    "email": "E-mail",
+    "address": "Adres",
+    "phone": "Telefon",
+    "hours": "Godziny",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "openMap": "Otwórz na mapie",
+    "sensitive": "Prosimy nie przesyłać pocztą elektroniczną dokumentów tożsamości, danych finansowych ani innych danych wrażliwych."
+  },
+  "gallery": {
+    "open": "Otwórz zdjęcie {{n}} z {{total}}",
+    "title": "Przeglądarka zdjęć",
+    "prev": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie"
+  },
+  "time": {
+    "local": "Czas lokalny",
+    "warsaw": "Warszawa",
+    "manila": "Manila",
+    "ahead_one": "Manila wyprzedza Warszawę o {{count}} godzinę",
+    "ahead_few": "Manila wyprzedza Warszawę o {{count}} godziny",
+    "ahead_many": "Manila wyprzedza Warszawę o {{count}} godzin",
+    "ahead_other": "Manila wyprzedza Warszawę o {{count}} godziny"
+  }
+}

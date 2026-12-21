@@ -1,0 +1,19 @@
+{
+  "title": "Events and Activities",
+  "lede": "Business events, delegations, and community gatherings of the chamber.",
+  "upcoming": "Upcoming",
+  "past": "Past events and activities",
+  "upcomingEmpty": "No upcoming events have been announced yet.",
+  "filter": {
+    "label": "Filter by type",
+    "all": "All",
+    "delegation": "Delegations",
+    "conference": "Conferences",
+    "networking": "Networking events",
+    "business_forum": "Business forums",
+    "other": "Community and cultural"
+  },
+  "noMatches": "No items match this filter.",
+  "photos_one": "{{count}} photograph",
+  "photos_other": "{{count}} photographs"
+}

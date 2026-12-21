@@ -1,0 +1,84 @@
+{
+  "hero": {
+    "eyebrow": "Polska Izba Handlowa na Filipinach",
+    "title": "Łączymy Polskę i Filipiny poprzez biznes i partnerstwo.",
+    "body": "Odkryj możliwości w zakresie handlu, inwestycji, współpracy i wartościowych relacji biznesowych między Polską a Filipinami.",
+    "mapLabel": "Mapa przedstawiająca połączenie między Warszawą a Manilą"
+  },
+  "intro": {
+    "eyebrow": "O PCCP",
+    "title": "Most między dwoma rynkami.",
+    "cta": "Dowiedz się więcej o PCCP",
+    "caption": "Inauguracja PCCP w Ascott BGC w Manili, 25 listopada 2025 r.",
+    "imageAlt": "Goście i organizatorzy inauguracji Polskiej Izby Handlowej na Filipinach."
+  },
+  "does": {
+    "eyebrow": "Czym zajmuje się PCCP",
+    "title": "Sześć sposobów, w jakie PCCP łączy dwie społeczności biznesowe.",
+    "items": {
+      "0": {
+        "title": "Networking biznesowy",
+        "body": "Networking i spotkania B2B łączące polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje."
+      },
+      "1": {
+        "title": "Handel i możliwości inwestycyjne",
+        "body": "Wsparcie dla polskich firm wchodzących na rynek filipiński oraz dla filipińskich przedsiębiorstw poszukujących partnerów w Polsce i Unii Europejskiej."
+      },
+      "2": {
+        "title": "Współpraca instytucjonalna",
+        "body": "Współpraca z instytucjami publicznymi, w tym z Ambasadą RP i Polską Agencją Inwestycji i Handlu (PAIH), oraz z lokalnymi izbami gospodarczymi."
+      },
+      "3": {
+        "title": "Delegacje biznesowe",
+        "body": "Wizyty i misje inwestycyjne, dzięki którym polskie delegacje biznesowe nawiązują bezpośredni kontakt z filipińskimi miastami i firmami."
+      },
+      "4": {
+        "title": "Wydarzenia i wymiana wiedzy",
+        "body": "Udział w wydarzeniach biznesowych, targach i spotkaniach społeczności, które zwiększają widoczność polskiej wiedzy i produktów w Azji Południowo-Wschodniej."
+      },
+      "5": {
+        "title": "Członkostwo i partnerstwa",
+        "body": "Społeczność profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich."
+      }
+    },
+    "note": "Opisy są streszczeniem opublikowanych celów izby."
+  },
+  "bridge": {
+    "eyebrow": "Połączenie Polska-Filipiny",
+    "title": "Tam, gdzie spotyka się polski i filipiński biznes.",
+    "body": "PCCP działa tam, gdzie spotykają się dwie społeczności biznesowe: firmy, samorządy, instytucje publiczne i sieci zawodowe w Polsce i na Filipinach. Poniższe wydarzenia pochodzą z aktualności opublikowanych przez izbę.",
+    "timeline": "Zobacz pełną oś czasu",
+    "trade": "Handel i inwestycje",
+    "tradeCta": "Poznaj handel i inwestycje"
+  },
+  "leadership": {
+    "eyebrow": "Zarząd",
+    "title": "Ludzie, którzy tworzą PCCP.",
+    "cta": "Poznaj zarząd"
+  },
+  "activity": {
+    "eyebrow": "W terenie",
+    "title": "Ostatnie działania izby.",
+    "cta": "Zobacz wszystkie aktualności i wydarzenia"
+  },
+  "membership": {
+    "eyebrow": "Członkostwo",
+    "title": "Dołącz do izby.",
+    "note": "Zasady członkostwa, korzyści i opłaty są ustalane z PCCP."
+  },
+  "news": {
+    "eyebrow": "Aktualności",
+    "title": "Najnowsze aktualności",
+    "empty": "Nie opublikowano jeszcze żadnych ogłoszeń."
+  },
+  "events": {
+    "eyebrow": "Wydarzenia",
+    "title": "Nadchodzące wydarzenia",
+    "empty": "Nie ogłoszono jeszcze nadchodzących wydarzeń.",
+    "cta": "Zobacz wydarzenia i działania"
+  },
+  "cta": {
+    "title": "Budujmy silniejsze relacje biznesowe.",
+    "body": "Zachęcamy do zadawania pytań dotyczących możliwości biznesowych, partnerstw i handlu między Polską a Filipinami."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "News and Announcements",
+  "lede": "Updates from the Polish Chamber of Commerce in the Philippines.",
+  "featured": "Featured",
+  "search": {
+    "label": "Search news",
+    "placeholder": "Search by keyword"
+  },
+  "filter": {
+    "label": "Filter by category",
+    "all": "All"
+  },
+  "category": {
+    "news": "News",
+    "announcements": "Announcements",
+    "business": "Business",
+    "trade_investment": "Trade & Investment",
+    "events": "Events",
+    "delegations": "Delegations",
+    "institutional": "Institutional Updates"
+  },
+  "empty": "No announcements have been published yet.",
+  "noResults": "No articles match your search.",
+  "page": "Page {{page}} of {{total}}",
+  "pagination": "Pagination",
+  "article": {
+    "gallery": "Photographs",
+    "share": "Published by PCCP",
+    "more": "More from PCCP",
+    "back": "All news",
+    "eventDate": "Event date",
+    "location": "Location",
+    "published": "Published"
+  },
+  "results_one": "{{count}} article",
+  "results_other": "{{count}} articles"
+}

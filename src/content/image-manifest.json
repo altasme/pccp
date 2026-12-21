@@ -1,0 +1,615 @@
+{
+ "news/50th-anniversary-of-philippine-polish-diplomatic-relations/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.158,
+  "w": 960,
+  "h": 829
+ },
+ "news/50th-anniversary-of-philippine-polish-diplomatic-relations/02": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5634,
+  "w": 480,
+  "h": 852
+ },
+ "news/50th-anniversary-of-philippine-polish-diplomatic-relations/03": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5634,
+  "w": 480,
+  "h": 852
+ },
+ "news/50th-anniversary-of-philippine-polish-diplomatic-relations/04": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.4568,
+  "w": 960,
+  "h": 659
+ },
+ "news/polish-community-gathering-in-manila/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-community-gathering-in-manila/02": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5296,
+  "w": 1600,
+  "h": 1046
+ },
+ "news/polish-community-gathering-in-manila/03": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-community-gathering-in-manila/04": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-community-gathering-in-manila/05": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-community-gathering-in-manila/06": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-national-day-celebration/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-national-day-celebration/02": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-national-day-celebration/03": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-national-day-celebration/04": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.1823,
+  "w": 960,
+  "h": 812
+ },
+ "news/polish-national-day-celebration/05": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/01": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5625,
+  "w": 1600,
+  "h": 1024
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/02": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/03": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/04": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5936,
+  "w": 1600,
+  "h": 1004
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/05": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5282,
+  "w": 1600,
+  "h": 1047
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/06": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/07": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/08": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/09": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/10": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4911,
+  "w": 1600,
+  "h": 1073
+ },
+ "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.3333,
+  "w": 960,
+  "h": 720
+ },
+ "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/02": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "w": 480,
+  "h": 640
+ },
+ "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/03": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "w": 480,
+  "h": 640
+ },
+ "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/04": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "w": 480,
+  "h": 640
+ },
+ "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/05": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.6667,
+  "w": 960,
+  "h": 576
+ },
+ "news/pccp-meets-with-polish-parliamentary-representatives/01": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.7306,
+  "w": 480,
+  "h": 657
+ },
+ "news/pccp-meets-with-polish-parliamentary-representatives/02": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.28,
+  "w": 1600,
+  "h": 1250
+ },
+ "news/poland-1st-ever-international-bazaar-foundation/01": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5627,
+  "w": 480,
+  "h": 853
+ },
+ "news/poland-1st-ever-international-bazaar-foundation/02": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.7778,
+  "w": 960,
+  "h": 540
+ },
+ "news/poland-1st-ever-international-bazaar-foundation/03": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5627,
+  "w": 480,
+  "h": 853
+ },
+ "news/poland-1st-ever-international-bazaar-foundation/04": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5627,
+  "w": 480,
+  "h": 853
+ },
+ "news/poland-1st-ever-international-bazaar-foundation/05": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5627,
+  "w": 480,
+  "h": 853
+ },
+ "news/poland-1st-ever-international-bazaar-foundation/06": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.5627,
+  "w": 480,
+  "h": 853
+ },
+ "news/poland-philippines-economic-ties-in-the-spotlight-on-money-talks/01": {
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "w": 480,
+  "h": 640
+ },
+ "news/poland-philippines-economic-ties-in-the-spotlight-on-money-talks/02": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.3994,
+  "w": 960,
+  "h": 686
+ },
+ "news/poland-philippines-it-business-summit-2025/01": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7758,
+  "w": 1600,
+  "h": 901
+ },
+ "news/poland-philippines-it-business-summit-2025/02": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "news/poland-philippines-it-business-summit-2025/03": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "news/poland-philippines-it-business-summit-2025/04": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "news/poland-philippines-it-business-summit-2025/05": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "news/poland-philippines-it-business-summit-2025/06": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "news/poland-philippines-it-business-summit-2025/07": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.7778,
+  "w": 1600,
+  "h": 900
+ },
+ "news/polish-street-food-culture-at-bgc-days-2023-poland-corner/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-street-food-culture-at-bgc-days-2023-poland-corner/02": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-street-food-culture-at-bgc-days-2023-poland-corner/03": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 2.1419,
+  "w": 1600,
+  "h": 747
+ },
+ "news/polish-street-food-culture-at-bgc-days-2023-poland-corner/04": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.4667,
+  "w": 960,
+  "h": 2057
+ },
+ "news/polish-street-food-culture-at-bgc-days-2023-poland-corner/05": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/polish-street-food-culture-at-bgc-days-2023-poland-corner/06": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.563,
+  "w": 960,
+  "h": 1705
+ },
+ "news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5023,
+  "w": 960,
+  "h": 639
+ },
+ "news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/02": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5023,
+  "w": 960,
+  "h": 639
+ },
+ "news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/03": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.5009,
+  "w": 1600,
+  "h": 1066
+ },
+ "news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/01": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "w": 960,
+  "h": 640
+ },
+ "news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/02": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "w": 960,
+  "h": 640
+ },
+ "news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/03": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "w": 960,
+  "h": 640
+ },
+ "news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/04": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "w": 960,
+  "h": 640
+ },
+ "news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/05": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "w": 960,
+  "h": 640
+ },
+ "news/strengthening-polish-philippine-business-ties-pccp-delegation-visits-malolos-bulacan/06": {
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "ratio": 1.4995,
+  "w": 1600,
+  "h": 1067
+ },
+ "people/maciej-smigielski": {
+  "widths": [
+   320,
+   420
+  ],
+  "ratio": 1,
+  "w": 420,
+  "h": 420
+ },
+ "people/maciej-mikurda": {
+  "widths": [
+   320,
+   640
+  ],
+  "ratio": 1,
+  "w": 640,
+  "h": 640
+ },
+ "people/romeo-sangalang": {
+  "widths": [
+   320,
+   491
+  ],
+  "ratio": 1,
+  "w": 491,
+  "h": 491
+ },
+ "news/launch-hero": {
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "w": 960,
+  "h": 640
+ },
+ "brand/logo": {
+  "widths": [
+   320,
+   640
+  ],
+  "ratio": 3.5735,
+  "w": 997,
+  "h": 279
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Aktualności i ogłoszenia",
+  "lede": "Informacje od Polskiej Izby Handlowej na Filipinach.",
+  "featured": "Wyróżnione",
+  "search": {
+    "label": "Szukaj w aktualnościach",
+    "placeholder": "Szukaj po słowie kluczowym"
+  },
+  "filter": {
+    "label": "Filtruj według kategorii",
+    "all": "Wszystkie"
+  },
+  "category": {
+    "news": "Aktualności",
+    "announcements": "Ogłoszenia",
+    "business": "Biznes",
+    "trade_investment": "Handel i inwestycje",
+    "events": "Wydarzenia",
+    "delegations": "Delegacje",
+    "institutional": "Aktualizacje instytucjonalne"
+  },
+  "empty": "Nie opublikowano jeszcze żadnych ogłoszeń.",
+  "noResults": "Brak artykułów pasujących do wyszukiwania.",
+  "page": "Strona {{page}} z {{total}}",
+  "pagination": "Paginacja",
+  "article": {
+    "gallery": "Zdjęcia",
+    "share": "Opublikowane przez PCCP",
+    "more": "Więcej od PCCP",
+    "back": "Wszystkie aktualności",
+    "eventDate": "Data wydarzenia",
+    "location": "Miejsce",
+    "published": "Data publikacji"
+  },
+  "results_one": "{{count}} artykuł",
+  "results_few": "{{count}} artykuły",
+  "results_many": "{{count}} artykułów",
+  "results_other": "{{count}} artykułu"
+}

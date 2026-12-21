@@ -1,0 +1,115 @@
+{
+  "skip": "Skip to main content",
+  "brand": {
+    "descriptor": "A platform connecting Polish and Filipino entrepreneurs, investors, and institutions.",
+    "homeLabel": "PCCP, home page"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About PCCP",
+    "overview": "Overview",
+    "missionVision": "Mission and Vision",
+    "goals": "Goals",
+    "history": "History",
+    "leadership": "Leadership",
+    "membership": "Membership",
+    "whyJoin": "Why Join",
+    "corporate": "Corporate",
+    "individual": "Individual",
+    "institutional": "Institutional Partner",
+    "apply": "Apply",
+    "trade": "Trade & Investment",
+    "events": "Events & Activities",
+    "news": "News & Announcements",
+    "contact": "Contact",
+    "primary": "Main navigation",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "breadcrumb": "Breadcrumb",
+    "moreIn": "More in this section"
+  },
+  "trade": {
+    "poland-philippines-cooperation": "Poland-Philippines Business Cooperation",
+    "doing-business-in-the-philippines": "Doing Business in the Philippines",
+    "doing-business-in-poland": "Doing Business in Poland",
+    "investment-opportunities": "Investment Opportunities",
+    "networking-partnerships": "Business Networking and Partnerships"
+  },
+  "btn": {
+    "becomeMember": "Become a Member",
+    "contactPccp": "Contact PCCP",
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "backTo": "Back to {{page}}",
+    "emailUs": "Email PCCP",
+    "exploreMembership": "Explore Membership",
+    "applyMembership": "Apply for Membership",
+    "discoverPccp": "Discover PCCP",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "openLink": "Opens in a new tab",
+    "backToTop": "Back to top"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "pl": "Polski",
+    "switchTo": "Switch to Polish",
+    "switchToEn": "Switch to English"
+  },
+  "footer": {
+    "explore": "Explore",
+    "membership": "Membership",
+    "contact": "Contact",
+    "legal": "Legal",
+    "follow": "Follow PCCP",
+    "privacy": "Privacy Policy",
+    "rights": "© {{year}} Polish Chamber of Commerce in the Philippines. All rights reserved.",
+    "credit": "Website by ALTAVENTURES"
+  },
+  "placeholder": {
+    "awaiting": "Awaiting PCCP approval",
+    "contactForDetails": "Contact PCCP for details"
+  },
+  "notice": {
+    "untranslated": "This page has not yet been translated into Polish. The English version is shown.",
+    "untranslatedShort": "English",
+    "draftPolicy": "Draft, pending approval by PCCP. This text is not yet a final, legally approved document."
+  },
+  "date": {
+    "posted": "Posted {{date}}",
+    "reported": "Reported {{date}}",
+    "range": "{{start}} to {{end}}"
+  },
+  "nf": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved. These links may help."
+  },
+  "channels": {
+    "email": "Email",
+    "address": "Address",
+    "phone": "Phone",
+    "hours": "Hours",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "openMap": "Open in maps",
+    "sensitive": "Please do not send identity documents, financial details, or other sensitive personal data by email."
+  },
+  "gallery": {
+    "open": "Open photograph {{n}} of {{total}}",
+    "title": "Photograph viewer",
+    "prev": "Previous photograph",
+    "next": "Next photograph"
+  },
+  "time": {
+    "local": "Local time",
+    "warsaw": "Warsaw",
+    "manila": "Manila",
+    "ahead_one": "Manila is {{count}} hour ahead of Warsaw",
+    "ahead_other": "Manila is {{count}} hours ahead of Warsaw"
+  }
+}

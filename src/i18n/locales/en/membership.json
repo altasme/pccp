@@ -1,0 +1,41 @@
+{
+  "title": "Membership",
+  "lede": "Join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations.",
+  "why": {
+    "title": "Why Join",
+    "body": "PCCP is a platform for networking, business connections, institutional relationships, and participation in the chamber's activities, all focused on cooperation between Poland and the Philippines."
+  },
+  "cat": {
+    "title": "Membership categories",
+    "description": "Description",
+    "eligibility": "Eligibility",
+    "benefits": "Benefits",
+    "fee": "Fee",
+    "apply": "Apply as {{category}}",
+    "pending": "Details for this category are being confirmed with PCCP."
+  },
+  "benefits": {
+    "title": "Membership benefits, as published by PCCP",
+    "note": "These points come from PCCP's website. PCCP is confirming the final terms for each category."
+  },
+  "cta": {
+    "title": "Ready to take part?",
+    "body": "Write to PCCP and tell the team which category fits you."
+  },
+  "apply": {
+    "title": "How to Apply",
+    "lede": "Applications are handled by the PCCP team directly. There is no form on this website.",
+    "step1": "Choose a category",
+    "step1b": "Select the category that fits you. This only prepares your email.",
+    "step2": "Send an email to PCCP",
+    "step2b": "The button opens your email app with the subject already filled in. Tell PCCP who you are and what you hope to take part in.",
+    "step3": "Or use PCCP's online form",
+    "step3b": "PCCP also accepts applications through its own Google Form. It opens in a new tab and is run by PCCP, not by this website.",
+    "formCta": "Open PCCP's online form",
+    "emailCta": "Email your application",
+    "noEmail": "Contact details are being confirmed.",
+    "privacy": "See how personal data is handled in our Privacy Policy.",
+    "category": "Category",
+    "mailBody": "Hello PCCP team,\n\nI would like to apply for membership ({{category}}).\n\nName:\nOrganization (if applicable):\nCountry:\n"
+  }
+}

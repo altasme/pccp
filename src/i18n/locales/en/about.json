@@ -1,0 +1,43 @@
+{
+  "title": "About PCCP",
+  "lede": "The Polish Chamber of Commerce in the Philippines connects Polish and Filipino entrepreneurs, investors, and institutions.",
+  "who": {
+    "title": "Who we are"
+  },
+  "serve": {
+    "title": "Who we serve",
+    "body": "Polish and Filipino entrepreneurs, investors, and institutions, and the companies that want to do business across both markets."
+  },
+  "how": {
+    "title": "How we help",
+    "items": {
+      "0": "Networking",
+      "1": "Trade facilitation",
+      "2": "Promotion of Polish products",
+      "3": "Cooperation with local partners"
+    }
+  },
+  "explore": "Explore more about PCCP",
+  "mv": {
+    "title": "Mission and Vision",
+    "lede": "What the chamber exists to do, and where it is headed.",
+    "mission": "Our mission",
+    "vision": "Our vision",
+    "source": "Mission statements as published on PCCP's website."
+  },
+  "goals": {
+    "title": "Goals and Objectives",
+    "lede": "What PCCP works to achieve, as published by the chamber."
+  },
+  "history": {
+    "title": "History and Milestones",
+    "lede": "Dated activities of the chamber, drawn from news that PCCP has published.",
+    "note": "This is not yet a full institutional history. PCCP will add one when it is supplied.",
+    "read": "Read the article"
+  },
+  "leadership": {
+    "title": "Leadership",
+    "lede": "Together with an advisory board and founding members, PCCP builds bridges between the two countries' business communities.",
+    "noBio": "Biographies will be added when supplied by PCCP."
+  }
+}

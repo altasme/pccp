@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "home": {
+      "title": "PCCP | Polish Chamber of Commerce in the Philippines",
+      "desc": "PCCP is a platform connecting Polish and Filipino entrepreneurs, investors, and institutions, supporting trade, investment, and partnership between Poland and the Philippines."
+    },
+    "about": {
+      "title": "About PCCP",
+      "desc": "Who the Polish Chamber of Commerce in the Philippines is, who it serves, and how it supports Polish-Philippine business cooperation."
+    },
+    "missionVision": {
+      "title": "Mission and Vision",
+      "desc": "The mission of the Polish Chamber of Commerce in the Philippines."
+    },
+    "goals": {
+      "title": "Goals and Objectives",
+      "desc": "The goals of PCCP: supporting businesses, facilitating networking, collaborating with institutions, and raising the visibility of Polish products in Southeast Asia."
+    },
+    "history": {
+      "title": "History and Milestones",
+      "desc": "Dated activities of the Polish Chamber of Commerce in the Philippines, drawn from its published news."
+    },
+    "leadership": {
+      "title": "Leadership",
+      "desc": "The leadership of the Polish Chamber of Commerce in the Philippines."
+    },
+    "membership": {
+      "title": "Membership",
+      "desc": "Membership of the Polish Chamber of Commerce in the Philippines: corporate, individual, and institutional partner categories."
+    },
+    "apply": {
+      "title": "How to Apply for Membership",
+      "desc": "How to apply for membership of the Polish Chamber of Commerce in the Philippines."
+    },
+    "trade": {
+      "title": "Trade and Investment",
+      "desc": "Trade and investment between Poland and the Philippines: cooperation, doing business in both markets, investment, and networking."
+    },
+    "events": {
+      "title": "Events and Activities",
+      "desc": "Business events, delegations, and community gatherings of the Polish Chamber of Commerce in the Philippines."
+    },
+    "news": {
+      "title": "News and Announcements",
+      "desc": "News and announcements from the Polish Chamber of Commerce in the Philippines."
+    },
+    "contact": {
+      "title": "Contact PCCP",
+      "desc": "Contact the Polish Chamber of Commerce in the Philippines by email or through its listed channels."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "desc": "How the Polish Chamber of Commerce in the Philippines handles personal data on this website. Draft pending approval."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "desc": "The page you are looking for does not exist."
+    }
+  }
+}

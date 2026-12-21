@@ -1,0 +1,21 @@
+{
+  "title": "Wydarzenia i działania",
+  "lede": "Wydarzenia biznesowe, delegacje i spotkania społeczności izby.",
+  "upcoming": "Nadchodzące",
+  "past": "Minione wydarzenia i działania",
+  "upcomingEmpty": "Nie ogłoszono jeszcze nadchodzących wydarzeń.",
+  "filter": {
+    "label": "Filtruj według typu",
+    "all": "Wszystkie",
+    "delegation": "Delegacje",
+    "conference": "Konferencje",
+    "networking": "Spotkania networkingowe",
+    "business_forum": "Fora biznesowe",
+    "other": "Społeczność i kultura"
+  },
+  "noMatches": "Brak pozycji spełniających ten filtr.",
+  "photos_one": "{{count}} zdjęcie",
+  "photos_few": "{{count}} zdjęcia",
+  "photos_many": "{{count}} zdjęć",
+  "photos_other": "{{count}} zdjęcia"
+}

@@ -1,0 +1,84 @@
+{
+  "hero": {
+    "eyebrow": "Polish Chamber of Commerce in the Philippines",
+    "title": "Connecting Poland and the Philippines Through Business and Partnership.",
+    "body": "Discover opportunities for trade, investment, collaboration, and meaningful business relationships between Poland and the Philippines.",
+    "mapLabel": "Map showing a link between Warsaw and Manila"
+  },
+  "intro": {
+    "eyebrow": "About PCCP",
+    "title": "A Bridge Between Two Markets.",
+    "cta": "Learn More About PCCP",
+    "caption": "The launch of PCCP at Ascott BGC, Manila, 25 November 2025.",
+    "imageAlt": "Guests and organizers at the launch of the Polish Chamber of Commerce in the Philippines."
+  },
+  "does": {
+    "eyebrow": "What PCCP does",
+    "title": "Six ways PCCP connects two business communities.",
+    "items": {
+      "0": {
+        "title": "Business Networking",
+        "body": "Networking and B2B meetings that connect Polish and Filipino entrepreneurs, investors, and institutions."
+      },
+      "1": {
+        "title": "Trade and Investment Opportunities",
+        "body": "Support for Polish businesses entering the Philippine market and for Filipino companies seeking partnerships in Poland and the European Union."
+      },
+      "2": {
+        "title": "Institutional Cooperation",
+        "body": "Collaboration with public institutions, including the Polish Embassy and the Polish Investment and Trade Agency (PAIH), and with local chambers."
+      },
+      "3": {
+        "title": "Business Delegations",
+        "body": "Visits and investment missions that bring Polish business delegations into direct contact with Philippine cities and companies."
+      },
+      "4": {
+        "title": "Events and Knowledge Sharing",
+        "body": "Participation in business events, trade fairs, and community gatherings that make Polish expertise and products visible in Southeast Asia."
+      },
+      "5": {
+        "title": "Membership and Partnerships",
+        "body": "A community of professionals and businesses committed to building stronger Polish-Philippine relations."
+      }
+    },
+    "note": "Descriptions are summarized from the chamber's published goals."
+  },
+  "bridge": {
+    "eyebrow": "The Poland-Philippines connection",
+    "title": "Where Polish and Philippine Business Meet.",
+    "body": "PCCP works where two business communities meet: companies, local governments, public institutions, and professional networks in Poland and the Philippines. The milestones below come from news published by the chamber.",
+    "timeline": "Read the full timeline",
+    "trade": "Trade & Investment",
+    "tradeCta": "Explore trade and investment"
+  },
+  "leadership": {
+    "eyebrow": "Leadership",
+    "title": "The people behind PCCP.",
+    "cta": "Meet the leadership"
+  },
+  "activity": {
+    "eyebrow": "In the field",
+    "title": "Recent activity from the chamber.",
+    "cta": "See all news and events"
+  },
+  "membership": {
+    "eyebrow": "Membership",
+    "title": "Join the Chamber.",
+    "note": "Eligibility, benefits, and fees are being confirmed with PCCP."
+  },
+  "news": {
+    "eyebrow": "News",
+    "title": "Latest News",
+    "empty": "No announcements have been published yet."
+  },
+  "events": {
+    "eyebrow": "Events",
+    "title": "Upcoming Events",
+    "empty": "No upcoming events have been announced yet.",
+    "cta": "View events and activities"
+  },
+  "cta": {
+    "title": "Let's Build Stronger Business Connections.",
+    "body": "Feel free to ask us anything about business opportunities, partnerships, and trade between Poland and the Philippines."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "O PCCP",
+  "lede": "Polska Izba Handlowa na Filipinach łączy polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje.",
+  "who": {
+    "title": "Kim jesteśmy"
+  },
+  "serve": {
+    "title": "Komu służymy",
+    "body": "Polskim i filipińskim przedsiębiorcom, inwestorom oraz instytucjom, a także firmom, które chcą prowadzić działalność na obu rynkach."
+  },
+  "how": {
+    "title": "Jak pomagamy",
+    "items": {
+      "0": "Networking",
+      "1": "Ułatwianie handlu",
+      "2": "Promocja polskich produktów",
+      "3": "Współpraca z lokalnymi partnerami"
+    }
+  },
+  "explore": "Dowiedz się więcej o PCCP",
+  "mv": {
+    "title": "Misja i wizja",
+    "lede": "Po co istnieje izba i dokąd zmierza.",
+    "mission": "Nasza misja",
+    "vision": "Nasza wizja",
+    "source": "Treść misji zgodna z opublikowaną na stronie PCCP."
+  },
+  "goals": {
+    "title": "Cele i zadania",
+    "lede": "Co PCCP dąży osiągnąć, zgodnie z informacjami opublikowanymi przez izbę."
+  },
+  "history": {
+    "title": "Historia i kamienie milowe",
+    "lede": "Datowane działania izby, oparte na aktualnościach opublikowanych przez PCCP.",
+    "note": "To nie jest jeszcze pełna historia instytucji. PCCP uzupełni ją, gdy zostanie dostarczona.",
+    "read": "Czytaj artykuł"
+  },
+  "leadership": {
+    "title": "Zarząd",
+    "lede": "Wraz z radą doradczą i członkami założycielami, PCCP buduje mosty między społecznościami biznesowymi obu krajów.",
+    "noBio": "Biogramy zostaną dodane po dostarczeniu przez PCCP."
+  }
+}

@@ -1,0 +1,98 @@
+import { Handshake, Landmark, Network, Ship, TrendingUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useLoaderData } from "react-router-dom";
+import { NewsCard } from "../../components/cards/NewsCard";
+import { PageHero } from "../../components/sections/PageHero";
+import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
+import { Placeholder } from "../../components/ui/Placeholder";
+import { Reveal } from "../../components/ui/Reveal";
+import { TRADE_PAGES } from "../../content/pages/trade";
+import { getRelatedNews } from "../../content/getContent";
+import type { NewsSummary, TradeSlug } from "../../content/types";
+import { contactSubject, mailto } from "../../lib/cta";
+import { LLink, useLocale } from "../../lib/locale-context";
+import { Seo } from "../../lib/seo";
+
+const ICONS = { handshake: Handshake, ship: Ship, landmark: Landmark, trending: TrendingUp, network: Network } as const;
+
+export function TradeIndex() {
+  const { t } = useTranslation(["trade", "common", "seo"]);
+  const locale = useLocale();
+  return (
+    <>
+      <Seo locale={locale} title={t("seo:seo.trade.title")} description={t("seo:seo.trade.desc")} />
+      <PageHero eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
+      <section className="section">
+        <div className="container-x">
+          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {TRADE_PAGES.map((p, i) => {
+              const Icon = ICONS[p.icon];
+              return (
+                <Reveal as="li" key={p.slug} delay={(i % 3) * 90}>
+                  <LLink to={`trade-investment/${p.slug}`} className="card-lift group flex h-full flex-col rounded-xl border border-line bg-white p-8 no-underline">
+                    <span className="grid h-12 w-12 place-items-center rounded-lg bg-navy text-white"><Icon size={22} aria-hidden /></span>
+                    <h2 className="h3 mt-6">{t(`common:trade.${p.slug}`)}</h2>
+                    <p className="mt-3 flex-1 text-slate">{t(`intro.${p.slug}`)}</p>
+                    <span className="mt-6 text-sm font-semibold text-navy">{t("common:btn.learnMore")}</span>
+                  </LLink>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function tradeLoader(slug: TradeSlug) {
+  return async (): Promise<NewsSummary[]> => getRelatedNews(slug);
+}
+
+export function TradePage({ slug }: { slug: TradeSlug }) {
+  const related = useLoaderData() as NewsSummary[];
+  const { t } = useTranslation(["trade", "common", "seo"]);
+  const locale = useLocale();
+  const title = t(`common:trade.${slug}`);
+  const email = mailto(contactSubject(locale));
+  const others = TRADE_PAGES.filter((p) => p.slug !== slug);
+  return (
+    <>
+      <Seo locale={locale} title={title} description={t(`intro.${slug}`)} />
+      <PageHero eyebrow={t("common:nav.trade")} title={title} lede={t(`intro.${slug}`)} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }, { label: title, to: `trade-investment/${slug}` }]} />
+      <section className="section">
+        <div className="container-x max-w-4xl">
+          <Placeholder id="PH-08"><p>{t("body.pending")}</p></Placeholder>
+        </div>
+      </section>
+      <section className="section-tight bg-warm">
+        <div className="container-x">
+          <Reveal><h2 className="h2 !text-[clamp(1.6rem,3vw,2.4rem)]">{t("related.title")}</h2></Reveal>
+          {related.length ? (
+            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {related.slice(0, 3).map((n, i) => <Reveal as="li" key={n.slug} delay={i * 90}><NewsCard item={n} /></Reveal>)}
+            </ul>
+          ) : <p className="mt-6 text-slate">{t("related.empty")}</p>}
+        </div>
+      </section>
+      <section className="section-tight">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <h2 className="h3">{t("help.title")}</h2>
+            <p className="mt-3 text-slate">{t("help.body")}</p>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <ButtonLink to="contact" variant="primary">{t("common:btn.contactPccp")}</ButtonLink>
+              {email && <ButtonExternal href={email} variant="outline">{t("common:btn.emailUs")}</ButtonExternal>}
+            </div>
+          </div>
+          <nav aria-label={t("common:nav.moreIn")}>
+            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-gold-ink">{t("common:nav.moreIn")}</h2>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {others.map((p) => <li key={p.slug}><LLink to={`trade-investment/${p.slug}`} className="flex min-h-[3rem] items-center justify-between py-3 font-semibold text-navy no-underline hover:text-red">{t(`common:trade.${p.slug}`)}<span aria-hidden>&rarr;</span></LLink></li>)}
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </>
+  );
+}

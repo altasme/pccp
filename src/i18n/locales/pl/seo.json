@@ -1,0 +1,60 @@
+{
+  "seo": {
+    "home": {
+      "title": "PCCP | Polska Izba Handlowa na Filipinach",
+      "desc": "PCCP to platforma łącząca polskich i filipińskich przedsiębiorców, inwestorów i instytucje, wspierająca handel, inwestycje i partnerstwo między Polską a Filipinami."
+    },
+    "about": {
+      "title": "O PCCP",
+      "desc": "Kim jest Polska Izba Handlowa na Filipinach, komu służy i jak wspiera polsko-filipińską współpracę gospodarczą."
+    },
+    "missionVision": {
+      "title": "Misja i wizja",
+      "desc": "Misja Polskiej Izby Handlowej na Filipinach."
+    },
+    "goals": {
+      "title": "Cele i zadania",
+      "desc": "Cele PCCP: wspieranie firm, ułatwianie kontaktów, współpraca z instytucjami i zwiększanie widoczności polskich produktów w Azji Południowo-Wschodniej."
+    },
+    "history": {
+      "title": "Historia i kamienie milowe",
+      "desc": "Datowane działania Polskiej Izby Handlowej na Filipinach, oparte na opublikowanych aktualnościach."
+    },
+    "leadership": {
+      "title": "Zarząd",
+      "desc": "Kierownictwo Polskiej Izby Handlowej na Filipinach."
+    },
+    "membership": {
+      "title": "Członkostwo",
+      "desc": "Członkostwo w Polskiej Izbie Handlowej na Filipinach: kategorie korporacyjna, indywidualna i partnera instytucjonalnego."
+    },
+    "apply": {
+      "title": "Jak złożyć wniosek o członkostwo",
+      "desc": "Jak złożyć wniosek o członkostwo w Polskiej Izbie Handlowej na Filipinach."
+    },
+    "trade": {
+      "title": "Handel i inwestycje",
+      "desc": "Handel i inwestycje między Polską a Filipinami: współpraca, prowadzenie biznesu na obu rynkach, inwestycje i networking."
+    },
+    "events": {
+      "title": "Wydarzenia i działania",
+      "desc": "Wydarzenia biznesowe, delegacje i spotkania społeczności Polskiej Izby Handlowej na Filipinach."
+    },
+    "news": {
+      "title": "Aktualności i ogłoszenia",
+      "desc": "Aktualności i ogłoszenia Polskiej Izby Handlowej na Filipinach."
+    },
+    "contact": {
+      "title": "Kontakt z PCCP",
+      "desc": "Skontaktuj się z Polską Izbą Handlową na Filipinach pocztą elektroniczną lub przez wskazane kanały."
+    },
+    "privacy": {
+      "title": "Polityka prywatności",
+      "desc": "Jak Polska Izba Handlowa na Filipinach przetwarza dane osobowe na tej stronie. Wersja robocza oczekująca na zatwierdzenie."
+    },
+    "notFound": {
+      "title": "Nie znaleziono strony",
+      "desc": "Strona, której szukasz, nie istnieje."
+    }
+  }
+}
