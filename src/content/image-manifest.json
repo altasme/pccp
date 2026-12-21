@@ -569,30 +569,30 @@
  },
  "people/maciej-smigielski": {
   "widths": [
-   320,
-   420
+   400,
+   800
   ],
-  "ratio": 1,
-  "w": 420,
-  "h": 420
+  "ratio": 0.8,
+  "w": 800,
+  "h": 1000
  },
  "people/maciej-mikurda": {
   "widths": [
-   320,
-   640
+   400,
+   800
   ],
-  "ratio": 1,
-  "w": 640,
-  "h": 640
+  "ratio": 0.8,
+  "w": 800,
+  "h": 1000
  },
  "people/romeo-sangalang": {
   "widths": [
-   320,
-   491
+   400,
+   800
   ],
-  "ratio": 1,
-  "w": 491,
-  "h": 491
+  "ratio": 0.8,
+  "w": 800,
+  "h": 1000
  },
  "news/launch-hero": {
   "widths": [

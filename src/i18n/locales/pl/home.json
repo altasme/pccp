@@ -7,41 +7,50 @@
   },
   "intro": {
     "eyebrow": "O PCCP",
-    "title": "Most między dwoma rynkami.",
+    "title": "Twój most między dwoma rynkami.",
     "cta": "Dowiedz się więcej o PCCP",
     "caption": "Inauguracja PCCP w Ascott BGC w Manili, 25 listopada 2025 r.",
-    "imageAlt": "Goście i organizatorzy inauguracji Polskiej Izby Handlowej na Filipinach."
+    "imageAlt": "Goście i organizatorzy inauguracji Polskiej Izby Handlowej na Filipinach.",
+    "body": "PCCP łączy polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje. Została założona, aby wzmacniać relacje dwustronne i wymianę gospodarczą między Polską a Filipinami, i wspiera firmy takie jak Twoja poprzez networking, ułatwienia w handlu, promocję polskich produktów oraz współpracę z lokalnymi partnerami.",
+    "facts": {
+      "launched": "Inauguracja",
+      "launchedValue": "25 listopada 2025 r., Ascott BGC, Manila",
+      "support": "Inaugurację wsparli",
+      "supportValue": "ZBH Manila, przy wsparciu Ambasady RP w Manili",
+      "base": "Siedziba",
+      "baseValue": "Intramuros, Manila"
+    }
   },
   "does": {
     "eyebrow": "Czym zajmuje się PCCP",
-    "title": "Sześć sposobów, w jakie PCCP łączy dwie społeczności biznesowe.",
+    "title": "Co PCCP otwiera przed Twoją firmą.",
     "items": {
       "0": {
         "title": "Networking biznesowy",
-        "body": "Networking i spotkania B2B łączące polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje."
+        "body": "Poznaj polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje podczas spotkań networkingowych i B2B organizowanych przez PCCP."
       },
       "1": {
-        "title": "Handel i możliwości inwestycyjne",
-        "body": "Wsparcie dla polskich firm wchodzących na rynek filipiński oraz dla filipińskich przedsiębiorstw poszukujących partnerów w Polsce i Unii Europejskiej."
+        "title": "Handel i inwestycje",
+        "body": "Wejdź na rynek filipiński z Polski albo znajdź partnerów w Polsce i Unii Europejskiej z Filipin, ze wsparciem izby."
       },
       "2": {
         "title": "Współpraca instytucjonalna",
-        "body": "Współpraca z instytucjami publicznymi, w tym z Ambasadą RP i Polską Agencją Inwestycji i Handlu (PAIH), oraz z lokalnymi izbami gospodarczymi."
+        "body": "Działaj obok instytucji publicznych, z którymi współpracuje PCCP, w tym Ambasady RP, Polskiej Agencji Inwestycji i Handlu (PAIH) oraz lokalnych izb gospodarczych."
       },
       "3": {
         "title": "Delegacje biznesowe",
-        "body": "Wizyty i misje inwestycyjne, dzięki którym polskie delegacje biznesowe nawiązują bezpośredni kontakt z filipińskimi miastami i firmami."
+        "body": "Weź udział w wizytach i misjach inwestycyjnych, które dają Twojej firmie bezpośredni kontakt z filipińskimi miastami i przedsiębiorstwami."
       },
       "4": {
         "title": "Wydarzenia i wymiana wiedzy",
-        "body": "Udział w wydarzeniach biznesowych, targach i spotkaniach społeczności, które zwiększają widoczność polskiej wiedzy i produktów w Azji Południowo-Wschodniej."
+        "body": "Pokaż swoją wiedzę i produkty podczas wydarzeń biznesowych, targów i spotkań społeczności w Azji Południowo-Wschodniej."
       },
       "5": {
-        "title": "Członkostwo i partnerstwa",
-        "body": "Społeczność profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich."
+        "title": "Społeczność członków",
+        "body": "Dołącz do profesjonalistów i firm zaangażowanych w budowanie silniejszych relacji polsko-filipińskich."
       }
     },
-    "note": "Opisy są streszczeniem opublikowanych celów izby."
+    "note": "Niezależnie od tego, czy jesteś polską firmą zainteresowaną Filipinami, czy filipińską firmą patrzącą na Polskę i Europę, tutaj izba pracuje dla Ciebie."
   },
   "bridge": {
     "eyebrow": "Połączenie Polska-Filipiny",
@@ -53,8 +62,9 @@
   },
   "leadership": {
     "eyebrow": "Zarząd",
-    "title": "Ludzie, którzy tworzą PCCP.",
-    "cta": "Poznaj zarząd"
+    "title": "Ludzie, z którymi będziesz współpracować.",
+    "cta": "Poznaj zarząd",
+    "lede": "Wraz z radą doradczą i członkami założycielami zarząd PCCP łączy polską i filipińską społeczność biznesową."
   },
   "activity": {
     "eyebrow": "W terenie",
@@ -63,12 +73,14 @@
   },
   "membership": {
     "eyebrow": "Członkostwo",
-    "title": "Dołącz do izby.",
-    "note": "Zasady członkostwa, korzyści i opłaty są ustalane z PCCP."
+    "title": "Wprowadź swoją firmę do izby.",
+    "note": "Zasady członkostwa, korzyści i opłaty są ustalane z PCCP.",
+    "lede": "Członkostwo jest przeznaczone dla firm i organizacji. Zgodnie z informacjami PCCP członkowie mogą liczyć na:",
+    "imageAlt": "Goście wymieniający się wizytówkami podczas inauguracji PCCP w Manili."
   },
   "news": {
     "eyebrow": "Aktualności",
-    "title": "Najnowsze aktualności",
+    "title": "Najnowsze wieści z izby",
     "empty": "Nie opublikowano jeszcze żadnych ogłoszeń."
   },
   "events": {

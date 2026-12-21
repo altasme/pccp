@@ -179,25 +179,32 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `hero.body` | Discover opportunities for trade, investment, collaboration, and meaningful business relationships between Poland and the Philippines. | Odkryj możliwości w zakresie handlu, inwestycji, współpracy i wartościowych relacji biznesowych między Polską a Filipinami. |
 | `hero.mapLabel` | Map showing a link between Warsaw and Manila | Mapa przedstawiająca połączenie między Warszawą a Manilą |
 | `intro.eyebrow` | About PCCP | O PCCP |
-| `intro.title` | A Bridge Between Two Markets. | Most między dwoma rynkami. |
+| `intro.title` | Your bridge between two markets. | Twój most między dwoma rynkami. |
 | `intro.cta` | Learn More About PCCP | Dowiedz się więcej o PCCP |
 | `intro.caption` | The launch of PCCP at Ascott BGC, Manila, 25 November 2025. | Inauguracja PCCP w Ascott BGC w Manili, 25 listopada 2025 r. |
 | `intro.imageAlt` | Guests and organizers at the launch of the Polish Chamber of Commerce in the Philippines. | Goście i organizatorzy inauguracji Polskiej Izby Handlowej na Filipinach. |
+| `intro.body` | PCCP connects Polish and Filipino entrepreneurs, investors, and institutions. It was established to strengthen bilateral relations and business exchange between Poland and the Philippines, and it supports companies like yours through networking, trade facilitation, promotion of Polish products, and cooperation with local partners. | PCCP łączy polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje. Została założona, aby wzmacniać relacje dwustronne i wymianę gospodarczą między Polską a Filipinami, i wspiera firmy takie jak Twoja poprzez networking, ułatwienia w handlu, promocję polskich produktów oraz współpracę z lokalnymi partnerami. |
+| `intro.facts.launched` | Launched | Inauguracja |
+| `intro.facts.launchedValue` | 25 November 2025, Ascott BGC, Manila | 25 listopada 2025 r., Ascott BGC, Manila |
+| `intro.facts.support` | Launched with | Inaugurację wsparli |
+| `intro.facts.supportValue` | ZBH Manila, with the support of the Polish Embassy in Manila | ZBH Manila, przy wsparciu Ambasady RP w Manili |
+| `intro.facts.base` | Based in | Siedziba |
+| `intro.facts.baseValue` | Intramuros, Manila | Intramuros, Manila |
 | `does.eyebrow` | What PCCP does | Czym zajmuje się PCCP |
-| `does.title` | Six ways PCCP connects two business communities. | Sześć sposobów, w jakie PCCP łączy dwie społeczności biznesowe. |
+| `does.title` | What PCCP opens up for your business. | Co PCCP otwiera przed Twoją firmą. |
 | `does.items.0.title` | Business Networking | Networking biznesowy |
-| `does.items.0.body` | Networking and B2B meetings that connect Polish and Filipino entrepreneurs, investors, and institutions. | Networking i spotkania B2B łączące polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje. |
-| `does.items.1.title` | Trade and Investment Opportunities | Handel i możliwości inwestycyjne |
-| `does.items.1.body` | Support for Polish businesses entering the Philippine market and for Filipino companies seeking partnerships in Poland and the European Union. | Wsparcie dla polskich firm wchodzących na rynek filipiński oraz dla filipińskich przedsiębiorstw poszukujących partnerów w Polsce i Unii Europejskiej. |
+| `does.items.0.body` | Meet Polish and Filipino entrepreneurs, investors, and institutions through PCCP's networking and B2B meetings. | Poznaj polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje podczas spotkań networkingowych i B2B organizowanych przez PCCP. |
+| `does.items.1.title` | Trade and Investment | Handel i inwestycje |
+| `does.items.1.body` | Enter the Philippine market from Poland, or find partners in Poland and the European Union from the Philippines, with the chamber's support. | Wejdź na rynek filipiński z Polski albo znajdź partnerów w Polsce i Unii Europejskiej z Filipin, ze wsparciem izby. |
 | `does.items.2.title` | Institutional Cooperation | Współpraca instytucjonalna |
-| `does.items.2.body` | Collaboration with public institutions, including the Polish Embassy and the Polish Investment and Trade Agency (PAIH), and with local chambers. | Współpraca z instytucjami publicznymi, w tym z Ambasadą RP i Polską Agencją Inwestycji i Handlu (PAIH), oraz z lokalnymi izbami gospodarczymi. |
+| `does.items.2.body` | Work alongside the public institutions PCCP cooperates with, including the Polish Embassy, the Polish Investment and Trade Agency (PAIH), and local chambers. | Działaj obok instytucji publicznych, z którymi współpracuje PCCP, w tym Ambasady RP, Polskiej Agencji Inwestycji i Handlu (PAIH) oraz lokalnych izb gospodarczych. |
 | `does.items.3.title` | Business Delegations | Delegacje biznesowe |
-| `does.items.3.body` | Visits and investment missions that bring Polish business delegations into direct contact with Philippine cities and companies. | Wizyty i misje inwestycyjne, dzięki którym polskie delegacje biznesowe nawiązują bezpośredni kontakt z filipińskimi miastami i firmami. |
+| `does.items.3.body` | Take part in visits and investment missions that put your company in direct contact with Philippine cities and companies. | Weź udział w wizytach i misjach inwestycyjnych, które dają Twojej firmie bezpośredni kontakt z filipińskimi miastami i przedsiębiorstwami. |
 | `does.items.4.title` | Events and Knowledge Sharing | Wydarzenia i wymiana wiedzy |
-| `does.items.4.body` | Participation in business events, trade fairs, and community gatherings that make Polish expertise and products visible in Southeast Asia. | Udział w wydarzeniach biznesowych, targach i spotkaniach społeczności, które zwiększają widoczność polskiej wiedzy i produktów w Azji Południowo-Wschodniej. |
-| `does.items.5.title` | Membership and Partnerships | Członkostwo i partnerstwa |
-| `does.items.5.body` | A community of professionals and businesses committed to building stronger Polish-Philippine relations. | Społeczność profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
-| `does.note` | Descriptions are summarized from the chamber's published goals. | Opisy są streszczeniem opublikowanych celów izby. |
+| `does.items.4.body` | Show your expertise and products at business events, trade fairs, and community gatherings across Southeast Asia. | Pokaż swoją wiedzę i produkty podczas wydarzeń biznesowych, targów i spotkań społeczności w Azji Południowo-Wschodniej. |
+| `does.items.5.title` | A Community of Members | Społeczność członków |
+| `does.items.5.body` | Join professionals and businesses committed to building stronger Polish-Philippine relations. | Dołącz do profesjonalistów i firm zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
+| `does.note` | Whether you are a Polish company looking at the Philippines or a Filipino company looking at Poland and Europe, this is where the chamber works for you. | Niezależnie od tego, czy jesteś polską firmą zainteresowaną Filipinami, czy filipińską firmą patrzącą na Polskę i Europę, tutaj izba pracuje dla Ciebie. |
 | `bridge.eyebrow` | The Poland-Philippines connection | Połączenie Polska-Filipiny |
 | `bridge.title` | Where Polish and Philippine Business Meet. | Tam, gdzie spotyka się polski i filipiński biznes. |
 | `bridge.body` | PCCP works where two business communities meet: companies, local governments, public institutions, and professional networks in Poland and the Philippines. The milestones below come from news published by the chamber. | PCCP działa tam, gdzie spotykają się dwie społeczności biznesowe: firmy, samorządy, instytucje publiczne i sieci zawodowe w Polsce i na Filipinach. Poniższe wydarzenia pochodzą z aktualności opublikowanych przez izbę. |
@@ -205,16 +212,19 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `bridge.trade` | Trade & Investment | Handel i inwestycje |
 | `bridge.tradeCta` | Explore trade and investment | Poznaj handel i inwestycje |
 | `leadership.eyebrow` | Leadership | Zarząd |
-| `leadership.title` | The people behind PCCP. | Ludzie, którzy tworzą PCCP. |
+| `leadership.title` | The people you will work with. | Ludzie, z którymi będziesz współpracować. |
 | `leadership.cta` | Meet the leadership | Poznaj zarząd |
+| `leadership.lede` | Together with an advisory board and founding members, PCCP's leadership brings the Polish and Filipino business communities together. | Wraz z radą doradczą i członkami założycielami zarząd PCCP łączy polską i filipińską społeczność biznesową. |
 | `activity.eyebrow` | In the field | W terenie |
 | `activity.title` | Recent activity from the chamber. | Ostatnie działania izby. |
 | `activity.cta` | See all news and events | Zobacz wszystkie aktualności i wydarzenia |
 | `membership.eyebrow` | Membership | Członkostwo |
-| `membership.title` | Join the Chamber. | Dołącz do izby. |
+| `membership.title` | Bring your company into the chamber. | Wprowadź swoją firmę do izby. |
 | `membership.note` | Eligibility, benefits, and fees are being confirmed with PCCP. | Zasady członkostwa, korzyści i opłaty są ustalane z PCCP. |
+| `membership.lede` | Membership is for companies and organizations. As published by PCCP, members can expect: | Członkostwo jest przeznaczone dla firm i organizacji. Zgodnie z informacjami PCCP członkowie mogą liczyć na: |
+| `membership.imageAlt` | Guests exchanging business cards at the launch of PCCP in Manila. | Goście wymieniający się wizytówkami podczas inauguracji PCCP w Manili. |
 | `news.eyebrow` | News | Aktualności |
-| `news.title` | Latest News | Najnowsze aktualności |
+| `news.title` | Latest from the chamber | Najnowsze wieści z izby |
 | `news.empty` | No announcements have been published yet. | Nie opublikowano jeszcze żadnych ogłoszeń. |
 | `events.eyebrow` | Events | Wydarzenia |
 | `events.title` | Upcoming Events | Nadchodzące wydarzenia |

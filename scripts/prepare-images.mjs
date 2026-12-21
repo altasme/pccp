@@ -45,6 +45,12 @@ for (const s of sources) {
   const img = sharp(s.file, { failOn: "none" }).rotate();
   const meta = await img.metadata();
   if (s.file.startsWith("assets-src/people/")) {
+    // Preferred: the unified 4:5 portrait (same light ground and framing for every leader), made by scripts/unify-portraits.py.
+    const unified = s.file.replace("assets-src/people/", "assets-src/people-unified/").replace(/\.(jpg|jpeg|png)$/, ".png");
+    if (existsSync(unified)) {
+      await emit(key, () => sharp(unified), [400, 800], { width: 800 });
+      continue;
+    }
     // Square portrait crops, kept as supplied (no retouching).
     const side = Math.min(meta.width, meta.height);
     const inset = s.file.endsWith("maciej-mikurda.png") ? Math.round(side * 0.02) : 0;
