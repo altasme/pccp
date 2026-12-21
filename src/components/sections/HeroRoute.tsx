@@ -20,9 +20,9 @@ export function HeroRoute() {
         </circle>
       </svg>
       <div className="flex items-end justify-between gap-6 sm:-mt-1">
-        <div className={city}><span className="label">{t("time.warsaw")}</span><span className={time}>{warsaw}</span></div>
-        <p className="hidden pb-1 text-sm text-white/70 md:block">{t("time.ahead", { count: diff })}</p>
-        <div className={city}><span className="label">{t("time.manila")}</span><span className={time}>{manila}</span></div>
+        <div className={city}><span className="label !text-white/90">{t("time.warsaw")}</span><span className={time}>{warsaw}</span></div>
+        <p className="hidden pb-1 text-sm text-white/90 md:block">{t("time.ahead", { count: diff })}</p>
+        <div className={city}><span className="label !text-white/90">{t("time.manila")}</span><span className={time}>{manila}</span></div>
       </div>
     </div>
   );

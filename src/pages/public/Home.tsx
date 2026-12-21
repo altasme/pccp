@@ -70,13 +70,14 @@ export function Component() {
       {/* 1. Hero: footage with film grain, a kinetic headline, a route line between the two capitals, quick links. */}
       <section className="dark-surface relative isolate flex min-h-[min(54rem,calc(100svh-4.5rem))] flex-col overflow-hidden bg-navy-deep text-white">
         {HERO_VIDEO ? <HeroVideo {...HERO_VIDEO} /> : null}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-deep/85 via-navy-deep/45 to-navy-deep/5" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy-deep/85 to-transparent" />
-        <div aria-hidden className="grain" />
+        <div aria-hidden className="absolute inset-0 bg-navy-deep/40" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy-deep/70 to-navy-deep/15" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-navy-deep/90 to-transparent" />
+        <div aria-hidden className="grain hero-grain" />
         <div className="container-x relative flex w-full flex-1 items-end pb-8 pt-20 sm:pb-10 lg:pb-12">
           <div className="hero-in max-w-5xl">
-            <h1 className="display text-white" style={{ fontSize: "clamp(2.4rem, 4.9vw, 4.5rem)" }}><RiseWords text={t("hero.title")} /></h1>
-            <p className="lede mt-6 max-w-[36rem] text-white/90">{t("hero.body")}</p>
+            <h1 className="display hero-text text-white" style={{ fontSize: "clamp(2.4rem, 4.9vw, 4.5rem)" }}><RiseWords text={t("hero.title")} /></h1>
+            <p className="lede hero-text mt-6 max-w-[36rem] !text-white">{t("hero.body")}</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <ButtonLink to="membership" variant="red">{t("common:btn.exploreMembership")}</ButtonLink>
               <ButtonLink to="about" variant="ghost-light">{t("common:btn.discoverPccp")}</ButtonLink>

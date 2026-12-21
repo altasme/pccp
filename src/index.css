@@ -88,6 +88,7 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 /* Film grain over footage: fractal noise tile, overlay-blended, stepped so it flickers like stock. Static under reduced motion and on narrow screens. */
 .grain { position: absolute; inset: -50%; width: 200%; height: 200%; z-index: 0; pointer-events: none; opacity: 0.32; mix-blend-mode: overlay; background-size: 220px 220px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='linear' slope='2.6' intercept='-0.8'/><feFuncG type='linear' slope='2.6' intercept='-0.8'/><feFuncB type='linear' slope='2.6' intercept='-0.8'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); animation: grain 1s steps(1) infinite; }
 .grain-static { animation: none; opacity: 0.2; }
+.hero-grain { opacity: 0.2; }
 @keyframes grain { 0% { transform: translate(0, 0); } 12% { transform: translate(-6%, -9%); } 25% { transform: translate(-12%, 5%); } 37% { transform: translate(7%, -14%); } 50% { transform: translate(-4%, 12%); } 62% { transform: translate(13%, 3%); } 75% { transform: translate(-9%, 8%); } 87% { transform: translate(6%, -5%); } }
 @media (max-width: 900px) { .grain { animation: none; } }
 
@@ -157,3 +158,6 @@ html.intro .route-end, html.intro .route-dot { animation-delay: 3.6s; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   html.js .reveal { opacity: 1; transform: none; }
 }
+
+/* Legibility over moving footage: soft dark halo behind hero type. */
+.hero-text { text-shadow: 0 2px 24px rgba(5, 14, 26, 0.65), 0 1px 3px rgba(5, 14, 26, 0.5); }
