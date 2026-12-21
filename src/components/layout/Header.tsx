@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
@@ -34,14 +34,18 @@ function DesktopItem({ item, open, onToggle, onClose }: { item: NavItem; open: b
         <ChevronDown size={15} aria-hidden className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <ul id={id} className="absolute left-[-1rem] top-full z-50 mt-2 min-w-[17rem] rounded-lg border border-line bg-white p-2 shadow-[0_24px_50px_-28px_rgba(11,29,48,0.4)]">
-          {item.children.map((c) => (
-            <li key={c.to}>
-              <LLink to={c.to} onClick={onClose} className="block px-4 py-2.5 text-[0.92rem] font-medium text-navy no-underline hover:bg-warm hover:underline">
-                {t(c.label)}
-              </LLink>
-            </li>
-          ))}
+        <ul id={id} className="menu-in absolute left-[-1.25rem] top-full z-50 mt-3 min-w-[19rem] overflow-hidden rounded-lg border border-line bg-white py-2 shadow-[0_28px_60px_-30px_rgba(11,29,48,0.45)]">
+          {item.children.map((c) => {
+            const current = rest.replace(/\/$/, "") === c.to;
+            return (
+              <li key={c.to}>
+                <LLink to={c.to} onClick={onClose} aria-current={current ? "page" : undefined} className={`group flex items-center justify-between gap-6 border-l-[3px] px-5 py-3 text-[0.95rem] font-semibold no-underline transition-colors hover:border-red hover:bg-warm hover:text-navy ${current ? "border-red text-navy" : "border-transparent text-navy/85"}`}>
+                  {t(c.label)}
+                  <ArrowRight size={16} aria-hidden className="-translate-x-1 text-red opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                </LLink>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
@@ -84,14 +88,14 @@ export function Header({ flags }: { flags: Flags }) {
         <LLink to="" aria-label={t("brand.homeLabel")} className="flex-none">
           <Logo height={scrolled ? 36 : 42} />
         </LLink>
-        <nav aria-label={t("nav.primary")} className="hidden items-center gap-5 xl:gap-5 xl:flex" ref={bar}>
+        <nav aria-label={t("nav.primary")} className="hidden items-center gap-0.5 xl:flex 2xl:gap-2" ref={bar}>
           {nav.map((item) => (
             <DesktopItem key={item.id} item={item} open={open === item.id} onToggle={() => setOpen(open === item.id ? null : item.id)} onClose={() => setOpen(null)} />
           ))}
         </nav>
         <div className="flex items-center gap-3">
           <div className="hidden xl:block"><LanguageSwitcher /></div>
-          <ButtonLink to="membership/apply" variant="red" arrow={false} className="hidden !min-h-[2.75rem] !px-5 xl:inline-flex" onClick={() => track("membership_apply_click", { channel: "header" })}>
+          <ButtonLink to="membership/apply" variant="red" arrow={false} className="hidden !min-h-[2.75rem] !px-5 whitespace-nowrap xl:inline-flex" onClick={() => track("membership_apply_click", { channel: "header" })}>
             {t("btn.becomeMember")}
           </ButtonLink>
           <Dialog.Root open={mobile} onOpenChange={setMobile}>
@@ -109,27 +113,27 @@ export function Header({ flags }: { flags: Flags }) {
                   </Dialog.Close>
                 </div>
                 <nav aria-label={t("nav.primary")} className="container-x flex-1 pb-10 pt-4">
-                  <ul className="space-y-1">
+                  <ul>
                     {nav.map((item) => (
-                      <li key={item.id} className="border-b border-white/10 py-3">
+                      <li key={item.id} className="border-b border-white/10 py-5">
                         {item.children ? (
                           <>
-                            <p className="font-display text-xl font-bold text-white">{t(item.label)}</p>
-                            <ul className="mt-2 grid gap-0.5 pl-0">
+                            <p className="font-display text-2xl font-extrabold tracking-tight text-white">{t(item.label)}</p>
+                            <ul className="mt-3 ml-1 grid border-l border-white/20">
                               {item.children.map((c) => (
                                 <li key={c.to}>
-                                  <LLink to={c.to} className="block py-2 text-[1.02rem] text-white/80 no-underline hover:text-white">{t(c.label)}</LLink>
+                                  <LLink to={c.to} className="block min-h-[2.75rem] py-2.5 pl-5 text-[1.05rem] text-white/85 no-underline transition-colors hover:text-white active:text-white">{t(c.label)}</LLink>
                                 </li>
                               ))}
                             </ul>
                           </>
                         ) : (
-                          <LLink to={item.to ?? ""} className="block font-display text-xl font-bold text-white no-underline">{t(item.label)}</LLink>
+                          <LLink to={item.to ?? ""} className="block font-display text-2xl font-extrabold tracking-tight text-white no-underline">{t(item.label)}</LLink>
                         )}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <div className="mt-10 flex flex-wrap items-center gap-4">
                     <ButtonLink to="membership/apply" variant="red" arrow={false} onClick={() => track("membership_apply_click", { channel: "mobile_menu" })}>{t("btn.becomeMember")}</ButtonLink>
                     <LanguageSwitcher tone="dark" />
                   </div>

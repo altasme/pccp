@@ -106,8 +106,8 @@ a:hover > .hover-rule, a:focus-visible > .hover-rule, .hover-rule:hover { backgr
 .zoom img { transition: transform 1.4s var(--ease-out-expo); }
 .zoom:hover img, .zoom:focus-visible img { transform: scale(1.03); }
 
-.nav-link { position: relative; font-weight: 600; font-size: 0.92rem; color: var(--color-navy); text-decoration: none; padding: 0.6rem 0.2rem; display: inline-flex; white-space: nowrap; align-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; font-family: var(--font-sans); }
-.nav-link::after { content: ""; position: absolute; left: 0.2rem; right: 0.2rem; bottom: 0.25rem; height: 1px; background: var(--color-navy); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease-out-expo); }
+.nav-link { position: relative; font-weight: 600; font-size: 0.95rem; color: var(--color-navy); text-decoration: none; padding: 0.6rem 0.55rem; display: inline-flex; white-space: nowrap; align-items: center; gap: 0.3rem; background: none; border: 0; cursor: pointer; font-family: var(--font-sans); }
+.nav-link::after { content: ""; position: absolute; left: 0.55rem; right: 0.55rem; bottom: 0.2rem; height: 2px; background: var(--color-red); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease-out-expo); }
 .nav-link:hover::after, .nav-link[aria-current="page"]::after, .nav-link[data-open="true"]::after { transform: scaleX(1); }
 
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-navy); color: #fff; padding: 0.75rem 1.25rem; border-radius: 6px; transition: top 0.2s; }
@@ -161,3 +161,7 @@ html.intro .route-end, html.intro .route-dot { animation-delay: 3.6s; }
 
 /* Legibility over moving footage: soft dark halo behind hero type. */
 .hero-text { text-shadow: 0 2px 24px rgba(5, 14, 26, 0.65), 0 1px 3px rgba(5, 14, 26, 0.5); }
+
+.menu-in { animation: menu-in 0.22s var(--ease-out-expo) both; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-in { animation: none; } }

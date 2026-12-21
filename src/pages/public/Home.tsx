@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
-import { HeroRoute } from "../../components/sections/HeroRoute";
 import { HeroVideo } from "../../components/sections/HeroVideo";
 import { Logo } from "../../components/layout/Logo";
 import { RiseWords } from "../../components/ui/RiseWords";
@@ -82,14 +81,13 @@ export function Component() {
             </div>
           </div>
         </div>
-        <div className="relative"><HeroRoute /></div>
-        <nav aria-label={t("common:footer.explore")} className="relative border-t border-white/20 bg-navy-deep/70">
-          <ul className="container-x grid grid-cols-2 sm:grid-cols-4 sm:divide-x sm:divide-white/15">
-            {HERO_LINKS.map((l) => (
-              <li key={l.to} className="border-b border-white/10 even:pl-5 sm:border-b-0 sm:even:pl-0">
-                <LLink to={l.to} className="group flex min-h-[4.25rem] items-center justify-between gap-3 text-[0.95rem] font-semibold text-white no-underline transition-colors hover:text-white sm:px-6 sm:first:pl-0">
-                  <span className="group-hover:underline group-hover:underline-offset-4">{t(l.key)}</span>
-                  <ArrowUpRight size={18} aria-hidden className="flex-none text-white/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <nav aria-label={t("common:footer.explore")} className="relative border-t border-white/20 bg-navy-deep/80">
+          <ul className="container-x grid grid-cols-2 sm:grid-cols-4">
+            {HERO_LINKS.map((l, i) => (
+              <li key={l.to} className={`border-white/15 ${i > 0 ? "sm:border-l" : ""} ${i % 2 === 1 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""}`}>
+                <LLink to={l.to} className={`group flex min-h-[4.5rem] items-center justify-between gap-3 py-5 pr-4 text-base font-semibold text-white no-underline transition-colors hover:bg-white/[0.06] ${i % 2 === 1 ? "pl-5" : "pl-0"} ${i > 0 ? "sm:pl-7" : "sm:pl-0"}`}>
+                  <span>{t(l.key)}</span>
+                  <ArrowUpRight size={18} aria-hidden className="flex-none text-white/70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                 </LLink>
               </li>
             ))}
