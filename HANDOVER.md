@@ -115,3 +115,5 @@ Cloudflare account that hosts the preview: the one the API credential belongs to
 3. Connect Workers Builds, remove the KV workaround, point pccp.ph (needs DNS control), add the Analytics token.
 4. Run the not-verified checks in section 6 on real devices.
 5. Decide Phase 2 scope (admin, content editing, membership applications) and an authentication provider.
+
+17. **First-impression pass (2026-12-21).** Home now opens with a once-per-session logo curtain (`.intro-curtain`, set by the head script in `index.html` via `sessionStorage`), a word-by-word headline reveal (`RiseWords`), a drawn Warsaw to Manila route line with live city times (`HeroRoute`, `useCityTimes`), a two-countries band, a horizontal photo reel and a red closing band. Inner pages share bigger title bands with a slow photo zoom, and every page except Home ends with a footer call to action. All motion is disabled under `prefers-reduced-motion`. The seven stills in `public/assets/stills/` are frames taken from the supplied footage, so the licence confirmation in item 14 covers them too. The Polish copy for `home.cities.*` is draft and listed in `src/i18n/DRAFT_PL.md`.

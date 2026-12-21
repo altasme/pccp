@@ -83,12 +83,6 @@ export function Membership() {
           </div>
         </div>
       </section>
-      <section className="section-tight">
-        <div className="container-x flex flex-wrap items-center justify-between gap-6">
-          <div><h2 className="h2 !text-[clamp(1.6rem,3vw,2.4rem)]">{t("cta.title")}</h2><p className="lede mt-3">{t("cta.body")}</p></div>
-          <ButtonLink to="membership/apply" variant="red">{t("common:btn.applyMembership")}</ButtonLink>
-        </div>
-      </section>
     </>
   );
 }

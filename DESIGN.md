@@ -27,3 +27,6 @@
 
 ## Motion
 - Gentle reveals and one hero entrance, all off under `prefers-reduced-motion`.
+
+## First-impression layer
+Once-per-session logo curtain, kinetic headline (words rise out of masks), route line between Warsaw and Manila with live clocks, two-countries split band, horizontal photo reel, red closing band, and a footer call to action on every inner page. Large Manrope display type, generous section spacing, real photography only. No seals, ornaments or glow.
