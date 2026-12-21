@@ -13,7 +13,7 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
   const { rest } = splitPath(pathname);
   const base = tone === "dark" ? "text-white/80 hover:text-white" : "text-slate hover:text-navy";
   return (
-    <div role="group" aria-label={t("lang.label")} className="inline-flex items-center rounded-lg border border-current/20 p-0.5 text-sm font-semibold">
+    <div role="group" aria-label={t("lang.label")} className="inline-flex items-center  border border-current/20 p-0.5 text-sm font-semibold">
       {LOCALES.map((l) => {
         const active = l === locale;
         return (
@@ -25,7 +25,7 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
             aria-current={active ? "true" : undefined}
             aria-label={`${l.toUpperCase()}, ${l === "pl" ? t("lang.pl") : t("lang.en")}`}
             onClick={() => { rememberLocale(l); if (!active) track("language_switch", { to: l }); }}
-            className={`inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center rounded-md px-2.5 uppercase tracking-wider no-underline transition-colors ${active ? (tone === "dark" ? "bg-white text-navy" : "bg-navy text-white") : base}`}
+            className={`inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center  px-2.5 uppercase tracking-wider no-underline transition-colors ${active ? (tone === "dark" ? "bg-white text-navy" : "bg-navy text-white") : base}`}
           >
             {l}
           </a>

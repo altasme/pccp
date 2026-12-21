@@ -1,7 +1,7 @@
-import { Handshake, Landmark, Network, Ship, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";
 import { NewsCard } from "../../components/cards/NewsCard";
+import { GuillocheBand } from "../../components/ui/Guilloche";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
@@ -13,8 +13,6 @@ import { contactSubject, mailto } from "../../lib/cta";
 import { LLink, useLocale } from "../../lib/locale-context";
 import { Seo } from "../../lib/seo";
 
-const ICONS = { handshake: Handshake, ship: Ship, landmark: Landmark, trending: TrendingUp, network: Network } as const;
-
 export function TradeIndex() {
   const { t } = useTranslation(["trade", "common", "seo"]);
   const locale = useLocale();
@@ -24,16 +22,15 @@ export function TradeIndex() {
       <PageHero eyebrow={t("common:nav.trade")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.trade"), to: "trade-investment" }]} />
       <section className="section">
         <div className="container-x">
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {TRADE_PAGES.map((p, i) => {
-              const Icon = ICONS[p.icon];
               return (
                 <Reveal as="li" key={p.slug} delay={(i % 3) * 90}>
-                  <LLink to={`trade-investment/${p.slug}`} className="card-lift group flex h-full flex-col rounded-xl border border-line bg-white p-8 no-underline">
-                    <span className="grid h-12 w-12 place-items-center rounded-lg bg-navy text-white"><Icon size={22} aria-hidden /></span>
-                    <h2 className="h3 mt-6">{t(`common:trade.${p.slug}`)}</h2>
-                    <p className="mt-3 flex-1 text-slate">{t(`intro.${p.slug}`)}</p>
-                    <span className="mt-6 text-sm font-semibold text-navy">{t("common:btn.learnMore")}</span>
+                  <LLink to={`trade-investment/${p.slug}`} className="plate group flex h-full flex-col px-8 pb-9 pt-10 no-underline transition-colors hover:bg-white">
+                    <GuillocheBand height={22} className="mb-8 block text-navy/55" />
+                    <h2 className="h3">{t(`common:trade.${p.slug}`)}</h2>
+                    <p className="mt-4 flex-1 text-slate">{t(`intro.${p.slug}`)}</p>
+                    <span className="link-arrow mt-9 self-start">{t("common:btn.learnMore")}</span>
                   </LLink>
                 </Reveal>
               );

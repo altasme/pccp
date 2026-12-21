@@ -8,7 +8,7 @@ export function TranslationNotice({ show = true }: { show?: boolean }) {
   const locale = useLocale();
   if (locale !== "pl" || !show) return null;
   return (
-    <div role="note" data-ph="PH-13" className="mb-8 flex items-start gap-3 rounded-lg border border-line bg-warm px-4 py-3 text-sm text-slate">
+    <div role="note" data-ph="PH-13" className="mb-8 flex items-start gap-3  border border-line bg-warm px-4 py-3 text-sm text-slate">
       <Languages size={18} aria-hidden className="mt-0.5 flex-none text-navy" />
       <p><span lang="en" className="sr-only">English: </span>{t("notice.untranslated")}</p>
     </div>

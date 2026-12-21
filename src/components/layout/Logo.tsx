@@ -16,5 +16,5 @@ export function Logo({ height = 44, plate = false }: { height?: number; plate?: 
     />
   );
   if (!plate) return img;
-  return <span className="inline-flex rounded-lg bg-white px-4 py-3">{img}</span>;
+  return <span className="inline-flex bg-white px-4 py-3">{img}</span>;
 }

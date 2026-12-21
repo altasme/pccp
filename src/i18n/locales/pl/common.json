@@ -2,7 +2,8 @@
   "skip": "Przejdź do treści głównej",
   "brand": {
     "descriptor": "Platforma łącząca polskich i filipińskich przedsiębiorców, inwestorów oraz instytucje.",
-    "homeLabel": "PCCP, strona główna"
+    "homeLabel": "PCCP, strona główna",
+    "seal": "Polska Izba Handlowa na Filipinach"
   },
   "nav": {
     "home": "Strona główna",
@@ -104,6 +105,10 @@
     "title": "Przeglądarka zdjęć",
     "prev": "Poprzednie zdjęcie",
     "next": "Następne zdjęcie"
+  },
+  "video": {
+    "pause": "Wstrzymaj wideo w tle",
+    "play": "Odtwórz wideo w tle"
   },
   "time": {
     "local": "Czas lokalny",

@@ -14,7 +14,7 @@ export function Contact() {
   const { t } = useTranslation(["contact", "common", "seo"]);
   const locale = useLocale();
   const email = mailto(contactSubject(locale), t("mail.body"));
-  const card = "flex h-full flex-col rounded-xl border border-line bg-white p-8";
+  const card = "flex h-full flex-col  border border-line bg-white p-8";
   const label = "text-xs font-bold uppercase tracking-[0.14em] text-gold-ink";
   const none = !CONTACT.email && !CONTACT.phone && !CONTACT.address && CONTACT.socials.length === 0;
   const maps = CONTACT.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address.mapQuery)}` : null;

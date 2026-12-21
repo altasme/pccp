@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useLoaderData, useSearchParams } from "react-router-dom";
 import { Gallery } from "../../components/cards/Gallery";
 import { NewsCard } from "../../components/cards/NewsCard";
+import { GuillocheBand } from "../../components/ui/Guilloche";
 import { PageHero } from "../../components/sections/PageHero";
 import { ButtonLink } from "../../components/ui/Button";
 import { Img } from "../../components/ui/Img";
@@ -41,7 +42,7 @@ export function NewsList() {
     if (!("page" in next)) n.delete("page");
     setParams(n, { replace: true });
   };
-  const chip = (on: boolean) => `inline-flex min-h-[2.75rem] items-center rounded-full border-2 px-5 text-sm font-semibold transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`;
+  const chip = (on: boolean) => `inline-flex min-h-[2.75rem] items-center border px-5 text-sm font-semibold transition-colors ${on ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`;
   const pageLink = (p: number) => { const n = new URLSearchParams(params); if (p > 1) n.set("page", String(p)); else n.delete("page"); const s = n.toString(); return s ? `?${s}` : "?"; };
   return (
     <>
@@ -59,7 +60,7 @@ export function NewsList() {
                 <form role="search" onSubmit={(e) => e.preventDefault()} className="relative w-full lg:max-w-sm">
                   <label htmlFor="news-q" className="sr-only">{t("search.label")}</label>
                   <Search size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate" />
-                  <input id="news-q" type="search" defaultValue={params.get("q") ?? ""} onChange={(e) => set({ q: e.target.value || null })} placeholder={t("search.placeholder")} className="h-12 w-full rounded-lg border-2 border-line bg-white pl-11 pr-4 text-navy placeholder:text-slate/70" />
+                  <input id="news-q" type="search" defaultValue={params.get("q") ?? ""} onChange={(e) => set({ q: e.target.value || null })} placeholder={t("search.placeholder")} className="h-12 w-full  border-2 border-line bg-white pl-11 pr-4 text-navy placeholder:text-slate/70" />
                 </form>
               </div>
               <TranslationNotice show={filtered.length > 0} />
@@ -73,7 +74,7 @@ export function NewsList() {
               {pages > 1 && (
                 <nav aria-label={t("pagination")} className="mt-12 flex flex-wrap items-center justify-center gap-2">
                   {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
-                    <a key={p} href={pageLink(p)} onClick={(e) => { e.preventDefault(); set({ page: p > 1 ? String(p) : null }); }} aria-current={p === current ? "page" : undefined} className={`inline-flex h-12 min-w-[3rem] items-center justify-center rounded-lg border-2 px-3 font-semibold no-underline ${p === current ? "border-navy bg-navy text-white" : "border-line text-navy hover:border-navy"}`}>{p}</a>
+                    <a key={p} href={pageLink(p)} onClick={(e) => { e.preventDefault(); set({ page: p > 1 ? String(p) : null }); }} aria-current={p === current ? "page" : undefined} className={`inline-flex h-12 min-w-[3rem] items-center justify-center  border-2 px-3 font-semibold no-underline ${p === current ? "border-navy bg-navy text-white" : "border-line text-navy hover:border-navy"}`}>{p}</a>
                   ))}
                 </nav>
               )}
@@ -112,7 +113,6 @@ export function Article() {
     <>
       <Seo locale={locale} title={title} description={desc} image={`/og/news/${item.slug}.jpg`} ogType="article" published={item.date} jsonLd={[ld]} />
       <section className="dark-surface relative isolate overflow-hidden bg-navy-deep text-white">
-        <div aria-hidden className="graticule absolute inset-0 opacity-60" />
         <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div className="hero-in">
             <nav aria-label={t("common:nav.breadcrumb")} className="mb-6 text-sm text-white/70">
@@ -120,14 +120,14 @@ export function Article() {
             </nav>
             <h1 className="display text-white" style={{ fontSize: "clamp(1.9rem, 4vw, 3.3rem)" }} lang={english ? "en" : undefined}>{title}</h1>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm text-white/80">
-              <div><dt className="text-xs uppercase tracking-[0.14em] text-gold">{t("article.published")}</dt><dd><time dateTime={item.date}>{formatDate(item.date, locale)}</time></dd></div>
-              {item.eventStart && <div><dt className="text-xs uppercase tracking-[0.14em] text-gold">{t("article.eventDate")}</dt><dd>{item.eventEnd ? t("common:date.range", { start: formatDate(item.eventStart, locale, "medium"), end: formatDate(item.eventEnd, locale, "medium") }) : formatDate(item.eventStart, locale)}</dd></div>}
-              {item.location && <div><dt className="text-xs uppercase tracking-[0.14em] text-gold">{t("article.location")}</dt><dd>{item.location}</dd></div>}
+              <div><dt className="label">{t("article.published")}</dt><dd><time dateTime={item.date}>{formatDate(item.date, locale)}</time></dd></div>
+              {item.eventStart && <div><dt className="label">{t("article.eventDate")}</dt><dd>{item.eventEnd ? t("common:date.range", { start: formatDate(item.eventStart, locale, "medium"), end: formatDate(item.eventEnd, locale, "medium") }) : formatDate(item.eventStart, locale)}</dd></div>}
+              {item.location && <div><dt className="label">{t("article.location")}</dt><dd>{item.location}</dd></div>}
             </dl>
           </div>
-          <Img k={hero.key} alt={pickText(hero.alt, locale)} sizes="(min-width: 1024px) 45vw, 100vw" eager className="aspect-[4/3] w-full rounded-xl object-cover shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]" />
+          <div className="bg-paper p-2"><Img k={hero.key} alt={pickText(hero.alt, locale)} sizes="(min-width: 1024px) 45vw, 100vw" eager className="aspect-[4/3] w-full object-cover" /></div>
         </div>
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-red" />
+        <GuillocheBand height={26} className="relative block text-gold/50" />
       </section>
       <article className="section">
         <div className="container-x max-w-3xl">

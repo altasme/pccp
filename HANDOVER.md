@@ -103,6 +103,9 @@ Cloudflare account that hosts the preview: the one the API credential belongs to
 10. **Font fallbacks** use approximate metric overrides; CLS not measured.
 11. `npm audit` reports advisories in dev dependencies; not reviewed.
 12. Per-article OG images are generated from the first photo; no alt text is attached to OG images (not applicable).
+13. **Design redesign (credential letterhead):** the spec pinned Manrope headings. The redesign retires Manrope for Libre Caslon Display (400 only, `font-synthesis: none`) with Inter kept for text; PCCP should approve this. The impeccable detector flags Inter as a common face; kept because the spec pins it and the serif carries the identity.
+14. **Hero video:** `public/assets/video/hero.mp4` is an interim 25 s montage cut from PCCP's own event photos (`scripts/make-hero-video.py`). Replace it with PCCP's real footage (16:9, no audio, 20 to 40 s, loopable, under 4 MB) plus a matching `hero-poster.webp`, or edit `HERO_VIDEO` in `src/content/site.ts`. The video mounts only when motion is allowed and the connection is not 2g or save-data; the poster is the LCP image; a pause button is always present.
+15. **Design direction roll ran degraded** (the impeccable service was unreachable from the sandbox), so no challenger boards were produced. No independent finish-review subagent was run; checks are the ones listed in section 6.
 
 ## 10. Next steps
 

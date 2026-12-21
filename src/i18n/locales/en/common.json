@@ -2,7 +2,8 @@
   "skip": "Skip to main content",
   "brand": {
     "descriptor": "A platform connecting Polish and Filipino entrepreneurs, investors, and institutions.",
-    "homeLabel": "PCCP, home page"
+    "homeLabel": "PCCP, home page",
+    "seal": "Polish Chamber of Commerce in the Philippines"
   },
   "nav": {
     "home": "Home",
@@ -104,6 +105,10 @@
     "title": "Photograph viewer",
     "prev": "Previous photograph",
     "next": "Next photograph"
+  },
+  "video": {
+    "pause": "Pause background video",
+    "play": "Play background video"
   },
   "time": {
     "local": "Local time",

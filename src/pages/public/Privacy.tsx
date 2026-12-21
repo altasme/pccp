@@ -22,7 +22,7 @@ export function Privacy() {
       <PageHero title={t("seo:seo.privacy.title")} crumbs={[{ label: t("footer.privacy"), to: "privacy" }]} />
       <section className="section">
         <div className="container-x max-w-3xl">
-          <div role="note" data-ph="PH-12" className="mb-8 rounded-lg border-2 border-dashed border-red bg-red/5 p-5 font-semibold text-navy">{t("notice.draftPolicy")}</div>
+          <div role="note" data-ph="PH-12" className="plate mb-8 bg-warm p-5 font-semibold text-navy">{t("notice.draftPolicy")}</div>
           <TranslationNotice show={isFallback(d.sections, locale)} />
           <div lang={isFallback(d.sections, locale) ? "en" : undefined}>
             {sections.map((s, i) => (

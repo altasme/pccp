@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CONTACT, ORG } from "../../content/site";
 import { mailto, contactSubject } from "../../lib/cta";
 import { LLink, useLocale } from "../../lib/locale-context";
+import { GuillocheBand } from "../ui/Guilloche";
 import { InstagramIcon, LinkedInIcon } from "../ui/Icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
@@ -13,11 +14,10 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
   const email = mailto(contactSubject(locale));
   const year = 2026;
   const col = "text-[0.95rem] text-white/75 no-underline hover:text-white";
-  const head = "mb-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-gold";
+  const head = "label mb-5 block";
   return (
     <footer className="dark-surface relative overflow-hidden bg-navy-deep text-white">
-      <div aria-hidden className="graticule pointer-events-none absolute inset-0 opacity-60" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red via-red to-white/80" />
+      <GuillocheBand height={30} className="block text-gold/55" />
       <div className="container-x relative pb-8 pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
@@ -25,7 +25,7 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
             <p className="mt-6 max-w-sm text-white/75">{t("brand.descriptor")}</p>
             <div className="mt-6 flex gap-3">
               {CONTACT.socials.map((s) => (
-                <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(`channels.${s.platform}`)} (${t("btn.openLink")})`} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:bg-white hover:text-navy">
+                <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(`channels.${s.platform}`)} (${t("btn.openLink")})`} className="inline-flex h-11 w-11 items-center justify-center border border-white/40 text-white transition-colors hover:bg-white hover:text-navy">
                   {s.platform === "linkedin" ? <LinkedInIcon /> : <InstagramIcon />}
                 </a>
               ))}

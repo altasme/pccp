@@ -48,7 +48,7 @@ export function Membership() {
             <Reveal><h2 id="benefits" className="h2 !text-[clamp(1.6rem,3vw,2.4rem)]">{t("benefits.title")}</h2><p className="lede mt-3">{t("benefits.note")}</p></Reveal>
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {benefits.map((b, i) => (
-                <Reveal as="li" key={i} delay={i * 70} className="flex gap-4 rounded-xl border border-white/20 p-6">
+                <Reveal as="li" key={i} delay={i * 70} className="flex gap-4  border border-white/20 p-6">
                   <Check size={20} aria-hidden className="mt-1 flex-none text-gold" />
                   <span className="text-lg text-white">{pickText(b, locale)}</span>
                 </Reveal>
@@ -67,12 +67,11 @@ export function Membership() {
               const elig = pickAny(c.eligibility, locale);
               const fee = c.fee && c.feeVisible ? pickText(c.fee, locale) : null;
               return (
-                <Reveal as="article" key={c.slug} className="scroll-mt-28 rounded-xl border border-line bg-white p-8 md:p-12" delay={i * 60}>
+                <Reveal as="article" key={c.slug} className="plate scroll-mt-28 p-8 md:p-12" delay={i * 60}>
                   <div id={c.slug} className="scroll-mt-28" />
                   <div className="flex flex-wrap items-start justify-between gap-6">
                     <div>
-                      <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
-                      <h3 className="h2 mt-3 !text-[clamp(1.6rem,3vw,2.4rem)]">{name}</h3>
+                      <h3 className="h2 !text-[clamp(1.7rem,3vw,2.5rem)]">{name}</h3>
                     </div>
                     <ButtonLink to={`membership/apply?category=${c.slug}`} variant="outline" onClick={() => track("membership_apply_click", { channel: "category", category: c.slug })}>{t("cat.apply", { category: name })}</ButtonLink>
                   </div>
@@ -113,8 +112,8 @@ export function Apply() {
   const catName = pickText(chosen?.name, locale);
   const href = mailto(applySubject(locale, catName), t("apply.mailBody", { category: catName }));
   const form = CTA.externalApplicationForm;
-  const card = "rounded-xl border border-line bg-white p-8";
-  const step = "font-display text-5xl font-extrabold leading-none tracking-tighter text-red";
+  const card = "plate p-8";
+  const step = "font-display text-5xl leading-none text-gold-ink";
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.apply.title")} description={t("seo:seo.apply.desc")} />
@@ -129,7 +128,7 @@ export function Apply() {
               <legend className="sr-only">{t("apply.category")}</legend>
               <div className="grid gap-2">
                 {categories.map((c) => (
-                  <label key={c.slug} className={`flex min-h-[3rem] cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-2 transition-colors ${slug === c.slug ? "border-navy bg-navy/5" : "border-line hover:border-slate/60"}`}>
+                  <label key={c.slug} className={`flex min-h-[3rem] cursor-pointer items-center gap-3  border-2 px-4 py-2 transition-colors ${slug === c.slug ? "border-navy bg-navy/5" : "border-line hover:border-slate/60"}`}>
                     <input type="radio" name="category" value={c.slug} checked={slug === c.slug} onChange={() => { setSlug(c.slug); setParams({ category: c.slug }, { replace: true }); }} className="h-4 w-4 accent-[#142b45]" />
                     <span className="font-semibold text-navy">{pickText(c.name, locale)}</span>
                   </label>

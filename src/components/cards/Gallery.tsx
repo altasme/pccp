@@ -19,7 +19,7 @@ export function Gallery({ images }: { images: NewsItem["images"] }) {
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {images.map((im, i) => (
           <li key={im.key}>
-            <button type="button" onClick={() => setIndex(i)} aria-label={t("gallery.open", { n: i + 1, total })} className="zoom block aspect-[4/3] w-full overflow-hidden rounded-lg bg-warm">
+            <button type="button" onClick={() => setIndex(i)} aria-label={t("gallery.open", { n: i + 1, total })} className="zoom block aspect-[4/3] w-full overflow-hidden  bg-warm">
               <Img k={im.key} alt={pickText(im.alt, locale)} sizes="(min-width: 768px) 30vw, 50vw" prefer={480} className="h-full w-full object-cover" />
             </button>
           </li>
@@ -36,15 +36,15 @@ export function Gallery({ images }: { images: NewsItem["images"] }) {
             <Dialog.Title className="sr-only">{t("gallery.title")}</Dialog.Title>
             {current && (
               <div className="relative flex max-h-full max-w-6xl items-center justify-center">
-                <Img k={current.key} alt={pickText(current.alt, locale)} sizes="100vw" prefer={1600} eager className="max-h-[82vh] w-auto rounded-lg object-contain" />
+                <Img k={current.key} alt={pickText(current.alt, locale)} sizes="100vw" prefer={1600} eager className="max-h-[82vh] w-auto  object-contain" />
               </div>
             )}
             <div className="mt-4 flex items-center gap-4 text-white">
-              <button type="button" onClick={() => go(-1)} aria-label={t("gallery.prev")} className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/40 hover:bg-white hover:text-navy"><ChevronLeft aria-hidden /></button>
+              <button type="button" onClick={() => go(-1)} aria-label={t("gallery.prev")} className="inline-flex h-12 w-12 items-center justify-center border border-white/40 hover:bg-white hover:text-navy"><ChevronLeft aria-hidden /></button>
               <span aria-live="polite" className="min-w-[5rem] text-center text-sm tabular-nums">{index === null ? "" : `${index + 1} / ${total}`}</span>
-              <button type="button" onClick={() => go(1)} aria-label={t("gallery.next")} className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/40 hover:bg-white hover:text-navy"><ChevronRight aria-hidden /></button>
+              <button type="button" onClick={() => go(1)} aria-label={t("gallery.next")} className="inline-flex h-12 w-12 items-center justify-center border border-white/40 hover:bg-white hover:text-navy"><ChevronRight aria-hidden /></button>
             </div>
-            <Dialog.Close aria-label={t("btn.close")} className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/40 text-white hover:bg-white hover:text-navy"><X aria-hidden /></Dialog.Close>
+            <Dialog.Close aria-label={t("btn.close")} className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center border border-white/40 text-white hover:bg-white hover:text-navy"><X aria-hidden /></Dialog.Close>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

@@ -9,8 +9,8 @@ const offsetHours = (tz: string, at: Date) => {
   return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) + Number(m[3]) / 60) : 0;
 };
 
-/** Live local times in Warsaw and Manila. Rendered after hydration only, so the prerendered HTML never shows a stale time. */
-export function Clocks() {
+/** Live local times in Warsaw and Manila, set like a document's dateline. Rendered after hydration only, so prerendered HTML never shows a stale time. */
+export function Clocks({ className = "" }: { className?: string }) {
   const { t } = useTranslation("common");
   const locale = useLocale();
   const [now, setNow] = useState<Date | null>(null);
@@ -22,17 +22,12 @@ export function Clocks() {
   const fmt = (tz: string) => (now ? new Intl.DateTimeFormat(intlLocale(locale), { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz }).format(now) : "--:--");
   const diff = now ? Math.round(offsetHours("Asia/Manila", now) - offsetHours("Europe/Warsaw", now)) : 7;
   const cell = "flex items-baseline gap-3";
+  const time = "font-sans text-xl font-medium tabular-nums tracking-wide text-white md:text-2xl";
   return (
-    <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4 border-t border-white/15 pt-6" aria-label={t("time.local")} role="group">
-      <div className={cell}>
-        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">{t("time.warsaw")}</span>
-        <span className="font-display text-3xl font-extrabold tabular-nums text-white md:text-4xl">{fmt("Europe/Warsaw")}</span>
-      </div>
-      <div className={cell}>
-        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">{t("time.manila")}</span>
-        <span className="font-display text-3xl font-extrabold tabular-nums text-white md:text-4xl">{fmt("Asia/Manila")}</span>
-      </div>
-      <p className="basis-full text-sm text-white/60 sm:basis-auto">{t("time.ahead", { count: diff })}</p>
+    <div className={`flex flex-wrap items-baseline gap-x-8 gap-y-2 ${className}`} aria-label={t("time.local")} role="group">
+      <div className={cell}><span className="label">{t("time.warsaw")}</span><span className={time}>{fmt("Europe/Warsaw")}</span></div>
+      <div className={cell}><span className="label">{t("time.manila")}</span><span className={time}>{fmt("Asia/Manila")}</span></div>
+      <p className="text-sm text-white/70">{t("time.ahead", { count: diff })}</p>
     </div>
   );
 }

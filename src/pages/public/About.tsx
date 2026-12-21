@@ -42,14 +42,14 @@ export function Overview() {
             <TranslationNotice show={isFallback(d.overview, locale)} />
             <h2 className="h2">{t("who.title")}</h2>
             <div className="prose-pccp mt-6 text-lg text-slate">{paras.map((p) => <p key={p}>{p}</p>)}</div>
-            <p className="mt-6 max-w-2xl border-l-4 border-red pl-5 font-display text-xl font-bold leading-snug text-navy">{pickText(d.promise, locale)}</p>
+            <p className="mt-6 max-w-2xl border-l-4 border-red pl-5 font-display text-xl leading-snug text-navy">{pickText(d.promise, locale)}</p>
           </Reveal>
           <div className="grid content-start gap-5">
-            <Reveal delay={80} className="rounded-xl border border-line bg-warm p-8">
+            <Reveal delay={80} className="border border-line bg-warm p-8">
               <h3 className="h3">{t("serve.title")}</h3>
               <p className="mt-3 text-slate">{t("serve.body")}</p>
             </Reveal>
-            <Reveal delay={160} className="rounded-xl border border-line bg-warm p-8">
+            <Reveal delay={160} className="border border-line bg-warm p-8">
               <h3 className="h3">{t("how.title")}</h3>
               <ul className="prose-pccp mt-3 text-slate">{[0, 1, 2, 3].map((i) => <li key={i}>{t(`how.items.${i}`)}</li>)}</ul>
             </Reveal>
@@ -62,8 +62,8 @@ export function Overview() {
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l, i) => (
               <Reveal as="li" key={l.to} delay={i * 80}>
-                <LLink to={l.to} className="card-lift group flex h-full min-h-[8rem] items-end justify-between rounded-xl border border-white/20 p-6 text-white no-underline hover:bg-white/5">
-                  <span className="font-display text-xl font-bold">{t(`common:${l.key}`)}</span>
+                <LLink to={l.to} className="group flex h-full min-h-[8rem] items-end justify-between  border border-white/20 p-6 text-white no-underline hover:bg-white/5">
+                  <span className="font-display text-xl">{t(`common:${l.key}`)}</span>
                   <ArrowRight aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
                 </LLink>
               </Reveal>
@@ -88,10 +88,10 @@ export function MissionVision() {
   const block = (label: string, v: Localized<string[]> | null, ph: string) => {
     const paras = pickAny(v, locale);
     return (
-      <Reveal className="rounded-xl border border-line bg-white p-8 md:p-12">
-        <p className="eyebrow">{label}</p>
+      <Reveal className="plate p-8 md:p-12">
+        <p className="label">{label}</p>
         {paras ? (
-          <div className="mt-6 space-y-5">{paras.map((p) => <p key={p} className="font-display text-2xl font-bold leading-snug text-navy md:text-[1.7rem]">{p}</p>)}</div>
+          <div className="mt-6 space-y-5">{paras.map((p) => <p key={p} className="font-display text-2xl leading-snug text-navy md:text-[1.8rem]">{p}</p>)}</div>
         ) : (
           <Placeholder id={ph} className="mt-6" />
         )}
@@ -126,11 +126,10 @@ export function Goals() {
       <section className="section">
         <div className="container-x">
           {goals.length === 0 ? <Placeholder id="PH-04" /> : (
-            <ol className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
+            <ol className="grid gap-x-16 border-t border-navy md:grid-cols-2">
               {goals.map((g, i) => (
-                <Reveal as="li" key={g.id} delay={(i % 2) * 90} className="relative bg-white p-8 md:p-12">
-                  <span aria-hidden className="font-display text-7xl font-extrabold leading-none tracking-tighter text-red/90">{String(i + 1).padStart(2, "0")}</span>
-                  {g.title && <h2 className="h3 mt-5">{pickText(g.title, locale)}</h2>}
+                <Reveal as="li" key={g.id} delay={(i % 2) * 90} className="relative border-b border-navy/25 py-10">
+                  {g.title && <h2 className="h3">{pickText(g.title, locale)}</h2>}
                   <p className="mt-5 text-xl leading-relaxed text-navy" lang={isFallback(g.body, locale) ? "en" : undefined}>{pickText(g.body, locale)}</p>
                 </Reveal>
               ))}
@@ -156,11 +155,11 @@ export function History() {
       <section className="section">
         <div className="container-x max-w-4xl">
           <TranslationNotice show={any} />
-          <ol className="relative border-l-2 border-line pl-8 md:pl-14">
+          <ol className="relative border-l border-navy/40 pl-8 md:pl-14">
             {items.map((m, i) => (
               <Reveal as="li" key={m.id} delay={60} className={`relative ${i === items.length - 1 ? "" : "pb-14"}`}>
-                <span aria-hidden className="absolute -left-[2.6rem] top-1.5 h-4 w-4 rounded-full border-4 border-white bg-red ring-2 ring-red md:-left-[4.1rem]" />
-                <p className="font-display text-sm font-bold uppercase tracking-[0.14em] text-gold-ink">
+                <span aria-hidden className="absolute -left-[2.4rem] top-2 h-2.5 w-2.5 bg-navy md:-left-[3.9rem]" />
+                <p className="label">
                   {m.precision === "reported" ? t("common:date.reported", { date: formatDate(m.date, locale) }) : m.precision === "range" && m.endDate ? t("common:date.range", { start: formatDayMonth(m.date, locale), end: formatDate(m.endDate, locale) }) : formatDate(m.date, locale)}
                 </p>
                 <h2 className="h3 mt-2" lang={isFallback(m.title, locale) ? "en" : undefined}>{pickText(m.title, locale)}</h2>
@@ -169,7 +168,7 @@ export function History() {
               </Reveal>
             ))}
           </ol>
-          <p className="mt-14 rounded-lg border border-dashed border-slate/50 bg-warm p-5 text-sm text-slate">{t("history.note")}</p>
+          <p className="mt-14 border-t border-navy/30 pt-5 text-sm text-slate">{t("history.note")}</p>
         </div>
       </section>
     </>
