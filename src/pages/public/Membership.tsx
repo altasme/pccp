@@ -66,8 +66,8 @@ export function Membership() {
             return (
               <Reveal as="article" key={c.slug} className="grid gap-12 border-t-2 border-navy pt-10 lg:grid-cols-12 lg:gap-8">
                 <div id={c.slug} className="scroll-mt-28 lg:col-span-5">
-                  <h3 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-navy">{name}</h3>
-                  {desc && <p className="mt-4 text-lg text-slate">{desc}</p>}
+                  {/* The page title already says Membership, so the panel leads with who it is for. */}
+                  <h3 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-navy">{desc ?? name}</h3>
                   <div className="mt-9"><ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "category", category: c.slug })}>{t("cat.apply")}</ButtonLink></div>
                 </div>
                 <div className="divide-y divide-navy/15 border-y border-navy/15 lg:col-span-6 lg:col-start-7">
@@ -89,8 +89,7 @@ export function Apply() {
   const { t } = useTranslation(["membership", "common", "seo"]);
   const locale = useLocale();
   const chosen = categories[0];
-  const catName = pickText(chosen?.name, locale);
-  const href = mailto(applySubject(locale, catName), t("apply.mailBody"));
+  const href = mailto(applySubject(locale), t("apply.mailBody"));
   const form = CTA.externalApplicationForm;
   return (
     <>

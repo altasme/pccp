@@ -6,7 +6,7 @@ import type { Localized, MembershipCategory } from "../types";
 // `feeVisible` is true.
 export const MEMBERSHIP_CATEGORIES: MembershipCategory[] = [
   {
-    slug: "corporate", name: { en: "Corporate Membership", pl: "Członkostwo korporacyjne" },
+    slug: "corporate", name: { en: "Membership", pl: "Członkostwo" },
     description: { en: "For companies and organizations.", pl: "Dla firm i organizacji." },
     eligibility: null, benefits: [], fee: null, feeVisible: false,
   },

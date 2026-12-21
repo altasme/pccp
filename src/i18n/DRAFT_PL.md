@@ -234,7 +234,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `lede` | Join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations. | Dołącz do rosnącej społeczności profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
 | `why.title` | Why Join | Dlaczego warto dołączyć |
 | `why.body` | PCCP is a platform for networking, business connections, institutional relationships, and participation in the chamber's activities, all focused on cooperation between Poland and the Philippines. | PCCP jest platformą networkingu, kontaktów biznesowych, relacji instytucjonalnych i udziału w działaniach izby, skupioną na współpracy między Polską a Filipinami. |
-| `cat.title` | Corporate membership | Członkostwo korporacyjne |
+| `cat.title` | Membership | Członkostwo |
 | `cat.description` | Description | Opis |
 | `cat.eligibility` | Eligibility | Zasady przyjęcia |
 | `cat.benefits` | Benefits | Korzyści |

@@ -184,8 +184,7 @@ export function Component() {
             <p className="lede mt-5">{t("membership:lede")}</p>
             {data.categories[0] && (
               <div className="mt-9 border-t-2 border-navy pt-6">
-                <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-navy">{pickText(data.categories[0].name, locale)}</p>
-                <p className="mt-2 text-slate">{pickText(data.categories[0].description, locale)}</p>
+                <p className="font-display text-2xl font-extrabold tracking-[-0.02em] text-navy">{pickText(data.categories[0].description, locale)}</p>
               </div>
             )}
             <div className="mt-9 flex flex-wrap gap-4">
