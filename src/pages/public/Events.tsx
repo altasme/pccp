@@ -17,15 +17,15 @@ export async function loader(): Promise<Data> { return getActivities(); }
 
 const TYPE_ORDER: ActivityType[] = ["delegation", "conference", "networking", "business_forum", "other"];
 
-function EventRow({ n }: { n: NewsSummary }) {
+function EventRow({ n, big = false }: { n: NewsSummary; big?: boolean }) {
   const { t } = useTranslation(["events", "common", "news"]);
   const locale = useLocale();
   const start = n.eventStart ?? n.date;
   const when = n.eventEnd ? t("common:date.range", { start: formatDate(start, locale, "medium"), end: formatDate(n.eventEnd, locale, "medium") }) : formatDate(start, locale);
   const english = isFallback(n.title, locale);
   return (
-    <article className="group relative grid gap-6 border-t border-line py-7 sm:grid-cols-[14rem_1fr] md:grid-cols-[18rem_1fr]">
-      <div className="zoom relative aspect-[16/10] sm:aspect-auto sm:min-h-[10rem]">
+    <article className={`group relative grid gap-6 border-t border-line py-8 ${big ? "md:grid-cols-[1.25fr_1fr] md:gap-10" : "sm:grid-cols-[16rem_1fr] md:grid-cols-[22rem_1fr]"}`}>
+      <div className={`zoom relative overflow-hidden rounded-lg ${big ? "aspect-[16/10] md:aspect-[4/3]" : "aspect-[16/10] sm:aspect-auto sm:min-h-[11rem]"}`}>
         <Img k={n.cover.key} alt="" sizes="(min-width: 768px) 18rem, 14rem" prefer={480} className="absolute inset-0 h-full w-full object-cover" />
       </div>
       <div className="flex flex-col justify-center py-1 sm:pr-4">
@@ -34,10 +34,10 @@ function EventRow({ n }: { n: NewsSummary }) {
           {n.location && <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden />{n.location}</span>}
           {n.photoCount > 1 && <span className="inline-flex items-center gap-1.5"><Images size={15} aria-hidden />{t("photos", { count: n.photoCount })}</span>}
         </p>
-        <h3 className="h3 mt-2">
+        <h3 className={big ? "mt-3 font-display text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-[1.1] tracking-[-0.03em]" : "h3 mt-2"}>
           <LLink to={`news/${n.slug}`} lang={english ? "en" : undefined} className="text-navy no-underline after:absolute after:inset-0 after:content-[''] hover:text-red">{pickText(n.title, locale)}</LLink>
         </h3>
-        <p className="mt-2 line-clamp-2 text-slate" lang={english ? "en" : undefined}>{pickText(n.excerpt, locale)}</p>
+        <p className={`mt-3 text-slate ${big ? "line-clamp-4 text-lg" : "line-clamp-2"}`} lang={english ? "en" : undefined}>{pickText(n.excerpt, locale)}</p>
       </div>
     </article>
   );
@@ -76,7 +76,7 @@ export function Events() {
           </div>
           <div className="mt-8"><TranslationNotice show={shown.some((n) => isFallback(n.title, locale))} /></div>
           <div className="grid gap-5" aria-live="polite">
-            {shown.length ? shown.map((n, i) => <Reveal key={n.slug} delay={Math.min(i, 3) * 60}><EventRow n={n} /></Reveal>) : <p className="text-slate">{t("noMatches")}</p>}
+            {shown.length ? shown.map((n, i) => <Reveal key={n.slug} delay={Math.min(i, 3) * 60}><EventRow n={n} big={i === 0 && filter === null} /></Reveal>) : <p className="text-slate">{t("noMatches")}</p>}
           </div>
         </div>
       </section>

@@ -87,16 +87,19 @@ export function MissionVision() {
   const d = useLoaderData() as MVData;
   const { t } = useTranslation(["about", "common", "seo"]);
   const locale = useLocale();
-  const block = (label: string, v: Localized<string[]> | null, ph: string) => {
+  const block = (label: string, v: Localized<string[]> | null, ph: string, feature: boolean) => {
     const paras = pickAny(v, locale);
     return (
-      <Reveal className="plate p-8 md:p-12">
-        <p className="label">{label}</p>
-        {paras ? (
-          <div className="mt-6 space-y-5">{paras.map((p) => <p key={p} className="font-display text-2xl font-bold leading-snug tracking-tight text-navy md:text-[1.8rem]">{p}</p>)}</div>
-        ) : (
-          <Placeholder id={ph} className="mt-6" />
-        )}
+      <Reveal className={feature ? "dark-surface relative overflow-hidden rounded-xl bg-navy p-8 text-white md:p-14" : "plate self-start p-8 md:p-10"}>
+        {feature && <div aria-hidden className="grain grain-static" />}
+        <div className="relative">
+          <p className={feature ? "text-sm font-semibold text-white/75" : "label"}>{label}</p>
+          {paras ? (
+            <div className="mt-8 space-y-8">{paras.map((p) => <p key={p} className={feature ? "font-display text-[clamp(1.7rem,3.2vw,2.8rem)] font-extrabold leading-[1.12] tracking-[-0.03em]" : "font-display text-2xl font-bold leading-snug tracking-tight text-navy"}>{p}</p>)}</div>
+          ) : (
+            <Placeholder id={ph} className="mt-6" />
+          )}
+        </div>
       </Reveal>
     );
   };
@@ -105,9 +108,9 @@ export function MissionVision() {
       <Seo locale={locale} title={t("seo:seo.missionVision.title")} description={t("seo:seo.missionVision.desc")} />
       <PageHero eyebrow={t("common:nav.about")} title={t("mv.title")} lede={t("mv.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.missionVision"), to: "about/mission-vision" }]} />
       <section className="section bg-warm">
-        <div className="container-x grid gap-6 lg:grid-cols-2">
-          {block(t("mv.mission"), d.mission, "PH-03")}
-          {block(t("mv.vision"), d.vision, "PH-03")}
+        <div className="container-x grid gap-6 lg:grid-cols-[1.7fr_1fr]">
+          {block(t("mv.mission"), d.mission, "PH-03", true)}
+          {block(t("mv.vision"), d.vision, "PH-03", false)}
         </div>
         <div className="container-x mt-6 text-sm text-slate">{t("mv.source")}</div>
       </section>

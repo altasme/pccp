@@ -14,7 +14,8 @@ import { Logo } from "./Logo";
 export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership: boolean } }) {
   const { t } = useTranslation(["common", "home"]);
   const locale = useLocale();
-  const onHome = splitPath(useLocation().pathname).rest === "";
+  const rest = splitPath(useLocation().pathname).rest;
+  const onHome = rest === "" || rest === "contact" || rest === "privacy" || rest === "membership/apply";
   const email = mailto(contactSubject(locale));
   const year = 2026;
   const col = "text-[0.95rem] text-white/75 no-underline hover:text-white";
