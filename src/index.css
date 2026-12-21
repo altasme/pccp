@@ -115,9 +115,9 @@ a:hover > .hover-rule, a:focus-visible > .hover-rule, .hover-rule:hover { backgr
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-navy); color: #fff; padding: 0.75rem 1.25rem; border-radius: 6px; transition: top 0.2s; }
 .skip-link:focus { top: 1rem; }
 
-/* First-visit curtain: navy panel with the logo, wipes upward. Only when the head script marked the page (home, once per session). */
+/* First-visit curtain: white panel with the logo, wipes upward. Only when the head script marked the page (home, once per session). */
 .intro-curtain { display: none; }
-html.intro .intro-curtain { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--color-navy-deep); pointer-events: none; animation: curtain 1.9s cubic-bezier(0.77, 0, 0.18, 1) forwards; }
+html.intro .intro-curtain { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: #fff; pointer-events: none; animation: curtain 1.9s cubic-bezier(0.77, 0, 0.18, 1) forwards; }
 html.intro .intro-curtain > * { animation: curtain-logo 1.9s ease forwards; }
 @keyframes curtain { 0%, 58% { transform: none; } 100% { transform: translateY(-101%); } }
 @keyframes curtain-logo { 0% { opacity: 0; transform: translateY(10px); } 24%, 52% { opacity: 1; transform: none; } 62%, 100% { opacity: 0; } }

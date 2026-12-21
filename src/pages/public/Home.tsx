@@ -56,7 +56,7 @@ export function Component() {
     <>
       <HomeSeo locale={locale} />
 
-      <div aria-hidden className="intro-curtain"><Logo height={72} plate /></div>
+      <div aria-hidden className="intro-curtain"><Logo height={72} /></div>
 
       {/* 1. Hero: footage with film grain, a kinetic headline, a route line between the two capitals, quick links. */}
       <section className="dark-surface relative isolate flex min-h-[min(54rem,calc(100svh-4.5rem))] flex-col overflow-hidden bg-navy-deep text-white">
