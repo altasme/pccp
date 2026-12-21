@@ -51,4 +51,4 @@ export const DEFAULT_LOCALE: Locale = "en";
  * Home hero slideshow, supplied by the client on 2026-12-21 (assets-src/hero). Order is set here; each slide shows for 4 s.
  * Files: public/assets/hero/slide-N-{900,1672}.webp, produced from assets-src/hero/slide-N.webp.
  */
-export const HERO_SLIDES: { base: string; position?: string }[] = [1, 2, 3, 4, 5, 6, 7].map((n) => ({ base: `/assets/hero/slide-${n}` }));
+export const HERO_SLIDES: { base: string; position?: string }[] = [1, 2, 3, 4, 6, 7].map((n) => ({ base: `/assets/hero/slide-${n}` }));
