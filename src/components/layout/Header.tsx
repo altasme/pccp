@@ -3,7 +3,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
-import { localePath, splitPath } from "../../lib/locale";
+import { routePath, splitPath } from "../../lib/locale";
 import { LLink, useLocale } from "../../lib/locale-context";
 import { track } from "../../lib/analytics";
 import { ButtonLink } from "../ui/Button";
@@ -21,7 +21,7 @@ function DesktopItem({ item, open, onToggle, onClose }: { item: NavItem; open: b
   const inSection = item.match !== "" && (rest === item.match || rest.startsWith(`${item.match}/`));
   if (!item.children) {
     return (
-      <NavLink to={localePath(locale, item.to ?? "")} end={item.to === ""} className="nav-link" onClick={onClose}>
+      <NavLink to={routePath(locale, item.to ?? "")} end={item.to === ""} className="nav-link" onClick={onClose}>
         {t(item.label)}
       </NavLink>
     );

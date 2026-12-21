@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import { Link, type LinkProps } from "react-router-dom";
-import { localePath } from "./locale";
+import { routePath } from "./locale";
 import type { Localized, Locale } from "../content/types";
 
 export const LocaleContext = createContext<Locale>("en");
@@ -22,5 +22,5 @@ type LLinkProps = Omit<LinkProps, "to"> & { to: string };
 /** Router link that keeps the visitor in their language: to="about" becomes /en/about. */
 export function LLink({ to, ...rest }: LLinkProps) {
   const locale = useLocale();
-  return <Link to={localePath(locale, to)} {...rest} />;
+  return <Link to={routePath(locale, to)} {...rest} />;
 }

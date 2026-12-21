@@ -11,6 +11,7 @@
     "test": "vitest run",
     "check": "npm run typecheck && npm test && python3 scripts/check-dashes.py && node scripts/check-dist.mjs",
     "images": "node scripts/prepare-images.mjs",
+    "nav-check": "node scripts/nav-check.mjs",
     "preview": "wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },

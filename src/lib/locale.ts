@@ -11,6 +11,12 @@ export function localePath(locale: Locale, path = ""): string {
   return `${base}${m?.[2] ?? ""}${m?.[3] ?? ""}`;
 }
 
+/** In-app router target. vite-react-ssg keys its static loader data without a trailing slash, so client-side links must omit it
+ *  or every loader returns null. Prerendered URLs, canonicals and the sitemap keep the slash (see localePath). */
+export function routePath(locale: Locale, path = ""): string {
+  return localePath(locale, path).replace(/\/(?=$|[?#])/, "");
+}
+
 /** Splits "/pl/news/x" into its locale and the rest. Returns null locale for unprefixed paths. */
 export function splitPath(pathname: string): { locale: Locale | null; rest: string } {
   const m = pathname.match(/^\/(en|pl)(\/.*)?$/);

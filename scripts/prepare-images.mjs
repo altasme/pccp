@@ -1,7 +1,7 @@
 // Turns the legacy source images (assets-src/, fetched from the old pccp.ph by scripts/legacy-assets.json) into
 // responsive WebP files under public/assets/img and writes src/content/image-manifest.json with real dimensions.
 // Run: npm run images
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { renameSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import sharp from "sharp";
 
@@ -31,6 +31,8 @@ async function emit(key, pipeline, widths, meta) {
     const target = Math.min(w, meta.width);
     const file = `${key}-${target}.webp`;
     const info = await pipeline().resize({ width: target, withoutEnlargement: true }).webp({ quality: 74, effort: 5 }).toFile(join(OUT, file));
+    // Name the file after the width actually produced, so the manifest and the files on disk always agree.
+    if (info.width !== target) renameSync(join(OUT, file), join(OUT, `${key}-${info.width}.webp`));
     made.push({ w: info.width, h: info.height });
   }
   const last = made[made.length - 1];
