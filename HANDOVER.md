@@ -1,0 +1,112 @@
+# HANDOVER: PCCP Website (Phase 1, public bilingual site)
+
+Date: 2026-12-21 · Spec version: PCCP_CLAUDE_v1 (2026-12-21) · Preview URL: https://pccp-website.vanamaranto1.workers.dev (noindex, KV-backed, see section 2) · Live URL: none yet · Repo: https://github.com/altasme/pccp (branch `claude/affectionate-turing-3i3yqs`, no pull request opened)
+
+## 1. Delivered
+
+**Routes (each prerendered in `/en/` and `/pl/`, 63 pages in total including 404s and the language gate at `/`):**
+Home, About (overview, mission and vision, goals, history, leadership), Membership (overview, apply), Trade and Investment (index plus 5 pages), Events and Activities, News (list with category filter, search, pagination, plus 12 articles), Contact, Privacy, branded 404 in both languages.
+
+**Carried over from the legacy pccp.ph (all of it recorded in `docs/CONTENT_INVENTORY.md`):** logo, overview, promise, two mission statements and 4 goals (with the Polish published on the old site), 3 leaders with portraits, 3 membership categories and 4 published membership benefits (with Polish), 12 news posts with all photos, address, info@pccp.ph, LinkedIn and Instagram links. Old URLs redirect (`docs/REDIRECTS.md`).
+
+**Added by this build:** bilingual routing and switcher, animated Warsaw to Manila hero map with live clocks, history timeline built only from PCCP's own news, news filtering, SEO (canonical, hreflang, Open Graph images, JSON-LD), sitemap, security headers, generated OG images.
+
+**Placeholders still on screen (keys per spec section 2.1):**
+| ID | Where | Closed by |
+|---|---|---|
+| PH-03 | About: vision (the two mission statements are real) | PCCP approves a vision |
+| PH-06 | Leadership cards without a photo (none today: all 3 have portraits) | n/a unless leaders are added |
+| PH-07 | Membership: eligibility and fee per category | PCCP supplies terms |
+| PH-08 | 5 Trade and Investment pages (intro plus placeholder body) | PCCP supplies page content |
+| PH-12 | Privacy page: "Draft, pending approval" banner | PCCP approval |
+| PH-13 | Polish notice on English-only articles and pages | Native-reviewed Polish |
+Hidden, not placeholders: partner logos (PH-11, no permission seen), phone (PH-09, see section 9), upcoming events (empty state, none published).
+
+## 2. Run and deploy
+
+```bash
+npm install
+npm run dev            # local
+npm run build          # typecheck, prerender both locales, postbuild (sitemap, robots, _headers, _redirects, 404 pages)
+npm run build:preview  # same, but noindex and Disallow all
+npm run check          # typecheck, unit tests, dash check, dist check
+npm run images         # regenerates optimized images from assets-src (gitignored, see below)
+node scripts/make-og.mjs
+node scripts/a11y.mjs  # axe on every route (serve dist on :4173 first)
+```
+
+Output folder: `dist/`. Hosting: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`, worker `pccp-website`), as requested instead of Pages. Phase 1 has no Worker code, no bindings, no secrets.
+
+**Current preview deployment is temporary.** `wrangler deploy` of static assets returned 401 inside the build session (the network proxy replaces the asset upload token). The preview therefore runs from `preview-worker/index.js`, which serves the files of `dist/` from Workers KV namespace `pccp-website-site` (deployed with `node scripts/deploy-preview-kv.mjs`, env `CLOUDFLARE_ACCOUNT_ID`). To go properly live: in the Cloudflare dashboard open Workers, `pccp-website`, Settings, Builds, connect `altasme/pccp`; build command `npm run build`, deploy command `npx wrangler deploy` (uses `wrangler.jsonc`, assets only). Then delete the KV namespace and the `preview-worker/` folder and `wrangler.preview.jsonc`. For production set `VITE_SITE_URL=https://pccp.ph` and do not set `VITE_PCCP_PREVIEW`.
+
+Source images: `assets-src/` is gitignored (about 50 MB originals). The optimized output in `public/assets/img` and `src/content/image-manifest.json` is committed, so a build does not need it. `scripts/prepare-images.mjs` re-downloads originals from pccp.ph if they are missing.
+
+## 3. Editing content
+
+- Site facts, contact, CTA targets: `src/content/site.ts`. Setting `CONTACT.phone` renders the phone row.
+- Pages: `src/content/pages/{about,history,leadership,membership,trade,privacy}.ts`. Fees render only when `fee` is set and `feeVisible` is true.
+- News: `src/content/news.ts`. Add an object (slug, date, category, title, excerpt, body, images), put the photos under `assets-src/news/<slug>/`, run `npm run images`, `node scripts/make-og.mjs`, add a redirect only if the slug had an old URL. Polish fields stay `null` until a translation is approved, then set `translationPl: "approved"`.
+- UI strings: `src/i18n/locales/{en,pl}/*.json`. Keep both languages in step (a test enforces key parity).
+- Placeholders disappear automatically when the content field is filled.
+
+## 4. Upgrade map (Phase 2, not built)
+
+`CONTENT_SOURCE` in `site.ts` is `static`; `getContent.ts` is async so a database source needs no component changes. `FORMS_MODE` and `COMMERCE_MODE` are off. Phase 2 (D1, admin, authentication, email) is a separate scope. Authentication will not use WorkOS (client decision); the provider is to be chosen at Phase 2 kickoff. No admin, login, API or form code exists in `dist/` (checked by `scripts/check-dist.mjs`).
+
+## 5. Draft content awaiting approval
+
+- **All Polish UI text** is a draft by the build assistant: `src/i18n/DRAFT_PL.md` (regenerate with `node scripts/draft-pl.mjs`). Includes the Polish Open Graph headline "Łączymy Polskę i Filipiny." and the shorter navigation labels.
+- **Privacy Policy** (`privacy.ts`, English only): written fresh because the old site's text was a generic German template. Needs PCCP and legal review.
+- **Timeline**: dates come from PCCP's own posts; Batangas and the parliamentary meeting are labelled "reported" because exact meeting days were not stated.
+- **Membership benefits** (4 lines) are shown as "published by PCCP". They sat under a mislabeled "Goals" heading on the old Membership page; PCCP should confirm they are intended as member benefits.
+- **Six "What PCCP does" cards** on Home are summaries of PCCP's published goals and overview, not new claims.
+- English news text was normalized: dashes and emoji removed per the style rule.
+
+## 6. Launch status
+
+| Gate | Status |
+|---|---|
+| G1 official logo | Closed: `Kopia-2025-logo.jpg` from the old site (red measured at #D61B39). Please confirm it is the current logo and supply a vector file. |
+| G2 contact channel | Closed: info@pccp.ph (mailto CTAs). Phone intentionally hidden (section 9). |
+| Other gates | Domain control for pccp.ph cutover (not yet done), Privacy approval, Polish review. |
+
+**Contrast ratios (computed, WCAG 2.1):** navy on white 14.37; white on navy 14.37; white on deep navy 17.04; white on red #D61B39 5.15; red on white 5.15; slate on white 6.26; slate on warm 5.84; gold #B99A62 on deep navy 6.38 and on navy 5.38 (dark surfaces only; 2.67 on white so never used as text there); gold-ink on white 5.76. Red on navy (2.79) and red on deep navy (3.31) fail for text, so red is never used for text on navy (decoration and large filled buttons only).
+
+**Verification actually run in this build:**
+- `tsc --noEmit` clean; `vite-react-ssg build` passes (63 pages); `npm test`: 21 tests pass (i18n parity, no dashes, unique slugs, membership never invents fees); `scripts/check-dashes.py`: 0 hits; `scripts/check-dist.mjs`: ok (all routes in both locales, one H1, canonical, hreflang with x-default, no raw i18n keys, no admin or API paths).
+- axe-core (WCAG 2.0 and 2.1 A and AA rules) on all 63 routes at 1280 px: 0 violations after one fix (language switcher accessible names).
+- Chromium: no horizontal overflow at 360, 768, 1280, 1440; no console errors on the home and membership pages at 360, 768, 1440; mobile menu opens.
+- JavaScript budget: about 137 KB gzip total entry JS (limit 150 KB).
+
+**Not verified (do these before launch):** real iPhone and Android devices, Safari and Firefox, keyboard-only walkthrough of the dropdowns and lightbox, Lighthouse and measured LCP/CLS, widths 390, 430 and 1920, the old-URL redirects on the live host (emoji-encoded paths especially), PL page review by a native speaker, screen reader pass.
+
+## 7. Analytics
+
+Cloudflare Web Analytics is wired but inactive: set `ANALYTICS.cloudflareBeaconToken` in `site.ts` (token from the Cloudflare dashboard, Web Analytics). Events are emitted as DOM `pccp:event` and carry no personal data. CSP already allows the beacon host.
+
+## 8. Accounts and infrastructure (pointers only)
+
+Cloudflare account that hosts the preview: the one the API credential belongs to (Workers: `pccp-website`; KV namespace: `pccp-website-site`). The credential is injected by the build environment and is not in the repo. GitHub: `altasme/pccp`. The Default build environment was given network access to `pccp.ph` and `www.pccp.ph` to read the old site.
+
+## 9. Known limitations and source conflicts
+
+1. **Root language gate:** `/` is a static page that redirects by saved or browser language. The spec's server-side 302 by Accept-Language needs edge code (Phase 2 or a small Worker); search engines see `/` with canonical `/en/`.
+2. **Workers, not Pages:** per the client instruction. KV preview is a temporary workaround (section 2).
+3. **Register button:** the old site sent "Register" to a Google Form (`CTA.externalApplicationForm`). The spec forbids PII forms in Phase 1, so the Apply page offers an email CTA first; the Google Form link is kept as a secondary external link and needs PCCP's confirmation (or removal).
+4. **Phone withheld:** the old contact page showed +1 646 and +1234567890, which look like template text. Not published until PCCP confirms.
+5. **News published statically** in Phase 1 (12 real posts), with Polish missing so the English fallback and notice show.
+6. **Old About and Contact pages** were builder lorem ipsum, not carried over. Old Privacy and Legal Notice were generic templates, replaced by a draft.
+7. **Partner logo** (PAIH appears on the old site) is not shown until PCCP confirms permission.
+8. **ALTAVENTURES credit** is plain text because no URL was supplied.
+9. **CSP uses `unsafe-inline`** for scripts and styles (prerender embeds hydration data and JSON-LD). Hash-based CSP is a later hardening step.
+10. **Font fallbacks** use approximate metric overrides; CLS not measured.
+11. `npm audit` reports advisories in dev dependencies; not reviewed.
+12. Per-article OG images are generated from the first photo; no alt text is attached to OG images (not applicable).
+
+## 10. Next steps
+
+1. PCCP reviews content (section 5), supplies vision, membership terms, Trade page content, phone (if any), approved Privacy text.
+2. Native Polish review of `DRAFT_PL.md`.
+3. Connect Workers Builds, remove the KV workaround, point pccp.ph (needs DNS control), add the Analytics token.
+4. Run the not-verified checks in section 6 on real devices.
+5. Decide Phase 2 scope (admin, content editing, membership applications) and an authentication provider.

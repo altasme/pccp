@@ -1,0 +1,7 @@
+{
+  // TEMPORARY: KV-backed preview host (see preview-worker/index.js). Replace with wrangler.jsonc once Workers Builds is connected.
+  "name": "pccp-website",
+  "main": "preview-worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [{ "binding": "SITE", "id": "__KV_ID__" }]
+}

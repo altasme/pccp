@@ -84,18 +84,18 @@ export function Header({ flags }: { flags: Flags }) {
         <LLink to="" aria-label={t("brand.homeLabel")} className="flex-none">
           <Logo height={scrolled ? 36 : 42} />
         </LLink>
-        <nav aria-label={t("nav.primary")} className="hidden items-center gap-5 xl:gap-7 lg:flex" ref={bar}>
+        <nav aria-label={t("nav.primary")} className="hidden items-center gap-5 xl:gap-5 xl:flex" ref={bar}>
           {nav.map((item) => (
             <DesktopItem key={item.id} item={item} open={open === item.id} onToggle={() => setOpen(open === item.id ? null : item.id)} onClose={() => setOpen(null)} />
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <div className="hidden lg:block"><LanguageSwitcher /></div>
-          <ButtonLink to="membership/apply" variant="red" arrow={false} className="hidden !min-h-[2.75rem] !px-5 lg:inline-flex" onClick={() => track("membership_apply_click", { channel: "header" })}>
+          <div className="hidden xl:block"><LanguageSwitcher /></div>
+          <ButtonLink to="membership/apply" variant="red" arrow={false} className="hidden !min-h-[2.75rem] !px-5 xl:inline-flex" onClick={() => track("membership_apply_click", { channel: "header" })}>
             {t("btn.becomeMember")}
           </ButtonLink>
           <Dialog.Root open={mobile} onOpenChange={setMobile}>
-            <Dialog.Trigger className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-navy lg:hidden" aria-label={t("nav.openMenu")}>
+            <Dialog.Trigger className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-navy xl:hidden" aria-label={t("nav.openMenu")}>
               <Menu size={22} aria-hidden />
             </Dialog.Trigger>
             <Dialog.Portal>

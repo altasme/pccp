@@ -90,7 +90,7 @@ export function Component() {
             <div className="mt-8"><ButtonLink to="about" variant="outline">{t("intro.cta")}</ButtonLink></div>
           </Reveal>
           <Reveal delay={120} className="relative">
-            <div aria-hidden className="absolute -bottom-5 -left-5 h-3/4 w-3/4 rounded-xl bg-red" />
+            <div aria-hidden className="absolute -right-5 -top-5 h-3/4 w-3/4 rounded-xl bg-red" />
             <figure className="relative">
               <Img k="news/launch-hero" alt={t("intro.imageAlt")} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full rounded-xl object-cover shadow-[0_30px_70px_-30px_rgba(11,29,48,0.6)]" />
               <figcaption className="mt-3 rounded-b-xl bg-white/0 text-sm text-slate lg:pl-1">{t("intro.caption")}</figcaption>

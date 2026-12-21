@@ -23,9 +23,9 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
             hrefLang={l}
             lang={l}
             aria-current={active ? "true" : undefined}
-            aria-label={l === "pl" ? t("lang.pl") : t("lang.en")}
+            aria-label={`${l.toUpperCase()}, ${l === "pl" ? t("lang.pl") : t("lang.en")}`}
             onClick={() => { rememberLocale(l); if (!active) track("language_switch", { to: l }); }}
-            className={`inline-flex min-h-[2.25rem] min-w-[2.5rem] items-center justify-center rounded-md px-2.5 uppercase tracking-wider no-underline transition-colors ${active ? (tone === "dark" ? "bg-white text-navy" : "bg-navy text-white") : base}`}
+            className={`inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center rounded-md px-2.5 uppercase tracking-wider no-underline transition-colors ${active ? (tone === "dark" ? "bg-white text-navy" : "bg-navy text-white") : base}`}
           >
             {l}
           </a>
