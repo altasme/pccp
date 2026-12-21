@@ -10,7 +10,7 @@ Updated 2026-12-21.
 | SEO (canonical, hreflang, OG images, JSON-LD, sitemap, robots, headers, redirects) | Done |
 | Accessibility | axe-core: 0 violations on 63 routes; manual keyboard and screen reader pass not done |
 | Tests | 21 unit tests pass; dist and dash checks pass |
-| Preview deployment | Deployed as a KV-backed Worker (temporary); live smoke test pending |
+| Preview deployment | Deployed as a KV-backed Worker (temporary); live smoke test run, one CSP bug found and fixed |
 | Production cutover | Not started (needs DNS control, content approvals) |
 
 Open risks are listed in `HANDOVER.md` section 9. Nothing here is marked complete without the check named in `HANDOVER.md` section 6.

@@ -76,9 +76,10 @@ Source images: `assets-src/` is gitignored (about 50 MB originals). The optimize
 - `tsc --noEmit` clean; `vite-react-ssg build` passes (63 pages); `npm test`: 21 tests pass (i18n parity, no dashes, unique slugs, membership never invents fees); `scripts/check-dashes.py`: 0 hits; `scripts/check-dist.mjs`: ok (all routes in both locales, one H1, canonical, hreflang with x-default, no raw i18n keys, no admin or API paths).
 - axe-core (WCAG 2.0 and 2.1 A and AA rules) on all 63 routes at 1280 px: 0 violations after one fix (language switcher accessible names).
 - Chromium: no horizontal overflow at 360, 768, 1280, 1440; no console errors on the home and membership pages at 360, 768, 1440; mobile menu opens.
+- Live preview (Chromium against the deployed Worker): `/`, `/en/`, `/pl/`, news and apply pages load with no console errors or failed requests; language switch works; `/` gate lands on `/pl/` for a Polish-language browser profile; 301s for `/blog/`, `/services/` and an emoji-encoded old post URL resolve to the right new pages; unknown paths return 404 with the language-specific 404 page; `robots.txt` Disallow, `X-Robots-Tag: noindex` and the security headers are served. This check found and fixed one bug (the CSP blocked inlined fonts; `font-src` now allows `data:`).
 - JavaScript budget: about 137 KB gzip total entry JS (limit 150 KB).
 
-**Not verified (do these before launch):** real iPhone and Android devices, Safari and Firefox, keyboard-only walkthrough of the dropdowns and lightbox, Lighthouse and measured LCP/CLS, widths 390, 430 and 1920, the old-URL redirects on the live host (emoji-encoded paths especially), PL page review by a native speaker, screen reader pass.
+**Not verified (do these before launch):** real iPhone and Android devices, Safari and Firefox, keyboard-only walkthrough of the dropdowns and lightbox, Lighthouse and measured LCP/CLS, widths 390, 430 and 1920, the remaining old-URL redirects on the live host (only the three above were tried), PL page review by a native speaker, screen reader pass.
 
 ## 7. Analytics
 

@@ -10,8 +10,11 @@ const TYPES = {
 };
 let redirects = null;
 let headerRules = null;
+let loadedAt = 0;
+const RULES_TTL_MS = 30000; // refresh rules so a new upload is picked up without a Worker redeploy
 
 async function loadRules(env) {
+  if (Date.now() - loadedAt > RULES_TTL_MS) { redirects = null; headerRules = null; loadedAt = Date.now(); }
   if (!redirects) {
     redirects = new Map();
     const t = (await env.SITE.get("/_redirects")) || "";
