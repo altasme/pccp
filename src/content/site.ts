@@ -52,3 +52,19 @@ export const DEFAULT_LOCALE: Locale = "en";
  * Files: public/assets/hero/slide-N-{900,1672}.webp, produced from assets-src/hero/slide-N.webp.
  */
 export const HERO_SLIDES: { base: string; position?: string }[] = [1, 2, 3, 4, 6, 7].map((n) => ({ base: `/assets/hero/slide-${n}` }));
+
+/** Membership fee payment by bank transfer. Bank details as published on PCCP's own membership Google Form (supplied
+ *  by the client, 2026-12-21). They are shown only on the payment screen after an application is submitted. */
+export const PAYMENT = {
+  method: "bank_transfer" as const, // an online gateway (card, GCash) needs PCCP's own merchant account; not set up
+  feeCentavos: 3_000_000,
+  currency: "PHP",
+  bank: {
+    accountName: "Polish Chamber of Commerce in the Philippines Inc.",
+    accountNumber: "012948002494",
+    bankName: "BDO",
+    swift: "BNORPHMM",
+    branch: "BGC - One Park Drive",
+    branchAddress: "G/F One Park Drive, 9th Ave. Cor. 11th Drive, Brgy. Fort Bonifacio, Bonifacio Global City, Taguig City",
+  },
+};

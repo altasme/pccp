@@ -244,7 +244,9 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `lede` | Join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations. | Dołącz do rosnącej społeczności profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
 | `why.title` | Why your company should join. | Dlaczego Twoja firma powinna dołączyć. |
 | `why.body` | Membership gives your company a place in PCCP's network: business connections, institutional relationships, and a part in the chamber's activities, all focused on cooperation between Poland and the Philippines. | Członkostwo daje Twojej firmie miejsce w sieci PCCP: kontakty biznesowe, relacje z instytucjami i udział w działaniach izby, skoncentrowanych na współpracy między Polską a Filipinami. |
-| `cat.title` | Membership | Członkostwo |
+| `cat.title` | One fee, three ways to join. | Jedna składka, trzy formy członkostwa. |
+| `cat.eligibilityNote` | Eligibility rules for each type of membership are being confirmed with PCCP. | Zasady przyjęcia dla każdej formy członkostwa są uzgadniane z PCCP. |
+| `cat.lede` | Every membership carries the same fee. Choose the one that describes you when you apply. | Każde członkostwo ma tę samą składkę. Wybierz tę formę, która Cię opisuje, składając wniosek. |
 | `cat.description` | Description | Opis |
 | `cat.eligibility` | Eligibility | Zasady przyjęcia |
 | `cat.benefits` | Benefits | Korzyści |
@@ -254,16 +256,16 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `benefits.title` | What membership gives your company. | Co członkostwo daje Twojej firmie. |
 | `benefits.note` | As published by PCCP. The final terms of membership are being confirmed. | Zgodnie z informacjami PCCP. Ostateczne zasady członkostwa są w trakcie ustalania. |
 | `steps.title` | Joining takes three steps. | Dołączenie to trzy kroki. |
-| `steps.items.0.title` | Choose how to apply | Wybierz sposób zgłoszenia |
-| `steps.items.0.body` | Send an email to PCCP, or use PCCP's online form. | Wyślij e-mail do PCCP lub skorzystaj z formularza online PCCP. |
-| `steps.items.1.title` | Introduce your company | Przedstaw swoją firmę |
-| `steps.items.1.body` | Tell PCCP who you are and what you hope to take part in. | Napisz PCCP, kim jesteś i w czym chcesz uczestniczyć. |
-| `steps.items.2.title` | Hear from the chamber | Otrzymaj odpowiedź izby |
-| `steps.items.2.body` | Applications are handled by the PCCP team directly. | Wnioski rozpatruje bezpośrednio zespół PCCP. |
+| `steps.items.0.title` | Apply online | Złóż wniosek online |
+| `steps.items.0.body` | Choose your membership, introduce yourself, and tell the Chamber why you want to join. | Wybierz członkostwo, przedstaw się i napisz, dlaczego chcesz dołączyć do Izby. |
+| `steps.items.1.title` | Pay the membership fee | Opłać składkę |
+| `steps.items.1.body` | Transfer the fee to the Chamber's bank account with the reference you receive. | Przelej składkę na konto Izby, podając otrzymany numer referencyjny. |
+| `steps.items.2.title` | The Board reviews | Zarząd rozpatruje wniosek |
+| `steps.items.2.body` | The Board of the Chamber reviews your application in accordance with the Statutes, and the PCCP team contacts you. | Zarząd Izby rozpatruje wniosek zgodnie ze Statutem, a zespół PCCP kontaktuje się z Tobą. |
 | `cta.title` | Ready to take part? | Chcesz wziąć udział? |
 | `cta.body` | Write to PCCP and tell the team about your company. | Napisz do PCCP i przedstaw swoją firmę. |
 | `apply.title` | Apply for Membership | Złóż wniosek o członkostwo |
-| `apply.lede` | Apply online in three steps. The Board of the Chamber reviews every application in accordance with the Statutes. | Złóż wniosek online w trzech krokach. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem. |
+| `apply.lede` | Apply online in four short steps, then pay the membership fee by bank transfer. The Board of the Chamber reviews every application in accordance with the Statutes. | Złóż wniosek online w czterech krótkich krokach, a następnie opłać składkę przelewem. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem. |
 | `apply.step1` | Choose a category | Wybierz kategorię |
 | `apply.step1b` | Select the category that fits you. This only prepares your email. | Wybierz odpowiednią kategorię. To tylko przygotuje Twoją wiadomość e-mail. |
 | `apply.step2` | Send an email to PCCP | Wyślij wiadomość do PCCP |
@@ -278,25 +280,48 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `apply.mailBody` | Hello PCCP team,  I would like to apply for corporate membership on behalf of my company.  Name: Company or organization: Country:  | Dzień dobry,  Chcę złożyć wniosek o członkostwo korporacyjne w imieniu mojej firmy.  Imię i nazwisko: Firma lub organizacja: Kraj:  |
 | `form.title` | Apply for membership | Złóż wniosek o członkostwo |
 | `form.intro` | Thank you for your interest in joining the Polish Chamber of Commerce in the Philippines. The Chamber promotes and strengthens economic, trade, and investment ties between Poland and the Philippines. As a member, you become part of a network of entrepreneurs and professionals committed to building long-term business relations. | Dziękujemy za zainteresowanie członkostwem w Polskiej Izbie Handlowej na Filipinach. Izba wspiera i rozwija powiązania gospodarcze, handlowe i inwestycyjne między Polską a Filipinami. Jako członek dołączasz do sieci przedsiębiorców i profesjonalistów, którzy budują długofalowe relacje biznesowe. |
-| `form.confidential` | All information is treated as confidential. After receiving your application, the Board of the Chamber reviews it in accordance with the Statutes. | Wszystkie informacje są traktowane jako poufne. Po otrzymaniu wniosku Zarząd Izby rozpatruje go zgodnie ze Statutem. |
+| `form.confidential` | All information is treated as confidential. The Board of the Chamber reviews every application in accordance with the Statutes. | Wszystkie informacje są traktowane jako poufne. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem. |
+| `form.draftSaved` | Your answers are kept in this browser tab until you submit, so you can come back to them. | Twoje odpowiedzi są przechowywane w tej karcie przeglądarki do czasu wysłania, więc możesz do nich wrócić. |
 | `form.required` | Fields marked with an asterisk are required. | Pola oznaczone gwiazdką są wymagane. |
 | `form.optional` | Optional | Opcjonalnie |
 | `form.stepOf` | Step {{n}} of {{total}} | Krok {{n}} z {{total}} |
-| `form.steps.0` | Membership and company | Członkostwo i firma |
-| `form.steps.1` | Representative and motivation | Przedstawiciel i motywacja |
-| `form.steps.2` | Fees and declaration | Składki i oświadczenie |
+| `form.steps.membership` | Membership | Członkostwo |
+| `form.steps.details` | Your details | Twoje dane |
+| `form.steps.motivation` | Your motivation | Twoja motywacja |
+| `form.steps.review` | Review and submit | Sprawdź i wyślij |
+| `form.steps.payment` | Payment | Płatność |
+| `form.stepLede.membership` | Choose how you will join. Every membership has the same fee. | Wybierz formę członkostwa. Każde członkostwo ma tę samą składkę. |
+| `form.stepLede.details` | Tell us who you are. We use these details to review your application and to contact you. | Powiedz nam, kim jesteś. Używamy tych danych, aby rozpatrzyć wniosek i skontaktować się z Tobą. |
+| `form.stepLede.motivation` | Three short questions from the Chamber. A few sentences for each is enough. | Trzy krótkie pytania od Izby. Wystarczy kilka zdań na każde. |
+| `form.stepLede.review` | Check your answers, confirm the statements below, and send your application. | Sprawdź odpowiedzi, potwierdź poniższe oświadczenia i wyślij wniosek. |
 | `form.fee.label` | Membership fee | Składka członkowska |
-| `form.fee.amount` | PHP 30,000 | 30 000 PHP |
-| `form.fee.note` | There is one type of membership. Payment details are sent after the Board has approved your application. | Istnieje jeden rodzaj członkostwa. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd. |
-| `form.applicant.legend` | You and your company | Ty i Twoja firma |
+| `form.fee.note` | One fee for every type of membership. | Jedna składka dla każdego rodzaju członkostwa. |
+| `form.type.legend` | Type of membership | Rodzaj członkostwa |
+| `form.type.corporate.name` | Corporate Member | Członek korporacyjny |
+| `form.type.corporate.body` | For companies and organizations. | Dla firm i organizacji. |
+| `form.type.individual.name` | Individual Member | Członek indywidualny |
+| `form.type.individual.body` | For entrepreneurs and professionals. | Dla przedsiębiorców i profesjonalistów. |
+| `form.type.institutional.name` | Institutional Partner | Partner instytucjonalny |
+| `form.type.institutional.body` | For chambers, associations, and government bodies. | Dla izb, stowarzyszeń i instytucji rządowych. |
+| `form.group.you` | About you | O Tobie |
+| `form.group.org.corporate` | Your company | Twoja firma |
+| `form.group.org.individual` | Your business | Twoja działalność |
+| `form.group.org.institutional` | Your institution | Twoja instytucja |
 | `form.fields.fullName` | Full name | Imię i nazwisko |
 | `form.fields.email` | Email address | Adres e-mail |
-| `form.fields.organization` | Organization or company name | Nazwa organizacji lub firmy |
 | `form.fields.phone` | Business phone | Telefon służbowy |
+| `form.fields.position` | Position or title | Stanowisko |
+| `form.fields.organization` | Company or organization name | Nazwa firmy lub organizacji |
+| `form.fields.organization_individual` | Company or business name | Nazwa firmy lub działalności |
+| `form.fields.organization_institutional` | Name of the institution | Nazwa instytucji |
 | `form.fields.registrationNumber` | Registration number | Numer rejestrowy |
 | `form.fields.tin` | Tax Identification Number (TIN) | Numer identyfikacji podatkowej (TIN) |
 | `form.fields.industry` | Industry or sector | Branża lub sektor |
+| `form.fields.industry_individual` | Industry or profession | Branża lub zawód |
+| `form.fields.industry_institutional` | Field of activity | Obszar działalności |
 | `form.fields.address` | Business address | Adres firmy |
+| `form.fields.address_individual` | Address | Adres |
+| `form.fields.address_institutional` | Address of the institution | Adres instytucji |
 | `form.fields.website` | Website | Strona internetowa |
 | `form.fields.repName` | Full name | Imię i nazwisko |
 | `form.fields.repPosition` | Position | Stanowisko |
@@ -309,26 +334,27 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.fields.declaration` | I declare that all information provided in this form is true and complete. | Oświadczam, że wszystkie informacje podane w formularzu są prawdziwe i kompletne. |
 | `form.fields.privacyConsent` | I agree that PCCP processes the information in this form to review my application, as described in the | Wyrażam zgodę na przetwarzanie przez PCCP informacji z tego formularza w celu rozpatrzenia mojego wniosku, zgodnie z |
 | `form.hints.registrationNumber` | For example, your SEC registration number. | Na przykład numer rejestracji SEC. |
+| `form.hints.registrationNumber_individual` | For example, your DTI business name registration, if you have one. | Na przykład numer rejestracji działalności w DTI, jeśli go masz. |
 | `form.hints.expectations` | For example networking, access to market information, or support in entering the market. | Na przykład nawiązywania kontaktów, dostępu do informacji rynkowych lub wsparcia w wejściu na rynek. |
 | `form.hints.contribution` | For example expertise, your network, or organizing events. | Na przykład wiedzą ekspercką, swoją siecią kontaktów lub organizacją wydarzeń. |
-| `form.rep.legend` | Company representative | Przedstawiciel firmy |
-| `form.rep.hint` | The main contact person. Complete this only if you are applying on behalf of a company or organization. | Główna osoba kontaktowa. Wypełnij tylko, jeśli składasz wniosek w imieniu firmy lub organizacji. |
-| `form.why.legend` | Why you are applying | Dlaczego składasz wniosek |
-| `form.fees.legend` | Membership fees | Składki członkowskie |
-| `form.fees.body` | The membership fee is PHP 30,000. Payment details will be provided after the Board has approved your application. | Składka członkowska wynosi 30 000 PHP. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd. |
-| `form.declare.legend` | Declaration and consent | Oświadczenie i zgoda |
+| `form.rep.legend` | Main contact person | Główna osoba kontaktowa |
+| `form.rep.hint` | Only if someone other than you will be the Chamber's main contact. | Tylko jeśli główną osobą kontaktową dla Izby będzie ktoś inny niż Ty. |
+| `form.chars` | {{n}} of {{max}} characters | {{n}} z {{max}} znaków |
+| `form.review.edit` | Edit | Edytuj |
+| `form.review.empty` | Not provided | Nie podano |
+| `form.review.confirm` | Confirmations | Potwierdzenia |
 | `form.privacyLink` | Privacy Policy | Polityką prywatności |
-| `form.summary` | You are applying for membership on behalf of {{org}} | Składasz wniosek o członkostwo w imieniu: {{org}} |
-| `form.summaryEdit` | Change | Zmień |
 | `form.next` | Continue | Dalej |
 | `form.back` | Back | Wstecz |
-| `form.submit` | Submit application | Wyślij wniosek |
+| `form.submit` | Submit and continue to payment | Wyślij i przejdź do płatności |
 | `form.sending` | Sending your application | Wysyłanie wniosku |
 | `form.errors.required` | Please fill this in. | Uzupełnij to pole. |
 | `form.errors.requiredCheck` | Please confirm this to continue. | Potwierdź, aby kontynuować. |
+| `form.errors.requiredType` | Please choose a type of membership. | Wybierz rodzaj członkostwa. |
 | `form.errors.email` | Enter an email address like name@company.com. | Wpisz adres e-mail, np. imie@firma.com. |
 | `form.errors.phone` | Enter a phone number using digits, spaces and an optional +. | Wpisz numer telefonu, używając cyfr, spacji i opcjonalnie znaku +. |
 | `form.errors.url` | Enter a website address like company.com. | Wpisz adres strony, np. firma.com. |
+| `form.errors.date` | Enter the date of the transfer. | Podaj datę przelewu. |
 | `form.errors.tooLong` | This is too long. Please shorten it. | Ten tekst jest za długi. Skróć go. |
 | `form.errors.summary_one` | Please correct 1 field below. | Popraw 1 pole poniżej. |
 | `form.errors.summary_few` | Please correct {{count}} fields below. | Popraw {{count}} pola poniżej. |
@@ -337,11 +363,43 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.errors.rateLimited` | We received several applications from your connection in the last hour. Please try again later, or email your application to PCCP. | W ciągu ostatniej godziny otrzymaliśmy kilka wniosków z Twojego połączenia. Spróbuj ponownie później lub wyślij wniosek e-mailem do PCCP. |
 | `form.errors.unavailable` | Your application could not be sent right now. Your answers are still here: please try again in a few minutes, or email your application to PCCP. | Nie udało się teraz wysłać wniosku. Twoje odpowiedzi są zachowane: spróbuj ponownie za kilka minut lub wyślij wniosek e-mailem do PCCP. |
 | `form.errors.network` | We could not reach the server. Check your connection and try again. Your answers are still here. | Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane. |
-| `form.errors.validation` | Some answers need attention. Please check the steps again. | Niektóre odpowiedzi wymagają poprawy. Sprawdź ponownie kolejne kroki. |
-| `form.success.title` | Thank you. Your application has been sent. | Dziękujemy. Twój wniosek został wysłany. |
-| `form.success.body` | The Board of the Chamber will review it in accordance with the Statutes, and the PCCP team will contact you by email. | Zarząd Izby rozpatrzy go zgodnie ze Statutem, a zespół PCCP skontaktuje się z Tobą e-mailem. |
-| `form.success.ref` | Your reference | Numer referencyjny |
-| `form.success.back` | Back to membership | Wróć do członkostwa |
+| `form.errors.forbidden` | This payment report could not be matched to your application. Please email PCCP with your reference. | Nie udało się powiązać zgłoszenia płatności z Twoim wnioskiem. Napisz do PCCP, podając numer referencyjny. |
+| `form.pay.received` | Application received | Wniosek otrzymany |
+| `form.pay.title` | Complete your membership payment. | Opłać składkę członkowską. |
+| `form.pay.lede` | Pay the membership fee by bank transfer to the Chamber's account below. Write your reference in the transfer details so PCCP can match the payment to your application. | Opłać składkę przelewem na poniższe konto Izby. Wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem. |
+| `form.pay.reference` | Your reference | Twój numer referencyjny |
+| `form.pay.referenceHint` | Use this as the transfer reference or message. | Użyj go jako tytułu przelewu. |
+| `form.pay.amount` | Amount | Kwota |
+| `form.pay.method` | Bank transfer | Przelew bankowy |
+| `form.pay.accountName` | Account name | Nazwa rachunku |
+| `form.pay.accountNumber` | Account number | Numer rachunku |
+| `form.pay.bankName` | Bank | Bank |
+| `form.pay.swift` | SWIFT code | Kod SWIFT |
+| `form.pay.branch` | Branch | Oddział |
+| `form.pay.international` | Paying from outside the Philippines? Use the SWIFT code, and make sure PCCP receives the full amount in Philippine pesos. | Płacisz spoza Filipin? Użyj kodu SWIFT i upewnij się, że PCCP otrzyma pełną kwotę w pesos filipińskich. |
+| `form.pay.copy` | Copy | Kopiuj |
+| `form.pay.copied` | Copied | Skopiowano |
+| `form.pay.copyLabel` | Copy {{what}} | Kopiuj: {{what}} |
+| `form.pay.print` | Print or save these details | Wydrukuj lub zapisz dane |
+| `form.pay.emailed` | Keep this page or your reference: PCCP will also contact you at {{email}}. | Zachowaj tę stronę lub numer referencyjny: PCCP skontaktuje się z Tobą także pod adresem {{email}}. |
+| `form.pay.report.title` | Already paid? Tell us. | Już zapłacono? Daj nam znać. |
+| `form.pay.report.lede` | Once you have made the transfer, send us its details. It helps PCCP match your payment quickly. | Po wykonaniu przelewu prześlij nam jego dane. Dzięki temu PCCP szybko powiąże płatność z wnioskiem. |
+| `form.pay.report.submit` | Send payment details | Wyślij dane płatności |
+| `form.pay.report.sending` | Sending | Wysyłanie |
+| `form.pay.report.done` | Thank you. Your payment details are recorded against {{ref}}. | Dziękujemy. Dane płatności zostały zapisane dla wniosku {{ref}}. |
+| `form.pay.fields.paidOn` | Date of transfer | Data przelewu |
+| `form.pay.fields.bankReference` | Bank transaction reference | Numer transakcji w banku |
+| `form.pay.fields.payerName` | Name on the paying account | Nazwa rachunku, z którego wysłano przelew |
+| `form.pay.hints.bankReference` | The confirmation or transaction number from your bank. | Numer potwierdzenia lub transakcji z Twojego banku. |
+| `form.pay.hints.payerName` | Only if it differs from the name on your application. | Tylko jeśli różni się od nazwy we wniosku. |
+| `form.pay.later` | Not ready to pay now? Keep your reference and the account details; you can make the transfer later. | Nie możesz zapłacić teraz? Zachowaj numer referencyjny i dane konta; przelew możesz wykonać później. |
+| `form.after.0` | You transfer the membership fee with your reference. | Przelewasz składkę członkowską, podając numer referencyjny. |
+| `form.after.1` | The Board of the Chamber reviews your application in accordance with the Statutes. | Zarząd Izby rozpatruje Twój wniosek zgodnie ze Statutem. |
+| `form.after.2` | The PCCP team contacts you by email. | Zespół PCCP kontaktuje się z Tobą e-mailem. |
+| `form.after.title` | What happens next | Co dalej |
+| `form.backToMembership` | Back to membership | Wróć do członkostwa |
+| `form.nojs.sent` | Thank you. Your application has been sent. | Dziękujemy. Twój wniosek został wysłany. |
+| `form.nojs.pay` | To complete it, transfer the membership fee to the account below and use your full name as the reference. | Aby go dokończyć, przelej składkę członkowską na poniższe konto, podając w tytule swoje imię i nazwisko. |
 | `form.alt.title` | Prefer email? | Wolisz e-mail? |
 | `form.alt.body` | You can also send your application to PCCP by email. | Możesz też wysłać wniosek do PCCP e-mailem. |
 

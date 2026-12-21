@@ -6,7 +6,9 @@
     "body": "Membership gives your company a place in PCCP's network: business connections, institutional relationships, and a part in the chamber's activities, all focused on cooperation between Poland and the Philippines."
   },
   "cat": {
-    "title": "Membership",
+    "title": "One fee, three ways to join.",
+    "eligibilityNote": "Eligibility rules for each type of membership are being confirmed with PCCP.",
+    "lede": "Every membership carries the same fee. Choose the one that describes you when you apply.",
     "description": "Description",
     "eligibility": "Eligibility",
     "benefits": "Benefits",
@@ -22,16 +24,16 @@
     "title": "Joining takes three steps.",
     "items": {
       "0": {
-        "title": "Choose how to apply",
-        "body": "Send an email to PCCP, or use PCCP's online form."
+        "title": "Apply online",
+        "body": "Choose your membership, introduce yourself, and tell the Chamber why you want to join."
       },
       "1": {
-        "title": "Introduce your company",
-        "body": "Tell PCCP who you are and what you hope to take part in."
+        "title": "Pay the membership fee",
+        "body": "Transfer the fee to the Chamber's bank account with the reference you receive."
       },
       "2": {
-        "title": "Hear from the chamber",
-        "body": "Applications are handled by the PCCP team directly."
+        "title": "The Board reviews",
+        "body": "The Board of the Chamber reviews your application in accordance with the Statutes, and the PCCP team contacts you."
       }
     }
   },
@@ -41,7 +43,7 @@
   },
   "apply": {
     "title": "Apply for Membership",
-    "lede": "Apply online in three steps. The Board of the Chamber reviews every application in accordance with the Statutes.",
+    "lede": "Apply online in four short steps, then pay the membership fee by bank transfer. The Board of the Chamber reviews every application in accordance with the Statutes.",
     "step1": "Choose a category",
     "step1b": "Select the category that fits you. This only prepares your email.",
     "step2": "Send an email to PCCP",
@@ -58,32 +60,67 @@
   "form": {
     "title": "Apply for membership",
     "intro": "Thank you for your interest in joining the Polish Chamber of Commerce in the Philippines. The Chamber promotes and strengthens economic, trade, and investment ties between Poland and the Philippines. As a member, you become part of a network of entrepreneurs and professionals committed to building long-term business relations.",
-    "confidential": "All information is treated as confidential. After receiving your application, the Board of the Chamber reviews it in accordance with the Statutes.",
+    "confidential": "All information is treated as confidential. The Board of the Chamber reviews every application in accordance with the Statutes.",
+    "draftSaved": "Your answers are kept in this browser tab until you submit, so you can come back to them.",
     "required": "Fields marked with an asterisk are required.",
     "optional": "Optional",
     "stepOf": "Step {{n}} of {{total}}",
     "steps": {
-      "0": "Membership and company",
-      "1": "Representative and motivation",
-      "2": "Fees and declaration"
+      "membership": "Membership",
+      "details": "Your details",
+      "motivation": "Your motivation",
+      "review": "Review and submit",
+      "payment": "Payment"
+    },
+    "stepLede": {
+      "membership": "Choose how you will join. Every membership has the same fee.",
+      "details": "Tell us who you are. We use these details to review your application and to contact you.",
+      "motivation": "Three short questions from the Chamber. A few sentences for each is enough.",
+      "review": "Check your answers, confirm the statements below, and send your application."
     },
     "fee": {
       "label": "Membership fee",
-      "amount": "PHP 30,000",
-      "note": "There is one type of membership. Payment details are sent after the Board has approved your application."
+      "note": "One fee for every type of membership."
     },
-    "applicant": {
-      "legend": "You and your company"
+    "type": {
+      "legend": "Type of membership",
+      "corporate": {
+        "name": "Corporate Member",
+        "body": "For companies and organizations."
+      },
+      "individual": {
+        "name": "Individual Member",
+        "body": "For entrepreneurs and professionals."
+      },
+      "institutional": {
+        "name": "Institutional Partner",
+        "body": "For chambers, associations, and government bodies."
+      }
+    },
+    "group": {
+      "you": "About you",
+      "org": {
+        "corporate": "Your company",
+        "individual": "Your business",
+        "institutional": "Your institution"
+      }
     },
     "fields": {
       "fullName": "Full name",
       "email": "Email address",
-      "organization": "Organization or company name",
       "phone": "Business phone",
+      "position": "Position or title",
+      "organization": "Company or organization name",
+      "organization_individual": "Company or business name",
+      "organization_institutional": "Name of the institution",
       "registrationNumber": "Registration number",
       "tin": "Tax Identification Number (TIN)",
       "industry": "Industry or sector",
+      "industry_individual": "Industry or profession",
+      "industry_institutional": "Field of activity",
       "address": "Business address",
+      "address_individual": "Address",
+      "address_institutional": "Address of the institution",
       "website": "Website",
       "repName": "Full name",
       "repPosition": "Position",
@@ -98,36 +135,33 @@
     },
     "hints": {
       "registrationNumber": "For example, your SEC registration number.",
+      "registrationNumber_individual": "For example, your DTI business name registration, if you have one.",
       "expectations": "For example networking, access to market information, or support in entering the market.",
       "contribution": "For example expertise, your network, or organizing events."
     },
     "rep": {
-      "legend": "Company representative",
-      "hint": "The main contact person. Complete this only if you are applying on behalf of a company or organization."
+      "legend": "Main contact person",
+      "hint": "Only if someone other than you will be the Chamber's main contact."
     },
-    "why": {
-      "legend": "Why you are applying"
-    },
-    "fees": {
-      "legend": "Membership fees",
-      "body": "The membership fee is PHP 30,000. Payment details will be provided after the Board has approved your application."
-    },
-    "declare": {
-      "legend": "Declaration and consent"
+    "chars": "{{n}} of {{max}} characters",
+    "review": {
+      "edit": "Edit",
+      "empty": "Not provided",
+      "confirm": "Confirmations"
     },
     "privacyLink": "Privacy Policy",
-    "summary": "You are applying for membership on behalf of {{org}}",
-    "summaryEdit": "Change",
     "next": "Continue",
     "back": "Back",
-    "submit": "Submit application",
+    "submit": "Submit and continue to payment",
     "sending": "Sending your application",
     "errors": {
       "required": "Please fill this in.",
       "requiredCheck": "Please confirm this to continue.",
+      "requiredType": "Please choose a type of membership.",
       "email": "Enter an email address like name@company.com.",
       "phone": "Enter a phone number using digits, spaces and an optional +.",
       "url": "Enter a website address like company.com.",
+      "date": "Enter the date of the transfer.",
       "tooLong": "This is too long. Please shorten it.",
       "summary_one": "Please correct 1 field below.",
       "summary_few": "Please correct {{count}} fields below.",
@@ -136,13 +170,55 @@
       "rateLimited": "We received several applications from your connection in the last hour. Please try again later, or email your application to PCCP.",
       "unavailable": "Your application could not be sent right now. Your answers are still here: please try again in a few minutes, or email your application to PCCP.",
       "network": "We could not reach the server. Check your connection and try again. Your answers are still here.",
-      "validation": "Some answers need attention. Please check the steps again."
+      "forbidden": "This payment report could not be matched to your application. Please email PCCP with your reference."
     },
-    "success": {
-      "title": "Thank you. Your application has been sent.",
-      "body": "The Board of the Chamber will review it in accordance with the Statutes, and the PCCP team will contact you by email.",
-      "ref": "Your reference",
-      "back": "Back to membership"
+    "pay": {
+      "received": "Application received",
+      "title": "Complete your membership payment.",
+      "lede": "Pay the membership fee by bank transfer to the Chamber's account below. Write your reference in the transfer details so PCCP can match the payment to your application.",
+      "reference": "Your reference",
+      "referenceHint": "Use this as the transfer reference or message.",
+      "amount": "Amount",
+      "method": "Bank transfer",
+      "accountName": "Account name",
+      "accountNumber": "Account number",
+      "bankName": "Bank",
+      "swift": "SWIFT code",
+      "branch": "Branch",
+      "international": "Paying from outside the Philippines? Use the SWIFT code, and make sure PCCP receives the full amount in Philippine pesos.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyLabel": "Copy {{what}}",
+      "print": "Print or save these details",
+      "emailed": "Keep this page or your reference: PCCP will also contact you at {{email}}.",
+      "report": {
+        "title": "Already paid? Tell us.",
+        "lede": "Once you have made the transfer, send us its details. It helps PCCP match your payment quickly.",
+        "submit": "Send payment details",
+        "sending": "Sending",
+        "done": "Thank you. Your payment details are recorded against {{ref}}."
+      },
+      "fields": {
+        "paidOn": "Date of transfer",
+        "bankReference": "Bank transaction reference",
+        "payerName": "Name on the paying account"
+      },
+      "hints": {
+        "bankReference": "The confirmation or transaction number from your bank.",
+        "payerName": "Only if it differs from the name on your application."
+      },
+      "later": "Not ready to pay now? Keep your reference and the account details; you can make the transfer later."
+    },
+    "after": {
+      "title": "What happens next",
+      "0": "You transfer the membership fee with your reference.",
+      "1": "The Board of the Chamber reviews your application in accordance with the Statutes.",
+      "2": "The PCCP team contacts you by email."
+    },
+    "backToMembership": "Back to membership",
+    "nojs": {
+      "sent": "Thank you. Your application has been sent.",
+      "pay": "To complete it, transfer the membership fee to the account below and use your full name as the reference."
     },
     "alt": {
       "title": "Prefer email?",

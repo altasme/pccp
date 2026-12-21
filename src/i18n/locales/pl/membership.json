@@ -6,7 +6,9 @@
     "body": "Członkostwo daje Twojej firmie miejsce w sieci PCCP: kontakty biznesowe, relacje z instytucjami i udział w działaniach izby, skoncentrowanych na współpracy między Polską a Filipinami."
   },
   "cat": {
-    "title": "Członkostwo",
+    "title": "Jedna składka, trzy formy członkostwa.",
+    "eligibilityNote": "Zasady przyjęcia dla każdej formy członkostwa są uzgadniane z PCCP.",
+    "lede": "Każde członkostwo ma tę samą składkę. Wybierz tę formę, która Cię opisuje, składając wniosek.",
     "description": "Opis",
     "eligibility": "Zasady przyjęcia",
     "benefits": "Korzyści",
@@ -22,16 +24,16 @@
     "title": "Dołączenie to trzy kroki.",
     "items": {
       "0": {
-        "title": "Wybierz sposób zgłoszenia",
-        "body": "Wyślij e-mail do PCCP lub skorzystaj z formularza online PCCP."
+        "title": "Złóż wniosek online",
+        "body": "Wybierz członkostwo, przedstaw się i napisz, dlaczego chcesz dołączyć do Izby."
       },
       "1": {
-        "title": "Przedstaw swoją firmę",
-        "body": "Napisz PCCP, kim jesteś i w czym chcesz uczestniczyć."
+        "title": "Opłać składkę",
+        "body": "Przelej składkę na konto Izby, podając otrzymany numer referencyjny."
       },
       "2": {
-        "title": "Otrzymaj odpowiedź izby",
-        "body": "Wnioski rozpatruje bezpośrednio zespół PCCP."
+        "title": "Zarząd rozpatruje wniosek",
+        "body": "Zarząd Izby rozpatruje wniosek zgodnie ze Statutem, a zespół PCCP kontaktuje się z Tobą."
       }
     }
   },
@@ -41,7 +43,7 @@
   },
   "apply": {
     "title": "Złóż wniosek o członkostwo",
-    "lede": "Złóż wniosek online w trzech krokach. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem.",
+    "lede": "Złóż wniosek online w czterech krótkich krokach, a następnie opłać składkę przelewem. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem.",
     "step1": "Wybierz kategorię",
     "step1b": "Wybierz odpowiednią kategorię. To tylko przygotuje Twoją wiadomość e-mail.",
     "step2": "Wyślij wiadomość do PCCP",
@@ -58,32 +60,67 @@
   "form": {
     "title": "Złóż wniosek o członkostwo",
     "intro": "Dziękujemy za zainteresowanie członkostwem w Polskiej Izbie Handlowej na Filipinach. Izba wspiera i rozwija powiązania gospodarcze, handlowe i inwestycyjne między Polską a Filipinami. Jako członek dołączasz do sieci przedsiębiorców i profesjonalistów, którzy budują długofalowe relacje biznesowe.",
-    "confidential": "Wszystkie informacje są traktowane jako poufne. Po otrzymaniu wniosku Zarząd Izby rozpatruje go zgodnie ze Statutem.",
+    "confidential": "Wszystkie informacje są traktowane jako poufne. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem.",
+    "draftSaved": "Twoje odpowiedzi są przechowywane w tej karcie przeglądarki do czasu wysłania, więc możesz do nich wrócić.",
     "required": "Pola oznaczone gwiazdką są wymagane.",
     "optional": "Opcjonalnie",
     "stepOf": "Krok {{n}} z {{total}}",
     "steps": {
-      "0": "Członkostwo i firma",
-      "1": "Przedstawiciel i motywacja",
-      "2": "Składki i oświadczenie"
+      "membership": "Członkostwo",
+      "details": "Twoje dane",
+      "motivation": "Twoja motywacja",
+      "review": "Sprawdź i wyślij",
+      "payment": "Płatność"
+    },
+    "stepLede": {
+      "membership": "Wybierz formę członkostwa. Każde członkostwo ma tę samą składkę.",
+      "details": "Powiedz nam, kim jesteś. Używamy tych danych, aby rozpatrzyć wniosek i skontaktować się z Tobą.",
+      "motivation": "Trzy krótkie pytania od Izby. Wystarczy kilka zdań na każde.",
+      "review": "Sprawdź odpowiedzi, potwierdź poniższe oświadczenia i wyślij wniosek."
     },
     "fee": {
       "label": "Składka członkowska",
-      "amount": "30 000 PHP",
-      "note": "Istnieje jeden rodzaj członkostwa. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd."
+      "note": "Jedna składka dla każdego rodzaju członkostwa."
     },
-    "applicant": {
-      "legend": "Ty i Twoja firma"
+    "type": {
+      "legend": "Rodzaj członkostwa",
+      "corporate": {
+        "name": "Członek korporacyjny",
+        "body": "Dla firm i organizacji."
+      },
+      "individual": {
+        "name": "Członek indywidualny",
+        "body": "Dla przedsiębiorców i profesjonalistów."
+      },
+      "institutional": {
+        "name": "Partner instytucjonalny",
+        "body": "Dla izb, stowarzyszeń i instytucji rządowych."
+      }
+    },
+    "group": {
+      "you": "O Tobie",
+      "org": {
+        "corporate": "Twoja firma",
+        "individual": "Twoja działalność",
+        "institutional": "Twoja instytucja"
+      }
     },
     "fields": {
       "fullName": "Imię i nazwisko",
       "email": "Adres e-mail",
-      "organization": "Nazwa organizacji lub firmy",
       "phone": "Telefon służbowy",
+      "position": "Stanowisko",
+      "organization": "Nazwa firmy lub organizacji",
+      "organization_individual": "Nazwa firmy lub działalności",
+      "organization_institutional": "Nazwa instytucji",
       "registrationNumber": "Numer rejestrowy",
       "tin": "Numer identyfikacji podatkowej (TIN)",
       "industry": "Branża lub sektor",
+      "industry_individual": "Branża lub zawód",
+      "industry_institutional": "Obszar działalności",
       "address": "Adres firmy",
+      "address_individual": "Adres",
+      "address_institutional": "Adres instytucji",
       "website": "Strona internetowa",
       "repName": "Imię i nazwisko",
       "repPosition": "Stanowisko",
@@ -98,36 +135,33 @@
     },
     "hints": {
       "registrationNumber": "Na przykład numer rejestracji SEC.",
+      "registrationNumber_individual": "Na przykład numer rejestracji działalności w DTI, jeśli go masz.",
       "expectations": "Na przykład nawiązywania kontaktów, dostępu do informacji rynkowych lub wsparcia w wejściu na rynek.",
       "contribution": "Na przykład wiedzą ekspercką, swoją siecią kontaktów lub organizacją wydarzeń."
     },
     "rep": {
-      "legend": "Przedstawiciel firmy",
-      "hint": "Główna osoba kontaktowa. Wypełnij tylko, jeśli składasz wniosek w imieniu firmy lub organizacji."
+      "legend": "Główna osoba kontaktowa",
+      "hint": "Tylko jeśli główną osobą kontaktową dla Izby będzie ktoś inny niż Ty."
     },
-    "why": {
-      "legend": "Dlaczego składasz wniosek"
-    },
-    "fees": {
-      "legend": "Składki członkowskie",
-      "body": "Składka członkowska wynosi 30 000 PHP. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd."
-    },
-    "declare": {
-      "legend": "Oświadczenie i zgoda"
+    "chars": "{{n}} z {{max}} znaków",
+    "review": {
+      "edit": "Edytuj",
+      "empty": "Nie podano",
+      "confirm": "Potwierdzenia"
     },
     "privacyLink": "Polityką prywatności",
-    "summary": "Składasz wniosek o członkostwo w imieniu: {{org}}",
-    "summaryEdit": "Zmień",
     "next": "Dalej",
     "back": "Wstecz",
-    "submit": "Wyślij wniosek",
+    "submit": "Wyślij i przejdź do płatności",
     "sending": "Wysyłanie wniosku",
     "errors": {
       "required": "Uzupełnij to pole.",
       "requiredCheck": "Potwierdź, aby kontynuować.",
+      "requiredType": "Wybierz rodzaj członkostwa.",
       "email": "Wpisz adres e-mail, np. imie@firma.com.",
       "phone": "Wpisz numer telefonu, używając cyfr, spacji i opcjonalnie znaku +.",
       "url": "Wpisz adres strony, np. firma.com.",
+      "date": "Podaj datę przelewu.",
       "tooLong": "Ten tekst jest za długi. Skróć go.",
       "summary_one": "Popraw 1 pole poniżej.",
       "summary_few": "Popraw {{count}} pola poniżej.",
@@ -136,13 +170,55 @@
       "rateLimited": "W ciągu ostatniej godziny otrzymaliśmy kilka wniosków z Twojego połączenia. Spróbuj ponownie później lub wyślij wniosek e-mailem do PCCP.",
       "unavailable": "Nie udało się teraz wysłać wniosku. Twoje odpowiedzi są zachowane: spróbuj ponownie za kilka minut lub wyślij wniosek e-mailem do PCCP.",
       "network": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane.",
-      "validation": "Niektóre odpowiedzi wymagają poprawy. Sprawdź ponownie kolejne kroki."
+      "forbidden": "Nie udało się powiązać zgłoszenia płatności z Twoim wnioskiem. Napisz do PCCP, podając numer referencyjny."
     },
-    "success": {
-      "title": "Dziękujemy. Twój wniosek został wysłany.",
-      "body": "Zarząd Izby rozpatrzy go zgodnie ze Statutem, a zespół PCCP skontaktuje się z Tobą e-mailem.",
-      "ref": "Numer referencyjny",
-      "back": "Wróć do członkostwa"
+    "pay": {
+      "received": "Wniosek otrzymany",
+      "title": "Opłać składkę członkowską.",
+      "lede": "Opłać składkę przelewem na poniższe konto Izby. Wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem.",
+      "reference": "Twój numer referencyjny",
+      "referenceHint": "Użyj go jako tytułu przelewu.",
+      "amount": "Kwota",
+      "method": "Przelew bankowy",
+      "accountName": "Nazwa rachunku",
+      "accountNumber": "Numer rachunku",
+      "bankName": "Bank",
+      "swift": "Kod SWIFT",
+      "branch": "Oddział",
+      "international": "Płacisz spoza Filipin? Użyj kodu SWIFT i upewnij się, że PCCP otrzyma pełną kwotę w pesos filipińskich.",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano",
+      "copyLabel": "Kopiuj: {{what}}",
+      "print": "Wydrukuj lub zapisz dane",
+      "emailed": "Zachowaj tę stronę lub numer referencyjny: PCCP skontaktuje się z Tobą także pod adresem {{email}}.",
+      "report": {
+        "title": "Już zapłacono? Daj nam znać.",
+        "lede": "Po wykonaniu przelewu prześlij nam jego dane. Dzięki temu PCCP szybko powiąże płatność z wnioskiem.",
+        "submit": "Wyślij dane płatności",
+        "sending": "Wysyłanie",
+        "done": "Dziękujemy. Dane płatności zostały zapisane dla wniosku {{ref}}."
+      },
+      "fields": {
+        "paidOn": "Data przelewu",
+        "bankReference": "Numer transakcji w banku",
+        "payerName": "Nazwa rachunku, z którego wysłano przelew"
+      },
+      "hints": {
+        "bankReference": "Numer potwierdzenia lub transakcji z Twojego banku.",
+        "payerName": "Tylko jeśli różni się od nazwy we wniosku."
+      },
+      "later": "Nie możesz zapłacić teraz? Zachowaj numer referencyjny i dane konta; przelew możesz wykonać później."
+    },
+    "after": {
+      "title": "Co dalej",
+      "0": "Przelewasz składkę członkowską, podając numer referencyjny.",
+      "1": "Zarząd Izby rozpatruje Twój wniosek zgodnie ze Statutem.",
+      "2": "Zespół PCCP kontaktuje się z Tobą e-mailem."
+    },
+    "backToMembership": "Wróć do członkostwa",
+    "nojs": {
+      "sent": "Dziękujemy. Twój wniosek został wysłany.",
+      "pay": "Aby go dokończyć, przelej składkę członkowską na poniższe konto, podając w tytule swoje imię i nazwisko."
     },
     "alt": {
       "title": "Wolisz e-mail?",

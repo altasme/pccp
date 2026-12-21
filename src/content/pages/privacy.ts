@@ -5,7 +5,7 @@ import type { Localized } from "../types";
 // The legacy site's privacy page was a generic template that described shops, payments, Matomo and Facebook plugins
 // this website does not use, so it was not carried over.
 export type PolicySection = { id: string; heading: string; paragraphs: string[]; list?: string[] };
-export const PRIVACY_VERSION = "draft-2";
+export const PRIVACY_VERSION = "draft-3";
 export const PRIVACY: Localized<PolicySection[]> = {
   pl: null,
   en: [
@@ -20,7 +20,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
       id: "collect", heading: "What this website collects",
       paragraphs: [
         "This website does not ask you to create an account. It has one form: the membership application form.",
-        "If you apply for membership through that form, PCCP collects what you enter: your name, email address and phone number; your organization's name, registration number, Tax Identification Number, industry, business address and website; optionally the name, position, email address and phone number of your company representative; your answers about your connection to Polish and Philippine business, your expectations and your contribution; and your confirmations. PCCP also stores the date of the application, the language of the form, your browser type, and a one-way hash of your IP address that changes daily and is used only to limit repeated submissions. Your IP address itself is not stored.",
+        "If you apply for membership through that form, PCCP collects what you enter: the type of membership; your name, position, email address and phone number; your organization's name, registration number, Tax Identification Number, industry, business address and website; optionally the name, position, email address and phone number of your company representative; your answers about your connection to Polish and Philippine business, your expectations and your contribution; and your confirmations. If you report your membership fee transfer on the payment screen, PCCP also stores the date of the transfer, the bank's transaction reference and, if you give it, the name on the paying account. PCCP also stores the date of the application, the language of the form, your browser type, and a one-way hash of your IP address that changes daily and is used only to limit repeated submissions. Your IP address itself is not stored.",
         "If you email PCCP, PCCP receives your email address and whatever you choose to write.",
         "Like any web service, the hosting provider processes technical data needed to deliver pages, such as IP address, browser type, and the time of the request.",
       ],
@@ -56,6 +56,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
       id: "cookies", heading: "Cookies and similar storage",
       paragraphs: [
         "This website sets one functional item to remember your language choice (a first-party cookie and local storage entry named pccp-locale). It is not used for tracking and is not shared.",
+        "While you fill in the membership application form, your answers are kept in your browser's session storage for that tab only, so they are not lost if the page reloads. They are removed when you submit, and when you close the tab. After you submit, your application reference and payment details stay in that tab's session storage so the payment screen remains available until you close it.",
         "Website analytics, where enabled, use Cloudflare Web Analytics, which is cookieless and does not track individuals across sites.",
         "Links to LinkedIn and Instagram lead to services with their own privacy policies.",
       ],
@@ -66,7 +67,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
     },
     {
       id: "version", heading: "Version and effective date",
-      paragraphs: ["Version: draft 2. Effective date: not yet approved."],
+      paragraphs: ["Version: draft 3. Effective date: not yet approved."],
     },
   ],
 };

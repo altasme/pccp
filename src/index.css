@@ -191,3 +191,10 @@ time, .tnum { font-variant-numeric: tabular-nums; }
 .slide-bar.is-running { animation: slide-bar var(--slide-ms) linear both; }
 @keyframes slide-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .slide { transition: none; transform: none; } }
+
+/* Printing the membership payment screen prints only the payment details. */
+@media print {
+  body:has(#payment) * { visibility: hidden; }
+  body:has(#payment) #payment, body:has(#payment) #payment * { visibility: visible; }
+  body:has(#payment) #payment { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}

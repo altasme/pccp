@@ -20,3 +20,9 @@ export const yearOf = (iso: string) => iso.slice(0, 4);
 export function compareText(a: string, b: string, locale: Locale): number {
   return new Intl.Collator(intlLocale(locale)).compare(a, b);
 }
+
+/** Money is stored as integer centavos (or cents) and formatted only here. PHP 30,000 / 30 000 PHP. */
+export function formatMoney(centavos: number, currency: string, locale: Locale): string {
+  const n = new Intl.NumberFormat(locale === "pl" ? "pl-PL" : "en-PH", { maximumFractionDigits: 0, useGrouping: true }).format(centavos / 100);
+  return locale === "pl" ? `${n.replace(/\s/g, "\u00a0")}\u00a0${currency}` : `${currency} ${n}`;
+}
