@@ -2,8 +2,8 @@
   "title": "Członkostwo",
   "lede": "Dołącz do rosnącej społeczności profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich.",
   "why": {
-    "title": "Dlaczego warto dołączyć",
-    "body": "PCCP jest platformą networkingu, kontaktów biznesowych, relacji instytucjonalnych i udziału w działaniach izby, skupioną na współpracy między Polską a Filipinami."
+    "title": "Dlaczego Twoja firma powinna dołączyć.",
+    "body": "Członkostwo daje Twojej firmie miejsce w sieci PCCP: kontakty biznesowe, relacje z instytucjami i udział w działaniach izby, skoncentrowanych na współpracy między Polską a Filipinami."
   },
   "cat": {
     "title": "Członkostwo",
@@ -15,8 +15,25 @@
     "pending": "Szczegóły członkostwa są ustalane z PCCP."
   },
   "benefits": {
-    "title": "Korzyści z członkostwa, zgodnie z informacjami PCCP",
-    "note": "Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady członkostwa."
+    "title": "Co członkostwo daje Twojej firmie.",
+    "note": "Zgodnie z informacjami PCCP. Ostateczne zasady członkostwa są w trakcie ustalania."
+  },
+  "steps": {
+    "title": "Dołączenie to trzy kroki.",
+    "items": {
+      "0": {
+        "title": "Wybierz sposób zgłoszenia",
+        "body": "Wyślij e-mail do PCCP lub skorzystaj z formularza online PCCP."
+      },
+      "1": {
+        "title": "Przedstaw swoją firmę",
+        "body": "Napisz PCCP, kim jesteś i w czym chcesz uczestniczyć."
+      },
+      "2": {
+        "title": "Otrzymaj odpowiedź izby",
+        "body": "Wnioski rozpatruje bezpośrednio zespół PCCP."
+      }
+    }
   },
   "cta": {
     "title": "Chcesz wziąć udział?",

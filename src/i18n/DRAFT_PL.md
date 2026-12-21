@@ -242,8 +242,8 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 |---|---|---|
 | `title` | Membership | Członkostwo |
 | `lede` | Join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations. | Dołącz do rosnącej społeczności profesjonalistów i przedsiębiorstw zaangażowanych w budowanie silniejszych relacji polsko-filipińskich. |
-| `why.title` | Why Join | Dlaczego warto dołączyć |
-| `why.body` | PCCP is a platform for networking, business connections, institutional relationships, and participation in the chamber's activities, all focused on cooperation between Poland and the Philippines. | PCCP jest platformą networkingu, kontaktów biznesowych, relacji instytucjonalnych i udziału w działaniach izby, skupioną na współpracy między Polską a Filipinami. |
+| `why.title` | Why your company should join. | Dlaczego Twoja firma powinna dołączyć. |
+| `why.body` | Membership gives your company a place in PCCP's network: business connections, institutional relationships, and a part in the chamber's activities, all focused on cooperation between Poland and the Philippines. | Członkostwo daje Twojej firmie miejsce w sieci PCCP: kontakty biznesowe, relacje z instytucjami i udział w działaniach izby, skoncentrowanych na współpracy między Polską a Filipinami. |
 | `cat.title` | Membership | Członkostwo |
 | `cat.description` | Description | Opis |
 | `cat.eligibility` | Eligibility | Zasady przyjęcia |
@@ -251,8 +251,15 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `cat.fee` | Fee | Opłata |
 | `cat.apply` | Apply for membership | Złóż wniosek o członkostwo |
 | `cat.pending` | Details of membership are being confirmed with PCCP. | Szczegóły członkostwa są ustalane z PCCP. |
-| `benefits.title` | Membership benefits, as published by PCCP | Korzyści z członkostwa, zgodnie z informacjami PCCP |
-| `benefits.note` | These points come from PCCP's website. PCCP is confirming the final terms of membership. | Te punkty pochodzą ze strony PCCP. PCCP ustala ostateczne zasady członkostwa. |
+| `benefits.title` | What membership gives your company. | Co członkostwo daje Twojej firmie. |
+| `benefits.note` | As published by PCCP. The final terms of membership are being confirmed. | Zgodnie z informacjami PCCP. Ostateczne zasady członkostwa są w trakcie ustalania. |
+| `steps.title` | Joining takes three steps. | Dołączenie to trzy kroki. |
+| `steps.items.0.title` | Choose how to apply | Wybierz sposób zgłoszenia |
+| `steps.items.0.body` | Send an email to PCCP, or use PCCP's online form. | Wyślij e-mail do PCCP lub skorzystaj z formularza online PCCP. |
+| `steps.items.1.title` | Introduce your company | Przedstaw swoją firmę |
+| `steps.items.1.body` | Tell PCCP who you are and what you hope to take part in. | Napisz PCCP, kim jesteś i w czym chcesz uczestniczyć. |
+| `steps.items.2.title` | Hear from the chamber | Otrzymaj odpowiedź izby |
+| `steps.items.2.body` | Applications are handled by the PCCP team directly. | Wnioski rozpatruje bezpośrednio zespół PCCP. |
 | `cta.title` | Ready to take part? | Chcesz wziąć udział? |
 | `cta.body` | Write to PCCP and tell the team about your company. | Napisz do PCCP i przedstaw swoją firmę. |
 | `apply.title` | How to Apply | Jak złożyć wniosek |

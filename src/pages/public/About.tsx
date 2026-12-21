@@ -3,8 +3,6 @@ import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";
 import { LeaderCard } from "../../components/cards/LeaderCard";
 import { PageHero } from "../../components/sections/PageHero";
-import { SectionHeading } from "../../components/sections/SectionHeading";
-import { ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
 import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
@@ -16,10 +14,10 @@ import { LLink, isFallback, pickAny, pickText, useLocale } from "../../lib/local
 import { Seo } from "../../lib/seo";
 
 const SECTION_LINKS = [
-  { to: "about/mission-vision", key: "nav.missionVision" },
-  { to: "about/goals", key: "nav.goals" },
-  { to: "about/history", key: "nav.history" },
-  { to: "about/leadership", key: "nav.leadership" },
+  { to: "about/mission-vision", key: "nav.missionVision", img: "gallery/launch-welcome-address" },
+  { to: "about/goals", key: "nav.goals", img: "gallery/pavilion-opening" },
+  { to: "about/history", key: "nav.history", img: "gallery/launch-venue" },
+  { to: "about/leadership", key: "nav.leadership", img: "gallery/launch-address" },
 ] as const;
 
 /* ---------- Overview ---------- */
@@ -45,30 +43,37 @@ export function Overview() {
             <div className="prose-pccp mt-6 text-lg text-slate">{paras.map((p) => <p key={p}>{p}</p>)}</div>
             <p className="mt-6 max-w-2xl font-display text-xl font-bold leading-snug tracking-tight text-navy">{pickText(d.promise, locale)}</p>
           </Reveal>
-          <div className="grid content-start gap-5">
-            <Reveal delay={40}><div className="zoom"><Img k="news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/05" alt="" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[16/10] w-full object-cover" /></div></Reveal>
-            <Reveal delay={80} className="rounded-xl bg-warm p-8">
-              <h3 className="h3">{t("serve.title")}</h3>
-              <p className="mt-3 text-slate">{t("serve.body")}</p>
-            </Reveal>
-            <Reveal delay={160} className="rounded-xl bg-warm p-8">
-              <h3 className="h3">{t("how.title")}</h3>
-              <ul className="prose-pccp mt-3 text-slate">{[0, 1, 2, 3].map((i) => <li key={i}>{t(`how.items.${i}`)}</li>)}</ul>
+          <div className="content-start">
+            <Reveal delay={40}><div className="zoom overflow-hidden rounded-md"><Img k="gallery/launch-guests" alt="" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover" /></div></Reveal>
+            <Reveal delay={120}>
+              <dl className="mt-10 border-t-2 border-navy">
+                <div className="grid gap-2 border-b border-navy/15 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                  <dt className="font-display text-lg font-extrabold tracking-tight text-navy">{t("serve.title")}</dt>
+                  <dd className="text-slate">{t("serve.body")}</dd>
+                </div>
+                <div className="grid gap-2 border-b border-navy/15 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                  <dt className="font-display text-lg font-extrabold tracking-tight text-navy">{t("how.title")}</dt>
+                  <dd><ul className="grid gap-x-6 gap-y-2 font-semibold text-navy sm:grid-cols-2">{[0, 1, 2, 3].map((i) => <li key={i}>{t(`how.items.${i}`)}</li>)}</ul></dd>
+                </div>
+              </dl>
             </Reveal>
           </div>
         </div>
       </section>
-      <section className="section-tight bg-navy-deep dark-surface">
+      <section className="section bg-warm">
         <div className="container-x">
-          <Reveal><SectionHeading title={t("explore")} as="h2" /></Reveal>
-          <ul className="mt-10 border-t border-white/25">
-            {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l) => (
-              <li key={l.to} className="border-b border-white/15">
-                <LLink to={l.to} className="group flex items-center justify-between gap-6 py-6 text-white no-underline md:py-7">
-                  <span className="font-display text-[clamp(1.6rem,3.2vw,2.6rem)] font-extrabold tracking-[-0.03em] transition-transform duration-500 group-hover:translate-x-2">{t(`common:${l.key}`)}</span>
-                  <ArrowRight aria-hidden size={26} className="flex-none text-white/60 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" />
+          <Reveal><h2 className="h2" style={{ fontSize: "clamp(1.9rem, 3.2vw, 2.8rem)" }}>{t("explore")}</h2></Reveal>
+          <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l, i) => (
+              <Reveal as="li" key={l.to} delay={i * 80}>
+                <LLink to={l.to} className="group block no-underline">
+                  <div className="overflow-hidden rounded-md"><Img k={l.img} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" /></div>
+                  <span className="mt-5 flex items-center justify-between gap-4 border-b border-navy/20 pb-4 font-display text-2xl font-extrabold tracking-[-0.02em] text-navy">
+                    {t(`common:${l.key}`)}
+                    <ArrowRight aria-hidden size={22} className="flex-none text-navy/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-red" />
+                  </span>
                 </LLink>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -87,32 +92,37 @@ export function MissionVision() {
   const d = useLoaderData() as MVData;
   const { t } = useTranslation(["about", "common", "seo"]);
   const locale = useLocale();
-  const block = (label: string, v: Localized<string[]> | null, ph: string, feature: boolean) => {
-    const paras = pickAny(v, locale);
-    return (
-      <Reveal className={feature ? "dark-surface relative overflow-hidden rounded-xl bg-navy p-8 text-white md:p-14" : "plate self-start p-8 md:p-10"}>
-        {feature && <div aria-hidden className="grain grain-static" />}
-        <div className="relative">
-          <p className={feature ? "text-sm font-semibold text-white/75" : "label"}>{label}</p>
-          {paras ? (
-            <div className="mt-8 space-y-8">{paras.map((p) => <p key={p} className={feature ? "font-display text-[clamp(1.7rem,3.2vw,2.8rem)] font-extrabold leading-[1.12] tracking-[-0.03em]" : "font-display text-2xl font-bold leading-snug tracking-tight text-navy"}>{p}</p>)}</div>
-          ) : (
-            <Placeholder id={ph} className="mt-6" />
-          )}
-        </div>
-      </Reveal>
-    );
-  };
+  const mission = pickAny(d.mission, locale);
+  const vision = pickAny(d.vision, locale);
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.missionVision.title")} description={t("seo:seo.missionVision.desc")} />
       <PageHero image="gallery/launch-welcome-address" eyebrow={t("common:nav.about")} title={t("mv.title")} lede={t("mv.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.missionVision"), to: "about/mission-vision" }]} />
-      <section className="section bg-warm">
-        <div className="container-x grid gap-6 lg:grid-cols-[1.7fr_1fr]">
-          {block(t("mv.mission"), d.mission, "PH-03", true)}
-          {block(t("mv.vision"), d.vision, "PH-03", false)}
+      <section className="section">
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-4">
+            <h2 className="h2" style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}>{t("mv.mission")}</h2>
+            <p className="mt-4 text-sm text-slate">{t("mv.source")}</p>
+          </Reveal>
+          {mission ? (
+            <ol className="border-t-2 border-navy lg:col-span-8">
+              {mission.map((p, i) => (
+                <Reveal as="li" key={p} delay={i * 100} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-navy/20 py-8 md:grid-cols-[4rem_1fr] md:py-10">
+                  <span className="pt-2 font-display text-lg font-bold tabular-nums text-red">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="font-display text-[clamp(1.6rem,3vw,2.6rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-navy">{p}</p>
+                </Reveal>
+              ))}
+            </ol>
+          ) : <div className="lg:col-span-8"><Placeholder id="PH-03" /></div>}
         </div>
-        <div className="container-x mt-6 text-sm text-slate">{t("mv.source")}</div>
+      </section>
+      <section className="section-tight bg-warm">
+        <div className="container-x grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <Reveal className="lg:col-span-4"><h2 className="h2" style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}>{t("mv.vision")}</h2></Reveal>
+          <Reveal delay={100} className="lg:col-span-8">
+            {vision ? <div className="space-y-6">{vision.map((p) => <p key={p} className="font-display text-[clamp(1.5rem,2.6vw,2.2rem)] font-bold leading-snug tracking-tight text-navy">{p}</p>)}</div> : <Placeholder id="PH-03" />}
+          </Reveal>
+        </div>
       </section>
     </>
   );
@@ -131,11 +141,14 @@ export function Goals() {
       <section className="section">
         <div className="container-x">
           {goals.length === 0 ? <Placeholder id="PH-04" /> : (
-            <ol className="grid gap-x-16 border-t border-line md:grid-cols-2">
+            <ol className="grid border-t-2 border-navy md:grid-cols-2 md:gap-x-16">
               {goals.map((g, i) => (
-                <Reveal as="li" key={g.id} delay={(i % 2) * 90} className="relative border-b border-line py-10">
-                  {g.title && <h2 className="h3">{pickText(g.title, locale)}</h2>}
-                  <p className="mt-5 text-xl leading-relaxed text-navy" lang={isFallback(g.body, locale) ? "en" : undefined}>{pickText(g.body, locale)}</p>
+                <Reveal as="li" key={g.id} delay={(i % 2) * 90} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-navy/20 py-9 md:py-12">
+                  <span className="pt-1.5 font-display text-lg font-bold tabular-nums text-red">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    {g.title && <h2 className="h3">{pickText(g.title, locale)}</h2>}
+                    <p className="font-display text-[clamp(1.35rem,2.2vw,1.85rem)] font-bold leading-snug tracking-[-0.02em] text-navy" lang={isFallback(g.body, locale) ? "en" : undefined}>{pickText(g.body, locale)}</p>
+                  </div>
                 </Reveal>
               ))}
             </ol>
@@ -199,7 +212,6 @@ export function Leadership() {
             {leaders.map((l, i) => <Reveal as="li" key={l.id} delay={i * 100} className="group"><LeaderCard leader={l} /></Reveal>)}
           </ul>
           <p className="mt-16 text-center text-sm text-slate">{t("leadership.noBio")}</p>
-          <div className="mt-8 text-center"><ButtonLink to="contact" variant="outline">{t("common:btn.contactPccp")}</ButtonLink></div>
         </div>
       </section>
     </>

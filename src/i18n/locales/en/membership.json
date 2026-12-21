@@ -2,8 +2,8 @@
   "title": "Membership",
   "lede": "Join a growing community of professionals and businesses committed to building stronger Polish-Philippine relations.",
   "why": {
-    "title": "Why Join",
-    "body": "PCCP is a platform for networking, business connections, institutional relationships, and participation in the chamber's activities, all focused on cooperation between Poland and the Philippines."
+    "title": "Why your company should join.",
+    "body": "Membership gives your company a place in PCCP's network: business connections, institutional relationships, and a part in the chamber's activities, all focused on cooperation between Poland and the Philippines."
   },
   "cat": {
     "title": "Membership",
@@ -15,8 +15,25 @@
     "pending": "Details of membership are being confirmed with PCCP."
   },
   "benefits": {
-    "title": "Membership benefits, as published by PCCP",
-    "note": "These points come from PCCP's website. PCCP is confirming the final terms of membership."
+    "title": "What membership gives your company.",
+    "note": "As published by PCCP. The final terms of membership are being confirmed."
+  },
+  "steps": {
+    "title": "Joining takes three steps.",
+    "items": {
+      "0": {
+        "title": "Choose how to apply",
+        "body": "Send an email to PCCP, or use PCCP's online form."
+      },
+      "1": {
+        "title": "Introduce your company",
+        "body": "Tell PCCP who you are and what you hope to take part in."
+      },
+      "2": {
+        "title": "Hear from the chamber",
+        "body": "Applications are handled by the PCCP team directly."
+      }
+    }
   },
   "cta": {
     "title": "Ready to take part?",
