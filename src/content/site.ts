@@ -47,11 +47,12 @@ export const ANALYTICS = { cloudflareBeaconToken: null as string | null };
 export const DEFAULT_LOCALE: Locale = "en";
 
 /**
- * Hero background video. Replace the files in public/assets/video/ with PCCP's own footage (same names, or change the paths).
- * Provenance of the interim cut: a slow montage of PCCP's own event photographs (launch, Malolos delegation, IT Summit),
- * rendered by scripts/make-hero-video.py. Set to null to show the poster only.
- * Guidance for supplied footage: 16:9, 1280x720 or 1920x1080, no audio, 20 to 40 seconds, loopable, under 4 MB.
+ * Hero background video, supplied by PCCP (zip delivered 2026-12-21: flags, Warsaw, Manila, a handshake).
+ * Re-encoded without audio: 1920x1080 for desktop (about 5 MB) and 1280x720 for narrow screens (about 2.6 MB).
+ * Licence for the footage should be confirmed by PCCP (HANDOVER section 9). Set to null to show the poster only.
+ * To replace: 16:9, no audio, 20 to 40 seconds, loopable, H.264 MP4; keep the file names or edit HERO_VIDEO.
  */
-export const HERO_VIDEO: { src: string; type: string; poster: string; width: number; height: number } | null = {
-  src: "/assets/video/hero.mp4", type: "video/mp4", poster: "/assets/video/hero-poster.webp", width: 1280, height: 720,
+export const HERO_VIDEO: { src: string; srcSmall: string; type: string; poster: string; width: number; height: number } | null = {
+  src: "/assets/video/hero-1080.mp4", srcSmall: "/assets/video/hero-720.mp4", type: "video/mp4",
+  poster: "/assets/video/hero-poster-1280.webp", width: 1280, height: 720,
 };
