@@ -14,6 +14,7 @@
   --color-paper: #ffffff;
   --color-line: #d5dce5;
   --color-slate: #4d5d6e;
+  --color-ink: #1b2a3a;
   --font-display: "Manrope Variable", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --breakpoint-xs: 30rem;

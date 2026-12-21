@@ -1,6 +1,6 @@
 // Privacy-preserving event hook. Cloudflare Web Analytics is cookieless and has no custom-event API, so events are
 // dispatched as DOM events that a future analytics tool can listen to. No names, emails, or message content, ever.
-type EventName = "membership_apply_click" | "language_switch" | "event_registration_click" | "contact_click";
+type EventName = "membership_apply_click" | "language_switch" | "event_registration_click" | "contact_click" | "membership_form_step" | "membership_form_submit";
 
 export function track(name: EventName, detail: Record<string, string> = {}) {
   if (typeof window === "undefined") return;

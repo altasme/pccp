@@ -2,13 +2,13 @@ import type { Localized, MembershipCategory } from "../types";
 
 // PCCP offers one membership, and it is corporate (confirmed by the client on 2026-12-21; it has no other name).
 // Source of the short description and the benefits list: the legacy pccp.ph "Membership" page and its Polish version.
-// Eligibility rules and fees were not supplied (PH-07), so they stay null. A fee renders only when `fee` is set and
-// `feeVisible` is true.
+// Fee: PHP 30,000, confirmed by the client on 2026-12-21 (one membership type only). Eligibility rules were not
+// supplied (PH-07), so they stay null. A fee renders only when `fee` is set and `feeVisible` is true.
 export const MEMBERSHIP_CATEGORIES: MembershipCategory[] = [
   {
     slug: "corporate", name: { en: "Membership", pl: "Członkostwo" },
     description: { en: "For companies and organizations.", pl: "Dla firm i organizacji." },
-    eligibility: null, benefits: [], fee: null, feeVisible: false,
+    eligibility: null, benefits: [], fee: { en: "PHP 30,000", pl: "30 000 PHP" }, feeVisible: true,
   },
 ];
 

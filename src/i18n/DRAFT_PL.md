@@ -262,8 +262,8 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `steps.items.2.body` | Applications are handled by the PCCP team directly. | Wnioski rozpatruje bezpośrednio zespół PCCP. |
 | `cta.title` | Ready to take part? | Chcesz wziąć udział? |
 | `cta.body` | Write to PCCP and tell the team about your company. | Napisz do PCCP i przedstaw swoją firmę. |
-| `apply.title` | How to Apply | Jak złożyć wniosek |
-| `apply.lede` | Applications are handled by the PCCP team directly. There is no form on this website. | Wnioski obsługuje bezpośrednio zespół PCCP. Na tej stronie nie ma formularza. |
+| `apply.title` | Apply for Membership | Złóż wniosek o członkostwo |
+| `apply.lede` | Apply online in three steps. The Board of the Chamber reviews every application in accordance with the Statutes. | Złóż wniosek online w trzech krokach. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem. |
 | `apply.step1` | Choose a category | Wybierz kategorię |
 | `apply.step1b` | Select the category that fits you. This only prepares your email. | Wybierz odpowiednią kategorię. To tylko przygotuje Twoją wiadomość e-mail. |
 | `apply.step2` | Send an email to PCCP | Wyślij wiadomość do PCCP |
@@ -276,6 +276,74 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `apply.privacy` | See how personal data is handled in our Privacy Policy. | Zobacz, jak przetwarzamy dane osobowe, w Polityce prywatności. |
 | `apply.category` | Category | Kategoria |
 | `apply.mailBody` | Hello PCCP team,  I would like to apply for corporate membership on behalf of my company.  Name: Company or organization: Country:  | Dzień dobry,  Chcę złożyć wniosek o członkostwo korporacyjne w imieniu mojej firmy.  Imię i nazwisko: Firma lub organizacja: Kraj:  |
+| `form.title` | Apply for membership | Złóż wniosek o członkostwo |
+| `form.intro` | Thank you for your interest in joining the Polish Chamber of Commerce in the Philippines. The Chamber promotes and strengthens economic, trade, and investment ties between Poland and the Philippines. As a member, you become part of a network of entrepreneurs and professionals committed to building long-term business relations. | Dziękujemy za zainteresowanie członkostwem w Polskiej Izbie Handlowej na Filipinach. Izba wspiera i rozwija powiązania gospodarcze, handlowe i inwestycyjne między Polską a Filipinami. Jako członek dołączasz do sieci przedsiębiorców i profesjonalistów, którzy budują długofalowe relacje biznesowe. |
+| `form.confidential` | All information is treated as confidential. After receiving your application, the Board of the Chamber reviews it in accordance with the Statutes. | Wszystkie informacje są traktowane jako poufne. Po otrzymaniu wniosku Zarząd Izby rozpatruje go zgodnie ze Statutem. |
+| `form.required` | Fields marked with an asterisk are required. | Pola oznaczone gwiazdką są wymagane. |
+| `form.optional` | Optional | Opcjonalnie |
+| `form.stepOf` | Step {{n}} of {{total}} | Krok {{n}} z {{total}} |
+| `form.steps.0` | Membership and company | Członkostwo i firma |
+| `form.steps.1` | Representative and motivation | Przedstawiciel i motywacja |
+| `form.steps.2` | Fees and declaration | Składki i oświadczenie |
+| `form.fee.label` | Membership fee | Składka członkowska |
+| `form.fee.amount` | PHP 30,000 | 30 000 PHP |
+| `form.fee.note` | There is one type of membership. Payment details are sent after the Board has approved your application. | Istnieje jeden rodzaj członkostwa. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd. |
+| `form.applicant.legend` | You and your company | Ty i Twoja firma |
+| `form.fields.fullName` | Full name | Imię i nazwisko |
+| `form.fields.email` | Email address | Adres e-mail |
+| `form.fields.organization` | Organization or company name | Nazwa organizacji lub firmy |
+| `form.fields.phone` | Business phone | Telefon służbowy |
+| `form.fields.registrationNumber` | Registration number | Numer rejestrowy |
+| `form.fields.tin` | Tax Identification Number (TIN) | Numer identyfikacji podatkowej (TIN) |
+| `form.fields.industry` | Industry or sector | Branża lub sektor |
+| `form.fields.address` | Business address | Adres firmy |
+| `form.fields.website` | Website | Strona internetowa |
+| `form.fields.repName` | Full name | Imię i nazwisko |
+| `form.fields.repPosition` | Position | Stanowisko |
+| `form.fields.repEmail` | Email address | Adres e-mail |
+| `form.fields.repPhone` | Phone number | Numer telefonu |
+| `form.fields.connection` | What is your connection to Polish and Philippine trade, investment, or economic cooperation? | Jaki jest Twój związek z polsko-filipińskim handlem, inwestycjami lub współpracą gospodarczą? |
+| `form.fields.expectations` | What do you expect from PCCP membership? | Czego oczekujesz od członkostwa w PCCP? |
+| `form.fields.contribution` | How can you contribute to the Chamber and its mission? | Jak możesz przyczynić się do rozwoju Izby i jej misji? |
+| `form.fields.feesCommitment` | I commit to paying the membership fees on time in accordance with the Statutes of the Chamber. | Zobowiązuję się do terminowego opłacania składek członkowskich zgodnie ze Statutem Izby. |
+| `form.fields.declaration` | I declare that all information provided in this form is true and complete. | Oświadczam, że wszystkie informacje podane w formularzu są prawdziwe i kompletne. |
+| `form.fields.privacyConsent` | I agree that PCCP processes the information in this form to review my application, as described in the | Wyrażam zgodę na przetwarzanie przez PCCP informacji z tego formularza w celu rozpatrzenia mojego wniosku, zgodnie z |
+| `form.hints.registrationNumber` | For example, your SEC registration number. | Na przykład numer rejestracji SEC. |
+| `form.hints.expectations` | For example networking, access to market information, or support in entering the market. | Na przykład nawiązywania kontaktów, dostępu do informacji rynkowych lub wsparcia w wejściu na rynek. |
+| `form.hints.contribution` | For example expertise, your network, or organizing events. | Na przykład wiedzą ekspercką, swoją siecią kontaktów lub organizacją wydarzeń. |
+| `form.rep.legend` | Company representative | Przedstawiciel firmy |
+| `form.rep.hint` | The main contact person. Complete this only if you are applying on behalf of a company or organization. | Główna osoba kontaktowa. Wypełnij tylko, jeśli składasz wniosek w imieniu firmy lub organizacji. |
+| `form.why.legend` | Why you are applying | Dlaczego składasz wniosek |
+| `form.fees.legend` | Membership fees | Składki członkowskie |
+| `form.fees.body` | The membership fee is PHP 30,000. Payment details will be provided after the Board has approved your application. | Składka członkowska wynosi 30 000 PHP. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd. |
+| `form.declare.legend` | Declaration and consent | Oświadczenie i zgoda |
+| `form.privacyLink` | Privacy Policy | Polityką prywatności |
+| `form.summary` | You are applying for membership on behalf of {{org}} | Składasz wniosek o członkostwo w imieniu: {{org}} |
+| `form.summaryEdit` | Change | Zmień |
+| `form.next` | Continue | Dalej |
+| `form.back` | Back | Wstecz |
+| `form.submit` | Submit application | Wyślij wniosek |
+| `form.sending` | Sending your application | Wysyłanie wniosku |
+| `form.errors.required` | Please fill this in. | Uzupełnij to pole. |
+| `form.errors.requiredCheck` | Please confirm this to continue. | Potwierdź, aby kontynuować. |
+| `form.errors.email` | Enter an email address like name@company.com. | Wpisz adres e-mail, np. imie@firma.com. |
+| `form.errors.phone` | Enter a phone number using digits, spaces and an optional +. | Wpisz numer telefonu, używając cyfr, spacji i opcjonalnie znaku +. |
+| `form.errors.url` | Enter a website address like company.com. | Wpisz adres strony, np. firma.com. |
+| `form.errors.tooLong` | This is too long. Please shorten it. | Ten tekst jest za długi. Skróć go. |
+| `form.errors.summary_one` | Please correct 1 field below. | Popraw 1 pole poniżej. |
+| `form.errors.summary_few` | Please correct {{count}} fields below. | Popraw {{count}} pola poniżej. |
+| `form.errors.summary_many` | Please correct {{count}} fields below. | Popraw {{count}} pól poniżej. |
+| `form.errors.summary_other` | Please correct {{count}} fields below. | Popraw {{count}} pól poniżej. |
+| `form.errors.rateLimited` | We received several applications from your connection in the last hour. Please try again later, or email your application to PCCP. | W ciągu ostatniej godziny otrzymaliśmy kilka wniosków z Twojego połączenia. Spróbuj ponownie później lub wyślij wniosek e-mailem do PCCP. |
+| `form.errors.unavailable` | Your application could not be sent right now. Your answers are still here: please try again in a few minutes, or email your application to PCCP. | Nie udało się teraz wysłać wniosku. Twoje odpowiedzi są zachowane: spróbuj ponownie za kilka minut lub wyślij wniosek e-mailem do PCCP. |
+| `form.errors.network` | We could not reach the server. Check your connection and try again. Your answers are still here. | Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane. |
+| `form.errors.validation` | Some answers need attention. Please check the steps again. | Niektóre odpowiedzi wymagają poprawy. Sprawdź ponownie kolejne kroki. |
+| `form.success.title` | Thank you. Your application has been sent. | Dziękujemy. Twój wniosek został wysłany. |
+| `form.success.body` | The Board of the Chamber will review it in accordance with the Statutes, and the PCCP team will contact you by email. | Zarząd Izby rozpatrzy go zgodnie ze Statutem, a zespół PCCP skontaktuje się z Tobą e-mailem. |
+| `form.success.ref` | Your reference | Numer referencyjny |
+| `form.success.back` | Back to membership | Wróć do członkostwa |
+| `form.alt.title` | Prefer email? | Wolisz e-mail? |
+| `form.alt.body` | You can also send your application to PCCP by email. | Możesz też wysłać wniosek do PCCP e-mailem. |
 
 ## news.json
 
@@ -327,8 +395,8 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `seo.leadership.desc` | The leadership of the Polish Chamber of Commerce in the Philippines. | Kierownictwo Polskiej Izby Handlowej na Filipinach. |
 | `seo.membership.title` | Membership | Członkostwo |
 | `seo.membership.desc` | Membership of the Polish Chamber of Commerce in the Philippines is corporate: it is open to companies and organizations. | Członkostwo w Polskiej Izbie Handlowej na Filipinach ma charakter korporacyjny: jest przeznaczone dla firm i organizacji. |
-| `seo.apply.title` | How to Apply for Membership | Jak złożyć wniosek o członkostwo |
-| `seo.apply.desc` | How to apply for membership of the Polish Chamber of Commerce in the Philippines. | Jak złożyć wniosek o członkostwo w Polskiej Izbie Handlowej na Filipinach. |
+| `seo.apply.title` | Apply for Membership | Złóż wniosek o członkostwo |
+| `seo.apply.desc` | Apply online for membership of the Polish Chamber of Commerce in the Philippines: local company, foreign company or supporting membership. | Złóż online wniosek o członkostwo w Polskiej Izbie Handlowej na Filipinach: członkostwo firmy lokalnej, firmy zagranicznej lub wspierające. |
 | `seo.trade.title` | Trade and Investment | Handel i inwestycje |
 | `seo.trade.desc` | Trade and investment between Poland and the Philippines: cooperation, doing business in both markets, investment, and networking. | Handel i inwestycje między Polską a Filipinami: współpraca, prowadzenie biznesu na obu rynkach, inwestycje i networking. |
 | `seo.events.title` | Events and Activities | Wydarzenia i działania |

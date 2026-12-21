@@ -40,11 +40,12 @@ describe("content", () => {
   it("news has no dashes", () => {
     expect(JSON.stringify(NEWS)).not.toMatch(/[\u2013\u2014]/);
   });
-  it("membership never invents fees or eligibility", () => {
+  it("membership shows only the client-confirmed fee and invents no eligibility", () => {
+    // One membership type, PHP 30,000 (confirmed by the client on 2026-12-21).
+    expect(MEMBERSHIP_CATEGORIES).toHaveLength(1);
     for (const c of MEMBERSHIP_CATEGORIES) {
-      expect(c.fee).toBeNull();
+      expect(c.fee).toEqual({ en: "PHP 30,000", pl: "30 000 PHP" });
       expect(c.eligibility).toBeNull();
-      expect(c.feeVisible).toBe(false);
     }
     expect(MEMBERSHIP_BENEFITS).toHaveLength(4);
   });

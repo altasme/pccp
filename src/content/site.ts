@@ -27,9 +27,9 @@ export const CONTACT = {
 export const CTA = {
   membershipApply: { mode: "mailto" as "mailto" | "form", subject: { en: "Membership application", pl: "Wniosek o członkostwo" } },
   contact: { mode: "mailto" as "mailto" | "form", subject: { en: "Enquiry from the PCCP website", pl: "Zapytanie ze strony PCCP" } },
-  // The legacy site's "Register" button opened this Google Form, owned by PCCP. Shown as a second option on the
-  // apply page only. PCCP must confirm it is still live and is the form they want to keep using.
-  externalApplicationForm: "https://forms.gle/VEvtbLmbcuWfMwhQ8" as string | null,
+  // PCCP's earlier Google Form (https://forms.gle/VEvtbLmbcuWfMwhQ8) is replaced by the website's own application
+  // form (src/components/forms/MembershipForm.tsx). Set a URL here only to link an external form again.
+  externalApplicationForm: null as string | null,
 };
 export const CONTENT_SOURCE = "static" as "static" | "api";
 export const FORMS_MODE = "mailto" as "mailto" | "api";

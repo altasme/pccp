@@ -1,12 +1,13 @@
+import { MembershipForm } from "../../components/forms/MembershipForm";
 import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";
 import { PageHero } from "../../components/sections/PageHero";
-import { ButtonExternal, ButtonLink } from "../../components/ui/Button";
+import { ButtonLink } from "../../components/ui/Button";
 import { Placeholder } from "../../components/ui/Placeholder";
 import { Img } from "../../components/ui/Img";
 import { Reveal } from "../../components/ui/Reveal";
 import { getMembership } from "../../content/getContent";
-import { CONTACT, CTA } from "../../content/site";
+import { CONTACT } from "../../content/site";
 import type { Localized, MembershipCategory } from "../../content/types";
 import { track } from "../../lib/analytics";
 import { applySubject, mailto } from "../../lib/cta";
@@ -81,7 +82,7 @@ export function Membership() {
                 </div>
                 <div className="divide-y divide-navy/15 border-y border-navy/15 lg:col-span-6 lg:col-start-7">
                   <Field label={t("cat.eligibility")}>{elig ? <p className="text-slate">{elig}</p> : ph}</Field>
-                  <Field label={t("cat.fee")}>{fee ? <p className="text-slate">{fee}</p> : ph}</Field>
+                  <Field label={t("cat.fee")}>{fee ? <p className="font-display text-2xl font-extrabold tabular-nums tracking-[-0.02em] text-navy">{fee}</p> : ph}</Field>
                 </div>
               </Reveal>
             );
@@ -114,32 +115,30 @@ export function Apply() {
   const locale = useLocale();
   const chosen = categories[0];
   const href = mailto(applySubject(locale), t("apply.mailBody"));
-  const form = CTA.externalApplicationForm;
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.apply.title")} description={t("seo:seo.apply.desc")} />
       <PageHero image="gallery/launch-conversation" eyebrow={t("common:nav.membership")} title={t("apply.title")} lede={t("apply.lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }, { label: t("common:nav.apply"), to: "membership/apply" }]} />
       <section className="section bg-warm">
-        <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-10">
-          <Reveal className="border-t-2 border-navy pt-8">
-            <h2 className="font-display text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em] text-navy">{t("apply.step2")}</h2>
-            <p className="mt-4 max-w-md text-lg text-slate">{t("apply.step2b")}</p>
-            <div className="mt-8">
-              {href ? <ButtonExternal href={href} variant="red" onClick={() => track("membership_apply_click", { channel: "email", category: chosen?.slug ?? "" })}>{t("apply.emailCta")}</ButtonExternal> : <Placeholder id="PH-09">{t("apply.noEmail")}</Placeholder>}
+        <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="border-t-2 border-navy pt-8">
+              <h2 className="font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy">{t("form.title")}</h2>
+              <p className="mt-5 text-[1.0125rem] leading-relaxed text-slate">{t("form.intro")}</p>
+              <p className="mt-4 text-[1.0125rem] leading-relaxed text-slate">{t("form.confidential")}</p>
             </div>
-            {CONTACT.email && <p className="mt-4 break-all text-sm text-slate">{CONTACT.email}</p>}
-          </Reveal>
-          {form && (
-            <Reveal delay={120} className="border-t-2 border-navy pt-8">
-              <h2 className="font-display text-[clamp(1.8rem,3vw,2.6rem)] font-extrabold leading-tight tracking-[-0.03em] text-navy">{t("apply.step3")}</h2>
-              <p className="mt-4 max-w-md text-lg text-slate">{t("apply.step3b")}</p>
-              <div className="mt-8"><ButtonExternal href={form} variant="outline" newTabLabel={t("common:btn.openLink")} onClick={() => track("membership_apply_click", { channel: "external_form", category: chosen?.slug ?? "" })}>{t("apply.formCta")}</ButtonExternal></div>
-            </Reveal>
-          )}
-        </div>
-        <div className="container-x mt-8 space-y-2 text-sm text-slate">
-          <p>{t("common:channels.sensitive")}</p>
-          <p><LLink to="privacy" className="underline underline-offset-4 hover:text-red">{t("apply.privacy")}</LLink></p>
+            {href && (
+              <div className="mt-10 border-t border-line pt-6">
+                <p className="font-semibold text-navy">{t("form.alt.title")}</p>
+                <p className="mt-1 text-sm text-slate">{t("form.alt.body")}</p>
+                <a href={href} onClick={() => track("membership_apply_click", { channel: "email", category: chosen?.slug ?? "" })} className="link-arrow mt-3 break-all text-sm">{CONTACT.email ?? t("apply.emailCta")}</a>
+              </div>
+            )}
+            <p className="mt-8 text-sm text-slate">{t("common:channels.sensitive")}</p>
+          </aside>
+          <div className="min-w-0">
+            <MembershipForm emailHref={href} />
+          </div>
         </div>
       </section>
     </>

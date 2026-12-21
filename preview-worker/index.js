@@ -2,6 +2,8 @@
 // Used only because wrangler's Static Assets upload returns 401 inside the build session (the proxy replaces the
 // upload-session token). Production uses wrangler.jsonc (Workers Static Assets). Delete this folder and the KV
 // namespace after Workers Builds is connected.
+import { handleApi, isApi } from "../worker/api.ts";
+
 const TYPES = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
   json: "application/json; charset=utf-8", xml: "application/xml; charset=utf-8", txt: "text/plain; charset=utf-8",
@@ -45,6 +47,7 @@ export default {
   async fetch(request, env) {
     await loadRules(env);
     const url = new URL(request.url);
+    if (isApi(url)) return handleApi(request, env);
     let path = decodeURIComponent(url.pathname);
     const hit = redirects.get(url.pathname) || redirects.get(path);
     if (hit) {

@@ -40,8 +40,8 @@
     "body": "Write to PCCP and tell the team about your company."
   },
   "apply": {
-    "title": "How to Apply",
-    "lede": "Applications are handled by the PCCP team directly. There is no form on this website.",
+    "title": "Apply for Membership",
+    "lede": "Apply online in three steps. The Board of the Chamber reviews every application in accordance with the Statutes.",
     "step1": "Choose a category",
     "step1b": "Select the category that fits you. This only prepares your email.",
     "step2": "Send an email to PCCP",
@@ -54,5 +54,99 @@
     "privacy": "See how personal data is handled in our Privacy Policy.",
     "category": "Category",
     "mailBody": "Hello PCCP team,\n\nI would like to apply for corporate membership on behalf of my company.\n\nName:\nCompany or organization:\nCountry:\n"
+  },
+  "form": {
+    "title": "Apply for membership",
+    "intro": "Thank you for your interest in joining the Polish Chamber of Commerce in the Philippines. The Chamber promotes and strengthens economic, trade, and investment ties between Poland and the Philippines. As a member, you become part of a network of entrepreneurs and professionals committed to building long-term business relations.",
+    "confidential": "All information is treated as confidential. After receiving your application, the Board of the Chamber reviews it in accordance with the Statutes.",
+    "required": "Fields marked with an asterisk are required.",
+    "optional": "Optional",
+    "stepOf": "Step {{n}} of {{total}}",
+    "steps": {
+      "0": "Membership and company",
+      "1": "Representative and motivation",
+      "2": "Fees and declaration"
+    },
+    "fee": {
+      "label": "Membership fee",
+      "amount": "PHP 30,000",
+      "note": "There is one type of membership. Payment details are sent after the Board has approved your application."
+    },
+    "applicant": {
+      "legend": "You and your company"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email address",
+      "organization": "Organization or company name",
+      "phone": "Business phone",
+      "registrationNumber": "Registration number",
+      "tin": "Tax Identification Number (TIN)",
+      "industry": "Industry or sector",
+      "address": "Business address",
+      "website": "Website",
+      "repName": "Full name",
+      "repPosition": "Position",
+      "repEmail": "Email address",
+      "repPhone": "Phone number",
+      "connection": "What is your connection to Polish and Philippine trade, investment, or economic cooperation?",
+      "expectations": "What do you expect from PCCP membership?",
+      "contribution": "How can you contribute to the Chamber and its mission?",
+      "feesCommitment": "I commit to paying the membership fees on time in accordance with the Statutes of the Chamber.",
+      "declaration": "I declare that all information provided in this form is true and complete.",
+      "privacyConsent": "I agree that PCCP processes the information in this form to review my application, as described in the"
+    },
+    "hints": {
+      "registrationNumber": "For example, your SEC registration number.",
+      "expectations": "For example networking, access to market information, or support in entering the market.",
+      "contribution": "For example expertise, your network, or organizing events."
+    },
+    "rep": {
+      "legend": "Company representative",
+      "hint": "The main contact person. Complete this only if you are applying on behalf of a company or organization."
+    },
+    "why": {
+      "legend": "Why you are applying"
+    },
+    "fees": {
+      "legend": "Membership fees",
+      "body": "The membership fee is PHP 30,000. Payment details will be provided after the Board has approved your application."
+    },
+    "declare": {
+      "legend": "Declaration and consent"
+    },
+    "privacyLink": "Privacy Policy",
+    "summary": "You are applying for membership on behalf of {{org}}",
+    "summaryEdit": "Change",
+    "next": "Continue",
+    "back": "Back",
+    "submit": "Submit application",
+    "sending": "Sending your application",
+    "errors": {
+      "required": "Please fill this in.",
+      "requiredCheck": "Please confirm this to continue.",
+      "email": "Enter an email address like name@company.com.",
+      "phone": "Enter a phone number using digits, spaces and an optional +.",
+      "url": "Enter a website address like company.com.",
+      "tooLong": "This is too long. Please shorten it.",
+      "summary_one": "Please correct 1 field below.",
+      "summary_few": "Please correct {{count}} fields below.",
+      "summary_many": "Please correct {{count}} fields below.",
+      "summary_other": "Please correct {{count}} fields below.",
+      "rateLimited": "We received several applications from your connection in the last hour. Please try again later, or email your application to PCCP.",
+      "unavailable": "Your application could not be sent right now. Your answers are still here: please try again in a few minutes, or email your application to PCCP.",
+      "network": "We could not reach the server. Check your connection and try again. Your answers are still here.",
+      "validation": "Some answers need attention. Please check the steps again."
+    },
+    "success": {
+      "title": "Thank you. Your application has been sent.",
+      "body": "The Board of the Chamber will review it in accordance with the Statutes, and the PCCP team will contact you by email.",
+      "ref": "Your reference",
+      "back": "Back to membership"
+    },
+    "alt": {
+      "title": "Prefer email?",
+      "body": "You can also send your application to PCCP by email."
+    }
   }
 }

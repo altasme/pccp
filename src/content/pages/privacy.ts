@@ -5,7 +5,7 @@ import type { Localized } from "../types";
 // The legacy site's privacy page was a generic template that described shops, payments, Matomo and Facebook plugins
 // this website does not use, so it was not carried over.
 export type PolicySection = { id: string; heading: string; paragraphs: string[]; list?: string[] };
-export const PRIVACY_VERSION = "draft-1";
+export const PRIVACY_VERSION = "draft-2";
 export const PRIVACY: Localized<PolicySection[]> = {
   pl: null,
   en: [
@@ -19,8 +19,9 @@ export const PRIVACY: Localized<PolicySection[]> = {
     {
       id: "collect", heading: "What this website collects",
       paragraphs: [
-        "This website does not contain forms and does not ask you to create an account. PCCP does not collect names, email addresses, or messages through the website itself.",
-        "If you email PCCP, PCCP receives your email address and whatever you choose to write. If you use PCCP's online application form, which opens in a separate tab and is run by PCCP on Google Forms, the details you enter there are collected by PCCP through that service.",
+        "This website does not ask you to create an account. It has one form: the membership application form.",
+        "If you apply for membership through that form, PCCP collects what you enter: your name, email address and phone number; your organization's name, registration number, Tax Identification Number, industry, business address and website; optionally the name, position, email address and phone number of your company representative; your answers about your connection to Polish and Philippine business, your expectations and your contribution; and your confirmations. PCCP also stores the date of the application, the language of the form, your browser type, and a one-way hash of your IP address that changes daily and is used only to limit repeated submissions. Your IP address itself is not stored.",
+        "If you email PCCP, PCCP receives your email address and whatever you choose to write.",
         "Like any web service, the hosting provider processes technical data needed to deliver pages, such as IP address, browser type, and the time of the request.",
       ],
     },
@@ -35,17 +36,17 @@ export const PRIVACY: Localized<PolicySection[]> = {
     {
       id: "access", heading: "Who can access it",
       paragraphs: [
-        "Authorized PCCP representatives. Service providers that help run the website: Cloudflare (hosting and, where enabled, cookieless analytics) and Google (for PCCP's online application form, if you use it).",
+        "Authorized PCCP representatives, including the Board of the Chamber when it reviews applications. Service providers that help run the website: Cloudflare (hosting, the database that stores membership applications, and, where enabled, cookieless analytics).",
         "Providers may process data outside the Philippines.",
       ],
     },
     {
       id: "retention", heading: "How long data is kept",
-      paragraphs: ["Retention periods: to be confirmed by PCCP."],
+      paragraphs: ["Retention periods, including how long membership applications are kept after a decision: to be confirmed by PCCP."],
     },
     {
       id: "security", heading: "Security",
-      paragraphs: ["The website is served over HTTPS with security headers. It contains no login and stores no personal data of its own."],
+      paragraphs: ["The website is served over HTTPS with security headers. Membership applications are sent over HTTPS and stored in a database that cannot be read from the public website; only authorized PCCP representatives will have access to it."],
     },
     {
       id: "rights", heading: "Your rights",
@@ -56,7 +57,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
       paragraphs: [
         "This website sets one functional item to remember your language choice (a first-party cookie and local storage entry named pccp-locale). It is not used for tracking and is not shared.",
         "Website analytics, where enabled, use Cloudflare Web Analytics, which is cookieless and does not track individuals across sites.",
-        "Links to LinkedIn, Instagram, and Google Forms lead to services with their own privacy policies.",
+        "Links to LinkedIn and Instagram lead to services with their own privacy policies.",
       ],
     },
     {
@@ -65,7 +66,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
     },
     {
       id: "version", heading: "Version and effective date",
-      paragraphs: ["Version: draft 1. Effective date: not yet approved."],
+      paragraphs: ["Version: draft 2. Effective date: not yet approved."],
     },
   ],
 };

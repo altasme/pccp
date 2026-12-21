@@ -1,9 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pccp-website",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the API runs Worker code; every page and file is served straight from Static Assets.
+    "run_worker_first": ["/api/*"]
+  },
+  // Membership applications (migrations/). The future admin panel reads this database.
+  "d1_databases": [{ "binding": "DB", "database_name": "pccp-website", "database_id": "6dceee2d-4bce-4230-80ff-417f59dbac1c", "migrations_dir": "migrations" }]
 }

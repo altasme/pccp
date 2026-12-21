@@ -40,8 +40,8 @@
     "body": "Napisz do PCCP i przedstaw swoją firmę."
   },
   "apply": {
-    "title": "Jak złożyć wniosek",
-    "lede": "Wnioski obsługuje bezpośrednio zespół PCCP. Na tej stronie nie ma formularza.",
+    "title": "Złóż wniosek o członkostwo",
+    "lede": "Złóż wniosek online w trzech krokach. Zarząd Izby rozpatruje każdy wniosek zgodnie ze Statutem.",
     "step1": "Wybierz kategorię",
     "step1b": "Wybierz odpowiednią kategorię. To tylko przygotuje Twoją wiadomość e-mail.",
     "step2": "Wyślij wiadomość do PCCP",
@@ -54,5 +54,99 @@
     "privacy": "Zobacz, jak przetwarzamy dane osobowe, w Polityce prywatności.",
     "category": "Kategoria",
     "mailBody": "Dzień dobry,\n\nChcę złożyć wniosek o członkostwo korporacyjne w imieniu mojej firmy.\n\nImię i nazwisko:\nFirma lub organizacja:\nKraj:\n"
+  },
+  "form": {
+    "title": "Złóż wniosek o członkostwo",
+    "intro": "Dziękujemy za zainteresowanie członkostwem w Polskiej Izbie Handlowej na Filipinach. Izba wspiera i rozwija powiązania gospodarcze, handlowe i inwestycyjne między Polską a Filipinami. Jako członek dołączasz do sieci przedsiębiorców i profesjonalistów, którzy budują długofalowe relacje biznesowe.",
+    "confidential": "Wszystkie informacje są traktowane jako poufne. Po otrzymaniu wniosku Zarząd Izby rozpatruje go zgodnie ze Statutem.",
+    "required": "Pola oznaczone gwiazdką są wymagane.",
+    "optional": "Opcjonalnie",
+    "stepOf": "Krok {{n}} z {{total}}",
+    "steps": {
+      "0": "Członkostwo i firma",
+      "1": "Przedstawiciel i motywacja",
+      "2": "Składki i oświadczenie"
+    },
+    "fee": {
+      "label": "Składka członkowska",
+      "amount": "30 000 PHP",
+      "note": "Istnieje jeden rodzaj członkostwa. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd."
+    },
+    "applicant": {
+      "legend": "Ty i Twoja firma"
+    },
+    "fields": {
+      "fullName": "Imię i nazwisko",
+      "email": "Adres e-mail",
+      "organization": "Nazwa organizacji lub firmy",
+      "phone": "Telefon służbowy",
+      "registrationNumber": "Numer rejestrowy",
+      "tin": "Numer identyfikacji podatkowej (TIN)",
+      "industry": "Branża lub sektor",
+      "address": "Adres firmy",
+      "website": "Strona internetowa",
+      "repName": "Imię i nazwisko",
+      "repPosition": "Stanowisko",
+      "repEmail": "Adres e-mail",
+      "repPhone": "Numer telefonu",
+      "connection": "Jaki jest Twój związek z polsko-filipińskim handlem, inwestycjami lub współpracą gospodarczą?",
+      "expectations": "Czego oczekujesz od członkostwa w PCCP?",
+      "contribution": "Jak możesz przyczynić się do rozwoju Izby i jej misji?",
+      "feesCommitment": "Zobowiązuję się do terminowego opłacania składek członkowskich zgodnie ze Statutem Izby.",
+      "declaration": "Oświadczam, że wszystkie informacje podane w formularzu są prawdziwe i kompletne.",
+      "privacyConsent": "Wyrażam zgodę na przetwarzanie przez PCCP informacji z tego formularza w celu rozpatrzenia mojego wniosku, zgodnie z"
+    },
+    "hints": {
+      "registrationNumber": "Na przykład numer rejestracji SEC.",
+      "expectations": "Na przykład nawiązywania kontaktów, dostępu do informacji rynkowych lub wsparcia w wejściu na rynek.",
+      "contribution": "Na przykład wiedzą ekspercką, swoją siecią kontaktów lub organizacją wydarzeń."
+    },
+    "rep": {
+      "legend": "Przedstawiciel firmy",
+      "hint": "Główna osoba kontaktowa. Wypełnij tylko, jeśli składasz wniosek w imieniu firmy lub organizacji."
+    },
+    "why": {
+      "legend": "Dlaczego składasz wniosek"
+    },
+    "fees": {
+      "legend": "Składki członkowskie",
+      "body": "Składka członkowska wynosi 30 000 PHP. Dane do płatności przekażemy po zatwierdzeniu wniosku przez Zarząd."
+    },
+    "declare": {
+      "legend": "Oświadczenie i zgoda"
+    },
+    "privacyLink": "Polityką prywatności",
+    "summary": "Składasz wniosek o członkostwo w imieniu: {{org}}",
+    "summaryEdit": "Zmień",
+    "next": "Dalej",
+    "back": "Wstecz",
+    "submit": "Wyślij wniosek",
+    "sending": "Wysyłanie wniosku",
+    "errors": {
+      "required": "Uzupełnij to pole.",
+      "requiredCheck": "Potwierdź, aby kontynuować.",
+      "email": "Wpisz adres e-mail, np. imie@firma.com.",
+      "phone": "Wpisz numer telefonu, używając cyfr, spacji i opcjonalnie znaku +.",
+      "url": "Wpisz adres strony, np. firma.com.",
+      "tooLong": "Ten tekst jest za długi. Skróć go.",
+      "summary_one": "Popraw 1 pole poniżej.",
+      "summary_few": "Popraw {{count}} pola poniżej.",
+      "summary_many": "Popraw {{count}} pól poniżej.",
+      "summary_other": "Popraw {{count}} pól poniżej.",
+      "rateLimited": "W ciągu ostatniej godziny otrzymaliśmy kilka wniosków z Twojego połączenia. Spróbuj ponownie później lub wyślij wniosek e-mailem do PCCP.",
+      "unavailable": "Nie udało się teraz wysłać wniosku. Twoje odpowiedzi są zachowane: spróbuj ponownie za kilka minut lub wyślij wniosek e-mailem do PCCP.",
+      "network": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane.",
+      "validation": "Niektóre odpowiedzi wymagają poprawy. Sprawdź ponownie kolejne kroki."
+    },
+    "success": {
+      "title": "Dziękujemy. Twój wniosek został wysłany.",
+      "body": "Zarząd Izby rozpatrzy go zgodnie ze Statutem, a zespół PCCP skontaktuje się z Tobą e-mailem.",
+      "ref": "Numer referencyjny",
+      "back": "Wróć do członkostwa"
+    },
+    "alt": {
+      "title": "Wolisz e-mail?",
+      "body": "Możesz też wysłać wniosek do PCCP e-mailem."
+    }
   }
 }
