@@ -4,5 +4,6 @@
   "main": "preview-worker/index.js",
   "compatibility_date": "2026-12-01",
   "kv_namespaces": [{ "binding": "SITE", "id": "__KV_ID__" }],
-  "d1_databases": [{ "binding": "DB", "database_name": "pccp-website", "database_id": "6dceee2d-4bce-4230-80ff-417f59dbac1c", "migrations_dir": "migrations" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "pccp-website", "database_id": "6dceee2d-4bce-4230-80ff-417f59dbac1c", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "pccp-website-media" }]
 }

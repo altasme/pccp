@@ -18,8 +18,8 @@ export const CONTACT = {
   hours: null as string | null,
   // Only links published on the legacy site's home page. Facebook is absent because none was supplied.
   socials: [
-    { platform: "linkedin" as const, url: "https://www.linkedin.com/company/polish-chamber-of-commerce-in-the-philippines-pccp/" },
-    { platform: "instagram" as const, url: "https://www.instagram.com/pccp_official/" },
+    { platform: "linkedin" as "linkedin" | "instagram" | "facebook", url: "https://www.linkedin.com/company/polish-chamber-of-commerce-in-the-philippines-pccp/" },
+    { platform: "instagram" as "linkedin" | "instagram" | "facebook", url: "https://www.instagram.com/pccp_official/" },
   ],
 };
 
@@ -49,9 +49,10 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 /**
  * Home hero slideshow, supplied by the client on 2026-12-21 (assets-src/hero). Order is set here; each slide shows for 4 s.
- * Files: public/assets/hero/slide-N-{900,1672}.webp, produced from assets-src/hero/slide-N.webp.
+ * Built-in keys "hero/slide-N" are public/assets/hero/slide-N-{900,1672}.webp (from assets-src/hero/slide-N.webp). The admin
+ * can replace the list with uploaded images ("media/<id>").
  */
-export const HERO_SLIDES: { base: string; position?: string }[] = [1, 2, 3, 4, 6, 7].map((n) => ({ base: `/assets/hero/slide-${n}` }));
+export const HERO_SLIDES: { key: string; position?: string }[] = [1, 2, 3, 4, 6, 7].map((n) => ({ key: `hero/slide-${n}` }));
 
 /** Membership fee payment by bank transfer. Bank details as published on PCCP's own membership Google Form (supplied
  *  by the client, 2026-12-21). They are shown only on the payment screen after an application is submitted. */

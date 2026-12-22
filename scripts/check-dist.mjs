@@ -26,7 +26,13 @@ for (const f of ["404.html", "sitemap.xml", "robots.txt", "_headers", "_redirect
   if (!existsSync(join(DIST, f))) fail(`missing ${f}`);
 }
 for (const bad of ["admin", "functions", "api", "cart", "checkout", "login", "account"]) {
-  if (existsSync(join(DIST, bad)) || existsSync(join(DIST, "en", bad))) fail(`forbidden path in dist: ${bad}`);
+  // The admin app (approved scope change, HANDOVER section 9) lives only at /admin, built by vite.admin.config.ts.
+  if ((bad !== "admin" && existsSync(join(DIST, bad))) || existsSync(join(DIST, "en", bad)) || existsSync(join(DIST, "pl", bad))) fail(`forbidden path in dist: ${bad}`);
+}
+if (existsSync(join(DIST, "admin"))) {
+  const extra = readdirSync(join(DIST, "admin")).filter((n) => n !== "index.html" && n !== "assets");
+  if (extra.length) fail(`unexpected files in dist/admin: ${extra.join(", ")}`);
+  if (!/name="robots" content="noindex/.test(readFileSync(join(DIST, "admin", "index.html"), "utf8"))) fail("dist/admin/index.html must be noindex");
 }
 const gate = existsSync(page("")) ? readFileSync(page(""), "utf8") : "";
 if (!/rel="canonical" href="[^"]+\/en\/"/.test(gate)) fail("language gate at / should canonicalize to /en/");

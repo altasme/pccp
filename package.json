@@ -5,15 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite-react-ssg build && node scripts/postbuild.mjs",
-    "build:preview": "tsc --noEmit && VITE_PCCP_PREVIEW=1 vite-react-ssg build && VITE_PCCP_PREVIEW=1 node scripts/postbuild.mjs",
+    "build": "tsc --noEmit && vite-react-ssg build && node scripts/postbuild.mjs && npm run build:extras",
+    "build:preview": "tsc --noEmit && VITE_PCCP_PREVIEW=1 vite-react-ssg build && VITE_PCCP_PREVIEW=1 node scripts/postbuild.mjs && VITE_PCCP_PREVIEW=1 npm run build:extras",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && python3 scripts/check-dashes.py && node scripts/check-dist.mjs",
     "images": "node scripts/prepare-images.mjs",
     "nav-check": "node scripts/nav-check.mjs",
     "preview": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "build:extras": "vite build --config vite.admin.config.ts && vite build --config vite.worker.config.ts",
+    "admin:seed": "node scripts/admin-seed.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "latest",

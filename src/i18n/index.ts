@@ -35,4 +35,8 @@ export function getI18n(locale: Locale): i18n {
   }
   return inst;
 }
+/** Drops the cached instances so the next getI18n() sees resources changed by applyContent() (src/content/runtime.ts). */
+export function resetI18n() {
+  for (const k of Object.keys(instances) as Locale[]) delete instances[k];
+}
 export { resources };

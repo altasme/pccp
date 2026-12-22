@@ -1,15 +1,12 @@
-// The only place components obtain content. Phase 1 returns the static modules; Phase 2 swaps CONTENT_SOURCE to "api"
-// and replaces these function bodies. Function signatures are async from day one so no page has to change.
+// The only place components obtain content. Values come from the built-in modules, overlaid with what PCCP publishes
+// in the admin panel (src/content/runtime.ts). Function signatures are async so no page has to change.
 import { CONTENT_SOURCE } from "./site";
-import { GOALS, MISSION, OVERVIEW, PROMISE, VISION } from "./pages/about";
-import { HISTORY } from "./pages/history";
-import { LEADERSHIP } from "./pages/leadership";
-import { MEMBERSHIP_BENEFITS, MEMBERSHIP_CATEGORIES } from "./pages/membership";
-import { PRIVACY, PRIVACY_VERSION } from "./pages/privacy";
+import { PRIVACY_VERSION } from "./pages/privacy";
+import { data, mergeNews } from "./runtime";
 import type { ActivityType, NewsItem, NewsSummary, TradeSlug } from "./types";
 
 // The news data is a separate chunk: it loads only when a page that lists news needs it.
-const loadNews = async () => (await import("./news")).NEWS;
+const loadNews = async () => mergeNews((await import("./news")).NEWS);
 
 function assertStatic() {
   if (CONTENT_SOURCE !== "static") throw new Error("CONTENT_SOURCE api is a Phase 2 feature and is not implemented in Phase 1.");
@@ -19,13 +16,13 @@ export const byDateDesc = (a: NewsItem, b: NewsItem) => (b.eventStart ?? b.date)
 
 export async function getAbout() {
   assertStatic();
-  return { overview: OVERVIEW, promise: PROMISE, mission: MISSION, vision: VISION };
+  return { overview: data("overview"), promise: data("promise"), mission: data("mission"), vision: data("vision") };
 }
-export async function getGoals() { assertStatic(); return [...GOALS].sort((a, b) => a.order - b.order); }
-export async function getHistory() { assertStatic(); return [...HISTORY].sort((a, b) => a.order - b.order); }
-export async function getLeadership() { assertStatic(); return [...LEADERSHIP].sort((a, b) => a.order - b.order); }
-export async function getMembership() { assertStatic(); return { categories: MEMBERSHIP_CATEGORIES, benefits: MEMBERSHIP_BENEFITS }; }
-export async function getPrivacy() { assertStatic(); return { sections: PRIVACY, version: PRIVACY_VERSION }; }
+export async function getGoals() { assertStatic(); return [...data("goals")].sort((a, b) => a.order - b.order); }
+export async function getHistory() { assertStatic(); return [...data("history")].sort((a, b) => a.order - b.order); }
+export async function getLeadership() { assertStatic(); return [...data("leadership")].sort((a, b) => a.order - b.order); }
+export async function getMembership() { assertStatic(); return { categories: data("membershipCategories"), benefits: data("membershipBenefits") }; }
+export async function getPrivacy() { assertStatic(); return { sections: data("privacy"), version: PRIVACY_VERSION }; }
 
 export function toSummary(n: NewsItem): NewsSummary {
   const text = [n.title.en, n.excerpt.en, ...(n.body.en ?? []).flatMap((b) => (b.type === "p" ? [b.text] : b.items))].join(" ").toLowerCase();

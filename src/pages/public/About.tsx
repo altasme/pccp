@@ -12,12 +12,13 @@ import type { Goal, Leader, Localized, Milestone } from "../../content/types";
 import { formatDate, formatDayMonth } from "../../lib/format";
 import { LLink, isFallback, pickAny, pickText, useLocale } from "../../lib/locale-context";
 import { Seo } from "../../lib/seo";
+import { slotImage } from "../../lib/image";
 
 const SECTION_LINKS = [
-  { to: "about/mission-vision", key: "nav.missionVision", img: "gallery/launch-welcome-address" },
-  { to: "about/goals", key: "nav.goals", img: "gallery/pavilion-opening" },
-  { to: "about/history", key: "nav.history", img: "gallery/launch-venue" },
-  { to: "about/leadership", key: "nav.leadership", img: "gallery/launch-address" },
+  { to: "about/mission-vision", key: "nav.missionVision", slot: "missionVision.hero" },
+  { to: "about/goals", key: "nav.goals", slot: "goals.hero" },
+  { to: "about/history", key: "nav.history", slot: "history.hero" },
+  { to: "about/leadership", key: "nav.leadership", slot: "leadership.hero" },
 ] as const;
 
 /* ---------- Overview ---------- */
@@ -34,7 +35,7 @@ export function Overview() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.about.title")} description={t("seo:seo.about.desc")} />
-      <PageHero image="gallery/launch-reception" eyebrow={t("common:nav.about")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }]} />
+      <PageHero image={slotImage("about.hero")} eyebrow={t("common:nav.about")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }]} />
       <section className="section">
         <div className="container-x grid gap-14 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
@@ -44,7 +45,7 @@ export function Overview() {
             <p className="mt-6 max-w-2xl font-display text-xl font-bold leading-snug tracking-tight text-navy">{pickText(d.promise, locale)}</p>
           </Reveal>
           <div className="content-start">
-            <Reveal delay={40}><div className="zoom overflow-hidden rounded-md"><Img k="gallery/launch-guests" alt="" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover" /></div></Reveal>
+            <Reveal delay={40}><div className="zoom overflow-hidden rounded-md"><Img k={slotImage("about.overview")} alt="" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover" /></div></Reveal>
             <Reveal delay={120}>
               <dl className="mt-10 border-t-2 border-navy">
                 <div className="grid gap-2 border-b border-navy/15 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
@@ -67,7 +68,7 @@ export function Overview() {
             {SECTION_LINKS.filter((l) => (l.to.endsWith("history") ? d.hasHistory : l.to.endsWith("leadership") ? d.hasLeadership : true)).map((l, i) => (
               <Reveal as="li" key={l.to} delay={i * 80}>
                 <LLink to={l.to} className="group block no-underline">
-                  <div className="overflow-hidden rounded-md"><Img k={l.img} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" /></div>
+                  <div className="overflow-hidden rounded-md"><Img k={slotImage(l.slot)} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" /></div>
                   <span className="mt-5 flex items-center justify-between gap-4 border-b border-navy/20 pb-4 font-display text-2xl font-extrabold tracking-[-0.02em] text-navy">
                     {t(`common:${l.key}`)}
                     <ArrowRight aria-hidden size={22} className="flex-none text-navy/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-red" />
@@ -97,7 +98,7 @@ export function MissionVision() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.missionVision.title")} description={t("seo:seo.missionVision.desc")} />
-      <PageHero image="gallery/launch-welcome-address" eyebrow={t("common:nav.about")} title={t("mv.title")} lede={t("mv.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.missionVision"), to: "about/mission-vision" }]} />
+      <PageHero image={slotImage("missionVision.hero")} eyebrow={t("common:nav.about")} title={t("mv.title")} lede={t("mv.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.missionVision"), to: "about/mission-vision" }]} />
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-4">
@@ -137,7 +138,7 @@ export function Goals() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.goals.title")} description={t("seo:seo.goals.desc")} />
-      <PageHero image="gallery/pavilion-opening" eyebrow={t("common:nav.about")} title={t("goals.title")} lede={t("goals.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.goals"), to: "about/goals" }]} />
+      <PageHero image={slotImage("goals.hero")} eyebrow={t("common:nav.about")} title={t("goals.title")} lede={t("goals.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.goals"), to: "about/goals" }]} />
       <section className="section">
         <div className="container-x">
           {goals.length === 0 ? <Placeholder id="PH-04" /> : (
@@ -169,7 +170,7 @@ export function History() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.history.title")} description={t("seo:seo.history.desc")} />
-      <PageHero image="gallery/launch-venue" eyebrow={t("common:nav.about")} title={t("history.title")} lede={t("history.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.history"), to: "about/history" }]} />
+      <PageHero image={slotImage("history.hero")} eyebrow={t("common:nav.about")} title={t("history.title")} lede={t("history.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.history"), to: "about/history" }]} />
       <section className="section">
         <div className="container-x grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <div>
@@ -189,7 +190,7 @@ export function History() {
           </ol>
           <p className="mt-14 border-t border-line pt-5 text-sm text-slate">{t("history.note")}</p>
           </div>
-          <div className="hidden lg:block"><div className="zoom sticky top-32"><Img k="news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/03" alt="" sizes="40vw" className="aspect-[4/5] w-full object-cover" /></div></div>
+          <div className="hidden lg:block"><div className="zoom sticky top-32"><Img k={slotImage("history.side")} alt="" sizes="40vw" className="aspect-[4/5] w-full object-cover" /></div></div>
         </div>
       </section>
     </>
@@ -205,7 +206,7 @@ export function Leadership() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.leadership.title")} description={t("seo:seo.leadership.desc")} />
-      <PageHero image="gallery/launch-address" eyebrow={t("common:nav.about")} title={t("leadership.title")} lede={t("leadership.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.leadership"), to: "about/leadership" }]} />
+      <PageHero image={slotImage("leadership.hero")} eyebrow={t("common:nav.about")} title={t("leadership.title")} lede={t("leadership.lede")} crumbs={[{ label: t("common:nav.about"), to: "about" }, { label: t("common:nav.leadership"), to: "about/leadership" }]} />
       <section className="section">
         <div className="container-x">
           <ul className="grid gap-14 sm:grid-cols-2 lg:grid-cols-3">

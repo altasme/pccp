@@ -7,7 +7,7 @@ import { splitPath } from "../../lib/locale";
 import { LLink, useLocale } from "../../lib/locale-context";
 import { Clocks } from "../sections/Clocks";
 import { ClosingBand } from "../sections/ClosingBand";
-import { InstagramIcon, LinkedInIcon } from "../ui/Icons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from "../ui/Icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
@@ -31,7 +31,7 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
             <div className="mt-6 flex gap-3">
               {CONTACT.socials.map((s) => (
                 <a key={s.platform} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(`channels.${s.platform}`)} (${t("btn.openLink")})`} className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/40 text-white transition-colors hover:bg-white hover:text-navy">
-                  {s.platform === "linkedin" ? <LinkedInIcon /> : <InstagramIcon />}
+                  {s.platform === "linkedin" ? <LinkedInIcon /> : s.platform === "facebook" ? <FacebookIcon /> : <InstagramIcon />}
                 </a>
               ))}
             </div>

@@ -34,6 +34,8 @@ export type NewsItem = {
   topics: TradeSlug[];
   images: { key: string; alt: Localized }[];
   sourceUrl: string;
+  /** Set on posts written in the admin panel. Their share image is the cover photo (built-in articles have a generated one). */
+  origin?: "admin";
 };
 
 export type Leader = {

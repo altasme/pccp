@@ -5,6 +5,7 @@ import { track } from "../../lib/analytics";
 import { useLocale } from "../../lib/locale-context";
 import { ButtonExternal, ButtonLink } from "../ui/Button";
 import { Img } from "../ui/Img";
+import { slotImage } from "../../lib/image";
 
 /** The invitation that closes every page: a full-bleed photograph of the PCCP community under a navy scrim. */
 export function ClosingBand() {
@@ -13,7 +14,7 @@ export function ClosingBand() {
   const email = mailto(contactSubject(locale));
   return (
     <div className="relative isolate overflow-hidden border-b border-white/15">
-      <Img k="gallery/community-gathering" alt="" sizes="100vw" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_35%]" />
+      <Img k={slotImage("global.closing")} alt="" sizes="100vw" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_35%]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-navy-deep/40" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep/80 via-transparent to-transparent" />
       <div aria-hidden className="grain grain-static" />

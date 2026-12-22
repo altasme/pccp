@@ -13,6 +13,7 @@ import { track } from "../../lib/analytics";
 import { applySubject, mailto } from "../../lib/cta";
 import { pickAny, pickText, useLocale } from "../../lib/locale-context";
 import { Seo } from "../../lib/seo";
+import { slotImage } from "../../lib/image";
 
 type Data = { categories: MembershipCategory[]; benefits: Localized[] };
 export async function loader(): Promise<Data> { return getMembership(); }
@@ -25,7 +26,7 @@ export function Membership() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.membership.title")} description={t("seo:seo.membership.desc")} />
-      <PageHero image="gallery/launch-networking" eyebrow={t("common:nav.membership")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }]}>
+      <PageHero image={slotImage("membership.hero")} eyebrow={t("common:nav.membership")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }]}>
         <ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "membership_hero" })}>{t("common:btn.applyMembership")}</ButtonLink>
       </PageHero>
       <section className="section">
@@ -38,7 +39,7 @@ export function Membership() {
         <section className="dark-surface relative isolate overflow-hidden bg-navy-deep text-white" aria-labelledby="benefits">
           <div className="grid lg:grid-cols-12">
             <div className="relative min-h-[20rem] overflow-hidden lg:col-span-5 lg:min-h-full">
-              <Img k="news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/03" alt="" sizes="(min-width: 1024px) 42vw, 100vw" className="absolute inset-0 h-full w-full object-cover object-[60%_40%]" />
+              <Img k={slotImage("membership.benefits")} alt="" sizes="(min-width: 1024px) 42vw, 100vw" className="absolute inset-0 h-full w-full object-cover object-[60%_40%]" />
             </div>
             <div className="px-[clamp(1.5rem,5vw,6rem)] py-[clamp(4rem,8vw,7rem)] lg:col-span-7">
               <Reveal>
@@ -121,7 +122,7 @@ export function Apply() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.apply.title")} description={t("seo:seo.apply.desc")} />
-      <PageHero image="gallery/launch-conversation" eyebrow={t("common:nav.membership")} title={t("apply.title")} lede={t("apply.lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }, { label: t("common:nav.apply"), to: "membership/apply" }]} />
+      <PageHero image={slotImage("apply.hero")} eyebrow={t("common:nav.membership")} title={t("apply.title")} lede={t("apply.lede")} crumbs={[{ label: t("common:nav.membership"), to: "membership" }, { label: t("common:nav.apply"), to: "membership/apply" }]} />
       <section className="section bg-warm">
         <div className="container-x">
           <MembershipForm emailHref={href} email={CONTACT.email} />

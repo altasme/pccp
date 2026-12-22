@@ -1,8 +1,9 @@
 // TEMPORARY preview host. Serves the files of dist/ from Workers KV, applying _headers and _redirects.
+// Routing (form API, admin, rendering from published content) is shared with production: worker/serve.ts.
 // Used only because wrangler's Static Assets upload returns 401 inside the build session (the proxy replaces the
 // upload-session token). Production uses wrangler.jsonc (Workers Static Assets). Delete this folder and the KV
 // namespace after Workers Builds is connected.
-import { handleApi, isApi } from "../worker/api.ts";
+import { route } from "../worker/serve.ts";
 
 const TYPES = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
@@ -47,7 +48,19 @@ export default {
   async fetch(request, env) {
     await loadRules(env);
     const url = new URL(request.url);
-    if (isApi(url)) return handleApi(request, env);
+    const read = async (p) => { const b = await getFile(env, p); return b ? new TextDecoder().decode(b) : null; };
+    const fetchAsset = async (p) => {
+      const b = await getFile(env, p);
+      if (!b) return null;
+      return new Response(b, { headers: { "Content-Type": TYPES[p.split(".").pop().toLowerCase()] || "application/octet-stream", ...(p.startsWith("/admin/assets/") ? { "Cache-Control": "public, max-age=31536000, immutable" } : {}) } });
+    };
+    const routed = await route(request, env, read, fetchAsset);
+    if (routed) {
+      if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return routed;
+      const out = new Response(routed.body, routed);
+      for (const rule of headerRules) if (matches(rule.pattern, url.pathname)) for (const [k, v] of rule.headers) if (k.toLowerCase() !== "cache-control" || !out.headers.has(k)) out.headers.set(k, v);
+      return out;
+    }
     let path = decodeURIComponent(url.pathname);
     const hit = redirects.get(url.pathname) || redirects.get(path);
     if (hit) {

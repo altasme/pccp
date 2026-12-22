@@ -11,6 +11,7 @@ import type { ActivityType, NewsSummary } from "../../content/types";
 import { formatDate } from "../../lib/format";
 import { LLink, isFallback, pickText, useLocale } from "../../lib/locale-context";
 import { Seo } from "../../lib/seo";
+import { slotImage } from "../../lib/image";
 
 type Data = { upcoming: NewsSummary[]; past: NewsSummary[] };
 export async function loader(): Promise<Data> { return getActivities(); }
@@ -56,7 +57,7 @@ export function Events() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.events.title")} description={t("seo:seo.events.desc")} />
-      <PageHero image="gallery/it-business-summit-2026" eyebrow={t("common:nav.events")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.events"), to: "events" }]} />
+      <PageHero image={slotImage("events.hero")} eyebrow={t("common:nav.events")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.events"), to: "events" }]} />
       <section className="section" aria-labelledby="upcoming">
         <div className="container-x">
           <h2 id="upcoming" className="h2 !text-[clamp(1.6rem,3vw,2.4rem)]">{t("upcoming")}</h2>

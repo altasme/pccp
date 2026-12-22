@@ -42,7 +42,7 @@ writeFileSync(
 // 3. robots.txt
 writeFileSync(
   join(DIST, "robots.txt"),
-  PREVIEW ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  PREVIEW ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`,
 );
 
 // 4. Security headers. CSP allows inline scripts because prerendered pages embed hydration data and JSON-LD.

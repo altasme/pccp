@@ -8,6 +8,7 @@ import { track } from "../../lib/analytics";
 import { contactSubject, mailto } from "../../lib/cta";
 import { LLink, useLocale } from "../../lib/locale-context";
 import { Seo } from "../../lib/seo";
+import { slotImage } from "../../lib/image";
 
 export function Contact() {
   const { t } = useTranslation(["contact", "common", "seo"]);
@@ -18,7 +19,7 @@ export function Contact() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.contact.title")} description={t("seo:seo.contact.desc")} />
-      <PageHero image="gallery/launch-toast" eyebrow={t("common:nav.contact")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.contact"), to: "contact" }]}>
+      <PageHero image={slotImage("contact.hero")} eyebrow={t("common:nav.contact")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.contact"), to: "contact" }]}>
         {email && CONTACT.email && <ButtonExternal href={email} variant="red" icon={<Mail size={18} aria-hidden />} onClick={() => track("contact_click", { channel: "email" })}>{t("email.cta")}</ButtonExternal>}
       </PageHero>
       <section className="section bg-warm">

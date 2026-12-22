@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
+import { heroSources } from "../../lib/image";
 
-export type HeroSlide = { base: string; position?: string };
+export type HeroSlide = { key: string; position?: string };
 type Props = { slides: HeroSlide[]; interval?: number };
 
-const src = (base: string, w: number) => `${base}-${w}.webp`;
-const srcSet = (base: string) => `${src(base, 900)} 900w, ${src(base, 1672)} 1672w`;
 
 /**
  * Full-bleed photographic slideshow. Each slide crossfades in and drifts slowly (zoom and pan) while it is shown; a row of thin
@@ -39,9 +38,8 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
         const active = i === index;
         return (
           <img
-            key={s.base}
-            src={src(s.base, 1672)}
-            srcSet={srcSet(s.base)}
+            key={`${s.key}-${i}`}
+            {...heroSources(s.key)}
             sizes="100vw"
             alt=""
             width={1672}
@@ -58,7 +56,7 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
       {slides.length > 1 && (
         <div className="absolute right-5 top-6 z-20 flex gap-1.5 sm:right-8 sm:top-8">
           {slides.map((s, i) => (
-            <span key={s.base} className="relative h-[3px] w-6 overflow-hidden rounded-full bg-white/30 sm:w-8">
+            <span key={`${s.key}-${i}`} className="relative h-[3px] w-6 overflow-hidden rounded-full bg-white/30 sm:w-8">
               <span className={`slide-bar absolute inset-0 origin-left bg-white ${i < index ? "is-done" : ""} ${i === index && moving ? "is-running" : ""} ${i === index && !moving ? "is-done" : ""}`} />
             </span>
           ))}

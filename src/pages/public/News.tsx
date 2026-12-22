@@ -15,6 +15,7 @@ import type { NewsCategory, NewsItem, NewsSummary } from "../../content/types";
 import { formatDate } from "../../lib/format";
 import { LLink, isFallback, pickAny, pickText, useLocale } from "../../lib/locale-context";
 import { abs, Seo } from "../../lib/seo";
+import { imageSrc, slotImage } from "../../lib/image";
 
 const PAGE_SIZE = 6;
 export async function listLoader(): Promise<NewsSummary[]> { return getNewsList(); }
@@ -46,7 +47,7 @@ export function NewsList() {
   return (
     <>
       <Seo locale={locale} title={t("seo:seo.news.title")} description={t("seo:seo.news.desc")} />
-      <PageHero image="news/president-nawrockis-historic-visit-to-the-philippines-a-proud-moment-for-pccp/03" eyebrow={t("common:nav.news")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.news"), to: "news" }]} />
+      <PageHero image={slotImage("news.hero")} eyebrow={t("common:nav.news")} title={t("title")} lede={t("lede")} crumbs={[{ label: t("common:nav.news"), to: "news" }]} />
       <section className="section">
         <div className="container-x">
           {all.length === 0 ? <p className="text-lg text-slate">{t("empty")}</p> : (
@@ -103,14 +104,15 @@ export function Article() {
   const english = isFallback(item.body, locale);
   const hero = item.images[0];
   const desc = pickText(item.excerpt, locale);
+  const og = item.origin === "admin" && item.images[0] ? imageSrc(item.images[0].key, 1600) : `/og/news/${item.slug}.jpg`;
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: title, datePublished: item.date, inLanguage: locale === "pl" && !english ? "pl-PL" : "en",
-    image: [abs(`/og/news/${item.slug}.jpg`)], author: { "@type": "Organization", name: ORG.name }, publisher: { "@type": "Organization", name: ORG.name, logo: { "@type": "ImageObject", url: abs("/brand/pccp-logo.png") } },
+    image: [abs(og)], author: { "@type": "Organization", name: ORG.name }, publisher: { "@type": "Organization", name: ORG.name, logo: { "@type": "ImageObject", url: abs("/brand/pccp-logo.png") } },
     mainEntityOfPage: abs(`/${locale}/news/${item.slug}/`),
   };
   return (
     <>
-      <Seo locale={locale} title={title} description={desc} image={`/og/news/${item.slug}.jpg`} ogType="article" published={item.date} jsonLd={[ld]} />
+      <Seo locale={locale} title={title} description={desc} image={og} ogType="article" published={item.date} jsonLd={[ld]} />
       <section className="dark-surface relative isolate overflow-hidden bg-navy-deep text-white">
         <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div className="hero-in">

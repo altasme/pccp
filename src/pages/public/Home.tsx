@@ -15,6 +15,7 @@ import { formatDate } from "../../lib/format";
 import { LLink, isFallback, pickText, useLocale } from "../../lib/locale-context";
 import { abs, Seo } from "../../lib/seo";
 import { track } from "../../lib/analytics";
+import { slotImage } from "../../lib/image";
 
 type Data = {
   overview: Localized<string[]>;
@@ -26,7 +27,6 @@ export async function loader(): Promise<Data> {
   return { overview: about.overview, news: news.slice(0, 3), leaders, categories: membership.categories, benefits: membership.benefits };
 }
 
-const DOES_PHOTOS = ["gallery/launch-networking", "gallery/poland-pavilion", "gallery/launch-address", "news/pccp-facilitated-polish-delegation-visits-batangas-city-to-explore-business-and-investment-opportunities/04", "gallery/it-business-summit-2026", "gallery/launch-guests"];
 const DOES = [0, 1, 2, 3, 4, 5] as const;
 const HERO_LINKS = [
   { to: "membership", key: "common:nav.membership" },
@@ -94,7 +94,7 @@ export function Component() {
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-16">
           <Reveal className="lg:col-span-6">
             <figure>
-              <div className="zoom overflow-hidden"><Img k="news/launch-hero" alt={t("intro.imageAlt")} sizes="(min-width: 1024px) 58vw, 100vw" className="aspect-[3/2] w-full object-cover lg:aspect-[4/3]" /></div>
+              <div className="zoom overflow-hidden"><Img k={slotImage("home.intro")} alt={t("intro.imageAlt")} sizes="(min-width: 1024px) 58vw, 100vw" className="aspect-[3/2] w-full object-cover lg:aspect-[4/3]" /></div>
               <figcaption className="mt-3 text-sm text-slate">{t("intro.caption")}</figcaption>
             </figure>
           </Reveal>
@@ -126,7 +126,7 @@ export function Component() {
           <ul className="mt-14 border-t-2 border-navy">
             {DOES.map((i) => (
               <Reveal as="li" key={i} className="group grid items-center gap-5 border-b border-navy/20 py-7 md:grid-cols-[11rem_1fr_1fr] md:gap-10 md:py-8">
-                <div className="hidden overflow-hidden rounded-md md:block"><Img k={DOES_PHOTOS[i]} alt="" sizes="11rem" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" /></div>
+                <div className="hidden overflow-hidden rounded-md md:block"><Img k={slotImage(`home.does.${i}`)} alt="" sizes="11rem" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" /></div>
                 <h3 className="font-display text-[clamp(1.7rem,3vw,2.7rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-navy">{t(`does.items.${i}.title`)}</h3>
                 <p className="max-w-lg text-lg text-slate">{t(`does.items.${i}.body`)}</p>
               </Reveal>
@@ -161,7 +161,7 @@ export function Component() {
       <section className="dark-surface relative isolate overflow-hidden bg-navy-deep text-white">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[22rem] overflow-hidden lg:min-h-full">
-            <Img k="news/celebrating-the-launch-of-the-polish-chamber-of-commerce-in-the-philippines-pccp/03" alt={t("membership.imageAlt")} sizes="(min-width: 1024px) 50vw, 100vw" className="hero-zoom absolute inset-0 h-full w-full object-cover object-[60%_40%]" />
+            <Img k={slotImage("home.membership")} alt={t("membership.imageAlt")} sizes="(min-width: 1024px) 50vw, 100vw" className="hero-zoom absolute inset-0 h-full w-full object-cover object-[60%_40%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/50 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy-deep/30" />
           </div>
           <div className="px-[clamp(1.5rem,5vw,6rem)] py-[clamp(4rem,8vw,7.5rem)]">

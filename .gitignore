@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-worker
 .wrangler
 .dev.vars
 # Legacy images are re-fetched by npm run images; client-supplied originals are kept in git.

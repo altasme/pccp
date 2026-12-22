@@ -7,9 +7,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Only the API runs Worker code; every page and file is served straight from Static Assets.
-    "run_worker_first": ["/api/*"]
+    // The Worker sees every request first: it renders pages from content published in the admin panel and serves
+    // the admin app; everything else falls through to Static Assets (worker/index.ts).
+    "run_worker_first": true
   },
-  // Membership applications (migrations/). The future admin panel reads this database.
-  "d1_databases": [{ "binding": "DB", "database_name": "pccp-website", "database_id": "6dceee2d-4bce-4230-80ff-417f59dbac1c", "migrations_dir": "migrations" }]
+  // Membership applications, admin users and sessions, published content, news and media records (migrations/).
+  "d1_databases": [{ "binding": "DB", "database_name": "pccp-website", "database_id": "6dceee2d-4bce-4230-80ff-417f59dbac1c", "migrations_dir": "migrations" }],
+  // Images uploaded in the admin panel, served at /media/.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "pccp-website-media" }]
 }

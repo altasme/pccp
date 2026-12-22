@@ -5,7 +5,7 @@ import type { Localized } from "../types";
 // The legacy site's privacy page was a generic template that described shops, payments, Matomo and Facebook plugins
 // this website does not use, so it was not carried over.
 export type PolicySection = { id: string; heading: string; paragraphs: string[]; list?: string[] };
-export const PRIVACY_VERSION = "draft-3";
+export const PRIVACY_VERSION = "draft-4";
 export const PRIVACY: Localized<PolicySection[]> = {
   pl: null,
   en: [
@@ -36,7 +36,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
     {
       id: "access", heading: "Who can access it",
       paragraphs: [
-        "Authorized PCCP representatives, including the Board of the Chamber when it reviews applications. Service providers that help run the website: Cloudflare (hosting, the database that stores membership applications, and, where enabled, cookieless analytics).",
+        "Authorized PCCP representatives, including the Board of the Chamber when it reviews applications. They read applications in a password-protected administration area of this website, which records who changed what. Service providers that help run the website: Cloudflare (hosting, the database that stores membership applications, storage for images published on the website, and, where enabled, cookieless analytics).",
         "Providers may process data outside the Philippines.",
       ],
     },
@@ -67,7 +67,7 @@ export const PRIVACY: Localized<PolicySection[]> = {
     },
     {
       id: "version", heading: "Version and effective date",
-      paragraphs: ["Version: draft 3. Effective date: not yet approved."],
+      paragraphs: ["Version: draft 4. Effective date: not yet approved."],
     },
   ],
 };
