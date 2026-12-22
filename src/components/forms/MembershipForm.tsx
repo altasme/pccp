@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Check, Copy, Loader2, Printer } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Link2, Loader2, Mail, Printer, RotateCcw } from "lucide-react";
 import {
-  API_PATH, HONEYPOT, MEMBERSHIP_TYPES, PAYMENT_API_PATH, PAYMENT_FIELDS, STEP_KEYS, STEPS, TEXT_FIELDS,
-  applies, isOptional, normalize, normalizePayment, validate, validatePayment,
+  API_PATH, HONEYPOT, MEMBERSHIP_TYPES, PAYMENT_API_PATH, PAYMENT_FIELDS, STATUS_API_PATH, STEP_KEYS, STEPS, TEXT_FIELDS,
+  applies, isOptional, normalize, normalizePayment, parsePayFragment, payLink, validate, validatePayment,
   type ErrorCode, type Errors, type FieldName, type PaymentErrors, type PaymentField, type TextField,
 } from "../../lib/membership-form";
 import { PAYMENT } from "../../content/site";
@@ -12,7 +12,8 @@ import { track } from "../../lib/analytics";
 import { LLink, useLocale } from "../../lib/locale-context";
 
 type Values = Record<string, string | boolean>;
-type Result = { id: string; reference: string; token: string; email: string };
+type PayState = "awaiting" | "reported" | "confirmed" | "refunded";
+type Result = { id: string; reference: string; token: string; email: string; paymentStatus?: PayState };
 type Status = { kind: "idle" | "sending" } | { kind: "error"; code: string };
 
 const DRAFT_KEY = "pccp-membership-draft";
@@ -23,6 +24,22 @@ const INPUT =
   "block w-full rounded-[6px] border border-[#7A8899] bg-white px-4 py-3 text-base text-ink placeholder:text-slate/70 transition-[border-color,box-shadow] duration-200 hover:border-navy focus:border-navy focus:outline-none focus:ring-[3px] focus:ring-navy/20 aria-[invalid=true]:border-red aria-[invalid=true]:ring-red/15";
 const H2 = "font-display text-[clamp(1.7rem,2.8vw,2.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy outline-none";
 const LEGEND = "font-display text-lg font-extrabold tracking-[-0.01em] text-navy";
+
+/** The submitted application is kept on this device (localStorage) so the applicant can come back and pay later;
+ *  the personal payment link (payLink) reopens it on any device. The unsent draft stays in the tab only. */
+const device = {
+  get<T>(k: string): T | null { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } },
+  set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage may be blocked */ } },
+  del(k: string) { try { localStorage.removeItem(k); } catch { /* ignore */ } },
+};
+async function fetchStatus(id: string, token: string): Promise<{ ok: true; reference: string; paymentStatus: PayState; email: string } | { ok: false; error: string }> {
+  try {
+    const res = await fetch(STATUS_API_PATH, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token }) });
+    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; paymentStatus?: PayState; email?: string; error?: string };
+    if (res.ok && body.ok && body.reference) return { ok: true, reference: body.reference, paymentStatus: body.paymentStatus ?? "awaiting", email: body.email ?? "" };
+    return { ok: false, error: body.error === "forbidden" ? "payLink" : "unavailable" };
+  } catch { return { ok: false, error: "network" }; }
+}
 
 const session = {
   get<T>(k: string): T | null { try { const v = sessionStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } },
@@ -43,6 +60,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [result, setResult] = useState<Result | null>(null);
   const [showRep, setShowRep] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [startedAt, setStartedAt] = useState("");
   const top = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -54,8 +72,32 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
   useEffect(() => {
     setEnhanced(true);
     setStartedAt(String(Date.now()));
-    const done = session.get<Result>(RESULT_KEY);
-    if (done) { setResult(done); return; }
+    // Pay later: a personal payment link reopens the saved application on any device.
+    const link = parsePayFragment(window.location.hash);
+    if (link) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      setOpening(true);
+      void fetchStatus(link.id, link.token).then((r) => {
+        setOpening(false);
+        if (r.ok) {
+          const res: Result = { id: link.id, token: link.token, reference: r.reference, email: r.email, paymentStatus: r.paymentStatus };
+          device.set(RESULT_KEY, res);
+          setResult(res);
+          requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" }));
+        } else setStatus({ kind: "error", code: r.error });
+      });
+      return;
+    }
+    const done = device.get<Result>(RESULT_KEY) ?? session.get<Result>(RESULT_KEY);
+    if (done) {
+      setResult(done);
+      // Refresh the payment state: PCCP may have confirmed the transfer since.
+      if (done.token) void fetchStatus(done.id, done.token).then((r) => {
+        if (r.ok) { const n = { ...done, paymentStatus: r.paymentStatus }; device.set(RESULT_KEY, n); setResult(n); }
+        else if (r.error === "payLink") { device.del(RESULT_KEY); session.del(RESULT_KEY); setResult(null); }
+      });
+      return;
+    }
     const draft = session.get<{ values: Values; step: number; reached: number }>(DRAFT_KEY);
     if (draft) {
       setValues(draft.values);
@@ -123,9 +165,9 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; reference?: string; token?: string; error?: string; errors?: Errors };
       if (res.ok && body.ok && body.id && body.reference) {
         track("membership_form_submit", { type });
-        const r = { id: body.id, reference: body.reference, token: body.token || "", email: String(values.email || "") };
+        const r: Result = { id: body.id, reference: body.reference, token: body.token || "", email: String(values.email || ""), paymentStatus: "awaiting" };
         session.del(DRAFT_KEY);
-        session.set(RESULT_KEY, r);
+        device.set(RESULT_KEY, r);
         setResult(r);
         setStatus({ kind: "idle" });
         requestAnimationFrame(() => { top.current?.scrollIntoView({ block: "start" }); top.current?.querySelector<HTMLElement>("[data-pay-heading]")?.focus({ preventScroll: true }); });
@@ -214,11 +256,20 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
     </div>
   );
 
+  if (opening) {
+    return (
+      <div ref={top} id="application" role="status" className="flex scroll-mt-28 items-center gap-3 bg-white p-10 text-[1.0125rem] text-slate">
+        <Loader2 aria-hidden className="h-5 w-5 animate-spin text-navy" />{t("form.pay.opening")}
+      </div>
+    );
+  }
+
   if (result) {
     return (
       <div ref={top} id="application" className="grid scroll-mt-28 gap-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-14">
         {rail}
-        <div className="min-w-0">{mobileProgress}<Payment result={result} fee={fee} /></div>
+        <div className="min-w-0">{mobileProgress}<Payment result={result} fee={fee} onReported={() => { const n: Result = { ...result, paymentStatus: "reported" }; device.set(RESULT_KEY, n); setResult(n); }}
+          onNew={() => { device.del(RESULT_KEY); session.del(RESULT_KEY); session.del(DRAFT_KEY); setResult(null); setValues({}); setStep(0); setReached(0); setStartedAt(String(Date.now())); scrollTop(); }} /></div>
       </div>
     );
   }
@@ -467,8 +518,13 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
 }
 
 /** Shown after a successful submission: how to pay, the reference, and a short form to report the transfer. */
-function Payment({ result, fee }: { result: Result; fee: string }) {
+function Payment({ result, fee, onReported, onNew }: { result: Result; fee: string; onReported: () => void; onNew: () => void }) {
   const { t } = useTranslation("membership");
+  const locale = useLocale();
+  const [link, setLink] = useState("");
+  useEffect(() => { if (result.token) setLink(payLink(window.location.origin, locale, result.id, result.token)); }, [result.id, result.token, locale]);
+  const paid = result.paymentStatus === "confirmed";
+  const reported = result.paymentStatus === "reported";
   const [vals, setVals] = useState<Record<PaymentField, string>>({ paidOn: "", bankReference: "", payerName: "" });
   const [errs, setErrs] = useState<PaymentErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -485,7 +541,7 @@ function Payment({ result, fee }: { result: Result; fee: string }) {
     try {
       const res = await fetch(PAYMENT_API_PATH, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...p, id: result.id, token: result.token }) });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: PaymentErrors };
-      if (res.ok && body.ok) { setState("done"); track("membership_payment_report"); return; }
+      if (res.ok && body.ok) { setState("done"); onReported(); track("membership_payment_report"); return; }
       if (body.errors) { setErrs(body.errors); setState("idle"); return; }
       setErr(body.error === "forbidden" ? "forbidden" : "unavailable");
       setState("error");
@@ -506,10 +562,10 @@ function Payment({ result, fee }: { result: Result; fee: string }) {
       <section className="bg-white p-6 sm:p-10 lg:p-12">
         <p className="flex items-center gap-3 text-sm font-semibold text-navy">
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white"><Check aria-hidden className="h-4 w-4" /></span>
-          {t("form.pay.received")}
+          {t(paid ? "form.pay.paidBadge" : "form.pay.received")}
         </p>
-        <h2 data-pay-heading tabIndex={-1} className={`mt-6 ${H2}`}>{t("form.pay.title")}</h2>
-        <p className="mt-4 max-w-2xl text-[1.0125rem] text-slate">{t("form.pay.lede")}</p>
+        <h2 data-pay-heading tabIndex={-1} className={`mt-6 ${H2}`}>{t(paid ? "form.pay.paidTitle" : "form.pay.title")}</h2>
+        <p className="mt-4 max-w-2xl text-[1.0125rem] text-slate">{t(paid ? "form.pay.paidLede" : "form.pay.lede")}</p>
 
         <div className="mt-10 grid gap-px overflow-hidden rounded-[6px] bg-line sm:grid-cols-2">
           <div className="bg-navy p-6 text-white">
@@ -543,9 +599,39 @@ function Payment({ result, fee }: { result: Result; fee: string }) {
         </div>
       </section>
 
+      {link && !paid && (
+        <section className="bg-white p-6 sm:p-10 lg:p-12 print:hidden" aria-labelledby="pay-later-title">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+            <div>
+              <h3 id="pay-later-title" className="font-display text-[1.45rem] font-extrabold tracking-[-0.02em] text-navy">{t("form.pay.laterTitle")}</h3>
+              <p className="mt-3 text-[1.0125rem] text-slate">{t("form.pay.laterBody")}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-sm font-semibold text-navy"><Link2 aria-hidden className="h-4 w-4" />{t("form.pay.linkLabel")}</p>
+              <p className="mt-2 break-all rounded-[6px] border border-line bg-warm px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">{link}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <CopyButton value={link} what={t("form.pay.linkLabel")} />
+                {result.email && (
+                  <a
+                    href={`mailto:${result.email}?subject=${encodeURIComponent(t("form.pay.mailSubject", { ref: result.reference }))}&body=${encodeURIComponent(t("form.pay.mailBody", { ref: result.reference, link, fee }))}`}
+                    onClick={() => track("membership_pay_link_email")}
+                    className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-[6px] px-3 text-sm font-semibold text-navy transition-colors hover:bg-warm"
+                  ><Mail aria-hidden className="h-4 w-4" />{t("form.pay.mailMe")}</a>
+                )}
+              </div>
+              <p className="mt-3 text-sm text-slate">{t("form.pay.linkPrivate")}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="bg-white p-6 sm:p-10 lg:p-12 print:hidden">
-        <h3 className="font-display text-[1.45rem] font-extrabold tracking-[-0.02em] text-navy">{t("form.pay.report.title")}</h3>
-        {state === "done" ? (
+        <h3 className="font-display text-[1.45rem] font-extrabold tracking-[-0.02em] text-navy">{t(paid ? "form.pay.report.paidTitle" : "form.pay.report.title")}</h3>
+        {paid ? (
+          <p role="status" className="mt-4 flex items-start gap-3 text-[1.0125rem] text-ink">
+            <Check aria-hidden className="mt-1 h-5 w-5 flex-none text-navy" />{t("form.pay.report.confirmed", { ref: result.reference })}
+          </p>
+        ) : state === "done" || (reported && state === "idle" && !vals.paidOn) ? (
           <p role="status" className="mt-4 flex items-start gap-3 text-[1.0125rem] text-ink">
             <Check aria-hidden className="mt-1 h-5 w-5 flex-none text-navy" />{t("form.pay.report.done", { ref: result.reference })}
           </p>
@@ -579,7 +665,7 @@ function Payment({ result, fee }: { result: Result; fee: string }) {
               <button type="submit" disabled={state === "sending"} className="btn btn-primary disabled:cursor-wait disabled:opacity-80">
                 {state === "sending" ? <><Loader2 aria-hidden className="h-4 w-4 animate-spin" />{t("form.pay.report.sending")}</> : t("form.pay.report.submit")}
               </button>
-              <p className="max-w-md text-sm text-slate">{t("form.pay.later")}</p>
+              {!link && <p className="max-w-md text-sm text-slate">{t("form.pay.later")}</p>}
             </div>
           </form>
         )}
@@ -595,7 +681,10 @@ function Payment({ result, fee }: { result: Result; fee: string }) {
             </li>
           ))}
         </ol>
-        <div className="mt-8"><LLink to="membership" className="link-arrow">{t("form.backToMembership")}<ArrowRight aria-hidden className="h-4 w-4" /></LLink></div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <LLink to="membership" className="link-arrow">{t("form.backToMembership")}<ArrowRight aria-hidden className="h-4 w-4" /></LLink>
+          <button type="button" onClick={onNew} className="inline-flex items-center gap-2 text-sm font-semibold text-slate underline-offset-4 hover:text-navy hover:underline"><RotateCcw aria-hidden className="h-4 w-4" />{t("form.pay.newApplication")}</button>
+        </div>
       </section>
     </div>
   );

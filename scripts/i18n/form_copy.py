@@ -106,13 +106,31 @@ _f('errors.unavailable', "Your application could not be sent right now. Your ans
    "Nie udało się teraz wysłać wniosku. Twoje odpowiedzi są zachowane: spróbuj ponownie za kilka minut lub wyślij wniosek e-mailem do PCCP.")
 _f('errors.network', "We could not reach the server. Check your connection and try again. Your answers are still here.",
    "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane.")
+_f('errors.payLink', "This payment link could not be opened. Check that you copied the whole link, or email PCCP with your reference.",
+   "Nie udało się otworzyć tego linku do płatności. Sprawdź, czy skopiowano cały link, lub napisz do PCCP, podając numer referencyjny.")
 _f('errors.forbidden', "This payment report could not be matched to your application. Please email PCCP with your reference.",
    "Nie udało się powiązać zgłoszenia płatności z Twoim wnioskiem. Napisz do PCCP, podając numer referencyjny.")
 
-_f('pay.received', "Application received", "Wniosek otrzymany")
-_f('pay.title', "Complete your membership payment.", "Opłać składkę członkowską.")
-_f('pay.lede', "Pay the membership fee by bank transfer to the Chamber's account below. Write your reference in the transfer details so PCCP can match the payment to your application.",
-   "Opłać składkę przelewem na poniższe konto Izby. Wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem.")
+_f('pay.received', "Application saved", "Wniosek zapisany")
+_f('pay.title', "Pay now, or whenever you are ready.", "Zapłać teraz lub w dogodnym momencie.")
+_f('pay.lede', "Your application is saved with PCCP. Pay the membership fee by bank transfer to the Chamber's account below, now or later, and write your reference in the transfer details so PCCP can match the payment to your application.",
+   "Twój wniosek jest zapisany w PCCP. Opłać składkę przelewem na poniższe konto Izby, teraz lub później, i wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem.")
+_f('pay.paidBadge', "Membership fee received", "Składka otrzymana")
+_f('pay.paidTitle', "Your membership fee is paid.", "Twoja składka członkowska jest opłacona.")
+_f('pay.paidLede', "PCCP has confirmed your transfer. The Board reviews your application and the PCCP team contacts you by email.",
+   "PCCP potwierdziła Twój przelew. Zarząd rozpatruje wniosek, a zespół PCCP skontaktuje się z Tobą e-mailem.")
+_f('pay.opening', "Opening your application", "Otwieranie wniosku")
+_f('pay.laterTitle', "Paying later?", "Zapłacisz później?")
+_f('pay.laterBody', "Nothing more to do today. This device remembers your application, and your personal payment link brings you back to this page from any device, to see the account details and tell PCCP once you have paid.",
+   "Na dziś to wszystko. To urządzenie zapamięta Twój wniosek, a osobisty link do płatności przywróci tę stronę na dowolnym urządzeniu: zobaczysz dane konta i zgłosisz PCCP wykonanie przelewu.")
+_f('pay.linkLabel', "Your payment link", "Twój link do płatności")
+_f('pay.linkPrivate', "Keep it private: anyone with the link can see your reference and report a payment for it.",
+   "Zachowaj go dla siebie: każdy, kto ma ten link, zobaczy numer referencyjny i może zgłosić płatność.")
+_f('pay.mailMe', "Email the link to me", "Wyślij mi link e-mailem")
+_f('pay.mailSubject', "PCCP membership application {{ref}}: payment link", "Wniosek o członkostwo PCCP {{ref}}: link do płatności")
+_f('pay.mailBody', "My PCCP membership application is saved under reference {{ref}}. Membership fee: {{fee}}, by bank transfer.\n\nPayment link (account details and payment report):\n{{link}}",
+   "Mój wniosek o członkostwo w PCCP jest zapisany pod numerem {{ref}}. Składka członkowska: {{fee}}, przelewem.\n\nLink do płatności (dane konta i zgłoszenie płatności):\n{{link}}")
+_f('pay.newApplication', "Start a new application", "Rozpocznij nowy wniosek")
 _f('pay.reference', "Your reference", "Twój numer referencyjny")
 _f('pay.referenceHint', "Use this as the transfer reference or message.", "Użyj go jako tytułu przelewu.")
 _f('pay.amount', "Amount", "Kwota")
@@ -141,6 +159,8 @@ _f('pay.hints.payerName', "Only if it differs from the name on your application.
 _f('pay.report.submit', "Send payment details", "Wyślij dane płatności")
 _f('pay.report.sending', "Sending", "Wysyłanie")
 _f('pay.report.done', "Thank you. Your payment details are recorded against {{ref}}.", "Dziękujemy. Dane płatności zostały zapisane dla wniosku {{ref}}.")
+_f('pay.report.paidTitle', "Payment confirmed", "Płatność potwierdzona")
+_f('pay.report.confirmed', "PCCP has received the membership fee for {{ref}}. Thank you.", "PCCP otrzymała składkę członkowską dla wniosku {{ref}}. Dziękujemy.")
 _f('pay.later', "Not ready to pay now? Keep your reference and the account details; you can make the transfer later.",
    "Nie możesz zapłacić teraz? Zachowaj numer referencyjny i dane konta; przelew możesz wykonać później.")
 

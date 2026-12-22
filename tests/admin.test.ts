@@ -6,6 +6,8 @@ import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, expect, it } from "vitest";
 import { handleAdmin, slugify } from "../worker/admin";
 import { hashPassword, passwordProblems, b64 } from "../worker/auth";
+import { handleApi } from "../worker/api";
+import { parsePayFragment, payLink } from "../src/lib/membership-form";
 import type { D1, D1Stmt } from "../worker/types";
 
 const ORIGIN = "https://pccp.test";
@@ -173,5 +175,40 @@ describe("password rules", () => {
   it("slugifies titles for article URLs", () => {
     expect(slugify("Poland & the Philippines: 50 Years!")).toBe("poland-the-philippines-50-years");
     expect(slugify("Łódź Business Forum")).toBe("lodz-business-forum");
+  });
+});
+
+describe("pay later", () => {
+  it("saves the application at submit and reopens it from the personal payment link", async () => {
+    const { db } = d1();
+    const apply = await handleApi(new Request(`${ORIGIN}/api/membership-applications`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        membershipType: "individual", fullName: "Jan Kowalski", email: "jan@example.com", phone: "+48 22 123 4567", organization: "", position: "",
+        registrationNumber: "", tin: "123-456-789-000", industry: "Consulting", address: "Warsaw", website: "", connection: "Trade.", expectations: "Contacts.",
+        contribution: "Know-how.", feesCommitment: true, declaration: true, privacyConsent: true, locale: "pl", startedAt: Date.now() - 60_000,
+      }),
+    }), { DB: db });
+    expect(apply.status).toBe(201);
+    const { id, token, reference } = (await apply.json()) as { id: string; token: string; reference: string };
+
+    const link = payLink(ORIGIN, "pl", id, token);
+    expect(link.startsWith(`${ORIGIN}/pl/membership/apply/#pay=`)).toBe(true);
+    expect(parsePayFragment(new URL(link).hash)).toEqual({ id, token });
+    expect(parsePayFragment("#pay=nonsense")).toBeNull();
+
+    const status = (tok: string) => handleApi(new Request(`${ORIGIN}/api/membership-applications/status`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token: tok }),
+    }), { DB: db });
+    const ok = await status(token);
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toMatchObject({ ok: true, reference, paymentStatus: "awaiting", feeCentavos: 3_000_000 });
+    expect((await status("z".repeat(32))).status).toBe(403);
+
+    const report = await handleApi(new Request(`${ORIGIN}/api/membership-applications/payment`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token, paidOn: "2026-12-21", bankReference: "BDO-1" }),
+    }), { DB: db });
+    expect(report.status).toBe(200);
+    expect(await (await status(token)).json()).toMatchObject({ paymentStatus: "reported" });
   });
 });

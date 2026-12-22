@@ -150,3 +150,11 @@ export const HONEYPOT = "faxNumber";
 export const MIN_FILL_MS = 4000;
 export const API_PATH = "/api/membership-applications";
 export const PAYMENT_API_PATH = "/api/membership-applications/payment";
+/** Reopens a saved application from the applicant's personal payment link (id and token, never in a query string). */
+export const STATUS_API_PATH = "/api/membership-applications/status";
+/** The personal payment link: the id and token travel in the fragment, so they never reach a server log or Referer. */
+export const payLink = (origin: string, locale: string, id: string, token: string) => `${origin}/${locale}/membership/apply/#pay=${id}.${token}`;
+export function parsePayFragment(hash: string): { id: string; token: string } | null {
+  const m = /^#pay=([0-9a-f-]{36})\.([A-Za-z0-9_-]{20,64})$/.exec(hash);
+  return m ? { id: m[1], token: m[2] } : null;
+}

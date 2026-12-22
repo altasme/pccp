@@ -363,10 +363,23 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.errors.rateLimited` | We received several applications from your connection in the last hour. Please try again later, or email your application to PCCP. | W ciągu ostatniej godziny otrzymaliśmy kilka wniosków z Twojego połączenia. Spróbuj ponownie później lub wyślij wniosek e-mailem do PCCP. |
 | `form.errors.unavailable` | Your application could not be sent right now. Your answers are still here: please try again in a few minutes, or email your application to PCCP. | Nie udało się teraz wysłać wniosku. Twoje odpowiedzi są zachowane: spróbuj ponownie za kilka minut lub wyślij wniosek e-mailem do PCCP. |
 | `form.errors.network` | We could not reach the server. Check your connection and try again. Your answers are still here. | Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane. |
+| `form.errors.payLink` | This payment link could not be opened. Check that you copied the whole link, or email PCCP with your reference. | Nie udało się otworzyć tego linku do płatności. Sprawdź, czy skopiowano cały link, lub napisz do PCCP, podając numer referencyjny. |
 | `form.errors.forbidden` | This payment report could not be matched to your application. Please email PCCP with your reference. | Nie udało się powiązać zgłoszenia płatności z Twoim wnioskiem. Napisz do PCCP, podając numer referencyjny. |
-| `form.pay.received` | Application received | Wniosek otrzymany |
-| `form.pay.title` | Complete your membership payment. | Opłać składkę członkowską. |
-| `form.pay.lede` | Pay the membership fee by bank transfer to the Chamber's account below. Write your reference in the transfer details so PCCP can match the payment to your application. | Opłać składkę przelewem na poniższe konto Izby. Wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem. |
+| `form.pay.received` | Application saved | Wniosek zapisany |
+| `form.pay.title` | Pay now, or whenever you are ready. | Zapłać teraz lub w dogodnym momencie. |
+| `form.pay.lede` | Your application is saved with PCCP. Pay the membership fee by bank transfer to the Chamber's account below, now or later, and write your reference in the transfer details so PCCP can match the payment to your application. | Twój wniosek jest zapisany w PCCP. Opłać składkę przelewem na poniższe konto Izby, teraz lub później, i wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem. |
+| `form.pay.paidBadge` | Membership fee received | Składka otrzymana |
+| `form.pay.paidTitle` | Your membership fee is paid. | Twoja składka członkowska jest opłacona. |
+| `form.pay.paidLede` | PCCP has confirmed your transfer. The Board reviews your application and the PCCP team contacts you by email. | PCCP potwierdziła Twój przelew. Zarząd rozpatruje wniosek, a zespół PCCP skontaktuje się z Tobą e-mailem. |
+| `form.pay.opening` | Opening your application | Otwieranie wniosku |
+| `form.pay.laterTitle` | Paying later? | Zapłacisz później? |
+| `form.pay.laterBody` | Nothing more to do today. This device remembers your application, and your personal payment link brings you back to this page from any device, to see the account details and tell PCCP once you have paid. | Na dziś to wszystko. To urządzenie zapamięta Twój wniosek, a osobisty link do płatności przywróci tę stronę na dowolnym urządzeniu: zobaczysz dane konta i zgłosisz PCCP wykonanie przelewu. |
+| `form.pay.linkLabel` | Your payment link | Twój link do płatności |
+| `form.pay.linkPrivate` | Keep it private: anyone with the link can see your reference and report a payment for it. | Zachowaj go dla siebie: każdy, kto ma ten link, zobaczy numer referencyjny i może zgłosić płatność. |
+| `form.pay.mailMe` | Email the link to me | Wyślij mi link e-mailem |
+| `form.pay.mailSubject` | PCCP membership application {{ref}}: payment link | Wniosek o członkostwo PCCP {{ref}}: link do płatności |
+| `form.pay.mailBody` | My PCCP membership application is saved under reference {{ref}}. Membership fee: {{fee}}, by bank transfer.  Payment link (account details and payment report): {{link}} | Mój wniosek o członkostwo w PCCP jest zapisany pod numerem {{ref}}. Składka członkowska: {{fee}}, przelewem.  Link do płatności (dane konta i zgłoszenie płatności): {{link}} |
+| `form.pay.newApplication` | Start a new application | Rozpocznij nowy wniosek |
 | `form.pay.reference` | Your reference | Twój numer referencyjny |
 | `form.pay.referenceHint` | Use this as the transfer reference or message. | Użyj go jako tytułu przelewu. |
 | `form.pay.amount` | Amount | Kwota |
@@ -387,6 +400,8 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.pay.report.submit` | Send payment details | Wyślij dane płatności |
 | `form.pay.report.sending` | Sending | Wysyłanie |
 | `form.pay.report.done` | Thank you. Your payment details are recorded against {{ref}}. | Dziękujemy. Dane płatności zostały zapisane dla wniosku {{ref}}. |
+| `form.pay.report.paidTitle` | Payment confirmed | Płatność potwierdzona |
+| `form.pay.report.confirmed` | PCCP has received the membership fee for {{ref}}. Thank you. | PCCP otrzymała składkę członkowską dla wniosku {{ref}}. Dziękujemy. |
 | `form.pay.fields.paidOn` | Date of transfer | Data przelewu |
 | `form.pay.fields.bankReference` | Bank transaction reference | Numer transakcji w banku |
 | `form.pay.fields.payerName` | Name on the paying account | Nazwa rachunku, z którego wysłano przelew |

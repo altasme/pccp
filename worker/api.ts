@@ -1,10 +1,11 @@
 // Website API, shared by the production Worker (worker/index.ts) and the temporary preview Worker.
 //   POST /api/membership-applications           store a new application (status "new", payment "awaiting")
 //   POST /api/membership-applications/payment   the applicant reports their bank transfer
-// Both validate with the same rules as the form (src/lib/membership-form.ts) and write to D1 (binding DB). There is
-// no read endpoint: nothing stored here can be fetched from the public website. The admin panel will read D1.
+//   POST /api/membership-applications/status    the applicant reopens their saved application to pay later
+// They validate with the same rules as the form (src/lib/membership-form.ts) and write to D1 (binding DB). The only
+// read is "status", which needs the application's one-time token and returns its reference and payment state alone.
 import {
-  API_PATH, HONEYPOT, MEMBERSHIP_FEE_CENTAVOS, MIN_FILL_MS, PAYMENT_API_PATH,
+  API_PATH, HONEYPOT, MEMBERSHIP_FEE_CENTAVOS, MIN_FILL_MS, PAYMENT_API_PATH, STATUS_API_PATH,
   normalize, normalizePayment, shortRef, validate, validatePayment,
 } from "../src/lib/membership-form";
 
@@ -29,7 +30,7 @@ function token() {
 }
 
 const strip = (p: string) => p.replace(/\/$/, "");
-export function isApi(url: URL) { const p = strip(url.pathname); return p === API_PATH || p === PAYMENT_API_PATH; }
+export function isApi(url: URL) { const p = strip(url.pathname); return p === API_PATH || p === PAYMENT_API_PATH || p === STATUS_API_PATH; }
 
 async function readBody(request: Request, isForm: boolean): Promise<Record<string, unknown> | Response> {
   try {
@@ -44,7 +45,8 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
   if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return json(403, { ok: false, error: "origin" });
-  return strip(url.pathname) === PAYMENT_API_PATH ? reportPayment(request, env) : apply(request, env, url);
+  const p = strip(url.pathname);
+  return p === PAYMENT_API_PATH ? reportPayment(request, env) : p === STATUS_API_PATH ? status(request, env) : apply(request, env, url);
 }
 
 async function apply(request: Request, env: ApiEnv, url: URL): Promise<Response> {
@@ -93,6 +95,26 @@ async function apply(request: Request, env: ApiEnv, url: URL): Promise<Response>
     return fail(503, "unavailable");
   }
   return isForm ? back(`sent=${encodeURIComponent(reference)}`) : json(201, { ok: true, id, reference, token: payToken });
+}
+
+/** Pay later: the applicant's link carries the application id and its token; this returns what the payment screen
+ *  needs (reference, fee, payment state, first name for the greeting) and nothing else of the application. */
+async function status(request: Request, env: ApiEnv): Promise<Response> {
+  const raw = await readBody(request, false);
+  if (raw instanceof Response) return raw;
+  const id = typeof raw.id === "string" ? raw.id : "";
+  const tok = typeof raw.token === "string" ? raw.token : "";
+  if (!/^[0-9a-f-]{36}$/.test(id) || tok.length < 20 || tok.length > 64) return json(403, { ok: false, error: "forbidden" });
+  if (!env.DB) return json(503, { ok: false, error: "unavailable" });
+  try {
+    const row = await env.DB.prepare(
+      "SELECT reference, fee_centavos, payment_status, status, email FROM membership_applications WHERE id = ? AND payment_token_hash = ?",
+    ).bind(id, await sha256(tok)).first<{ reference: string; fee_centavos: number; payment_status: string; status: string; email: string }>();
+    if (!row) return json(403, { ok: false, error: "forbidden" });
+    return json(200, { ok: true, reference: row.reference, feeCentavos: row.fee_centavos, paymentStatus: row.payment_status, withdrawn: row.status === "archived" || row.status === "declined", email: row.email });
+  } catch {
+    return json(503, { ok: false, error: "unavailable" });
+  }
 }
 
 async function reportPayment(request: Request, env: ApiEnv): Promise<Response> {
