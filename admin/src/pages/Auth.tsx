@@ -63,7 +63,7 @@ export function Login({ onLogin }: { onLogin: (u: User) => void }) {
         <Field label="Password" htmlFor="p"><PasswordInput id="p" value={password} onChange={setPassword} autoComplete="current-password" /></Field>
         <Button type="submit" variant="navy" size="lg" busy={busy} disabled={!username || !password} icon={<Lock size={16} />}>Sign in</Button>
       </form>
-      <p className="mt-10 text-xs leading-relaxed text-mute">For authorized PCCP staff only. Forgot your password? Ask another administrator, or Altaventures, to reset it.</p>
+      <p className="mt-10 text-xs leading-relaxed text-mute">For authorized PCCP staff only. Forgot your password? Altaventures can reset it for you.</p>
     </AuthFrame>
   );
 }
