@@ -22,7 +22,7 @@ export function ClosingBand() {
         <div className="max-w-3xl">
           <h2 className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">{t("home:cta.title")}</h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">{t("home:cta.body")}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="cta-row mt-10 flex flex-wrap gap-3 sm:gap-4">
             <ButtonLink to="contact" variant="red">{t("common:btn.contactPccp")}</ButtonLink>
             {email && CONTACT.email && <ButtonExternal href={email} variant="ghost-light" onClick={() => track("contact_click", { channel: "email" })}>{CONTACT.email}</ButtonExternal>}
           </div>

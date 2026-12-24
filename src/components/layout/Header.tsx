@@ -1,6 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation } from "react-router-dom";
 import { routePath, splitPath } from "../../lib/locale";
@@ -58,6 +58,7 @@ export function Header({ flags }: { flags: Flags }) {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { rest } = splitPath(pathname);
   const bar = useRef<HTMLDivElement>(null);
   const nav = buildNav(flags);
 
@@ -105,45 +106,66 @@ export function Header({ flags }: { flags: Flags }) {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-[60] bg-navy-deep/60" />
-              <Dialog.Content className="dark-surface fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-navy-deep text-white" aria-describedby={undefined}>
+              <Dialog.Content className="fixed inset-0 z-[70] flex flex-col bg-white text-ink" aria-describedby={undefined}>
                 <Dialog.Title className="sr-only">{t("nav.menu")}</Dialog.Title>
-                <div className="container-x flex h-20 flex-none items-center justify-between">
-                  <Logo height={38} plate />
-                  <Dialog.Close className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/30 text-white" aria-label={t("nav.closeMenu")}>
+                <div className="container-x flex h-[4.5rem] flex-none items-center justify-between border-b border-line">
+                  <Logo height={34} />
+                  <Dialog.Close className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-navy" aria-label={t("nav.closeMenu")}>
                     <X size={22} aria-hidden />
                   </Dialog.Close>
                 </div>
-                <nav aria-label={t("nav.primary")} className="container-x flex-1 pb-10 pt-4">
+                <nav aria-label={t("nav.primary")} className="container-x flex-1 overflow-y-auto overscroll-contain pb-8 pt-2">
                   <ul>
                     {nav.map((item) => (
-                      <li key={item.id} className="border-b border-white/10 py-5">
+                      <li key={item.id} className="border-b border-line">
                         {item.children ? (
-                          <>
-                            <p className="font-display text-2xl font-extrabold tracking-tight text-white">{t(item.label)}</p>
-                            <ul className="mt-3 ml-1 grid border-l border-white/20">
-                              {item.children.map((c) => (
+                          <MobileGroup label={t(item.label)} active={item.children.some((c) => rest.replace(/\/$/, "").startsWith(c.to))}>
+                            {item.children.map((c) => {
+                              const current = rest.replace(/\/$/, "") === c.to;
+                              return (
                                 <li key={c.to}>
-                                  <LLink to={c.to} className="block min-h-[2.75rem] py-2.5 pl-5 text-[1.05rem] text-white/85 no-underline transition-colors hover:text-white active:text-white">{t(c.label)}</LLink>
+                                  <LLink to={c.to} aria-current={current ? "page" : undefined}
+                                    className={`flex min-h-[3rem] items-center gap-3 rounded-[6px] px-3 text-[1.0625rem] no-underline transition-colors active:bg-warm ${current ? "bg-warm font-semibold text-navy" : "text-ink"}`}>
+                                    {current && <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-red" />}{t(c.label)}
+                                  </LLink>
                                 </li>
-                              ))}
-                            </ul>
-                          </>
+                              );
+                            })}
+                          </MobileGroup>
                         ) : (
-                          <LLink to={item.to ?? ""} className="block font-display text-2xl font-extrabold tracking-tight text-white no-underline">{t(item.label)}</LLink>
+                          <LLink to={item.to ?? ""} className="flex min-h-[4rem] items-center font-display text-[1.375rem] font-extrabold tracking-[-0.02em] text-navy no-underline">{t(item.label)}</LLink>
                         )}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-10 flex flex-wrap items-center gap-4">
-                    <ButtonLink to="membership/apply" variant="red" arrow={false} onClick={() => track("membership_apply_click", { channel: "mobile_menu" })}>{t("btn.becomeMember")}</ButtonLink>
-                    <LanguageSwitcher tone="dark" />
-                  </div>
                 </nav>
+                <div className="flex-none border-t border-line bg-white pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+                  <div className="container-x flex items-center gap-4">
+                    <ButtonLink to="membership/apply" variant="red" arrow={false} className="flex-1" onClick={() => track("membership_apply_click", { channel: "mobile_menu" })}>{t("btn.becomeMember")}</ButtonLink>
+                    <LanguageSwitcher />
+                  </div>
+                </div>
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
         </div>
       </div>
     </header>
+  );
+}
+
+/** A collapsible group in the phone menu: a large heading row that opens its links; the current section starts open. */
+function MobileGroup({ label, active, children }: { label: string; active: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(active);
+  const id = useId();
+  return (
+    <>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
+        className="flex min-h-[4rem] w-full items-center justify-between gap-4 text-left font-display text-[1.375rem] font-extrabold tracking-[-0.02em] text-navy">
+        {label}
+        <ChevronDown aria-hidden size={22} className={`flex-none text-slate transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <ul id={id} hidden={!open} className="-mx-3 pb-4">{children}</ul>
+    </>
   );
 }

@@ -24,8 +24,8 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
     <footer className="dark-surface relative overflow-hidden bg-navy-deep text-white">
       {!onHome && <ClosingBand />}
       <div className="container-x relative pb-8 pt-16 md:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 lg:col-span-1">
             <LLink to="" aria-label={t("brand.homeLabel")}><Logo height={46} plate /></LLink>
             <p className="mt-6 max-w-sm text-white/75">{t("brand.descriptor")}</p>
             <div className="mt-6 flex gap-3">
@@ -54,7 +54,7 @@ export function Footer({ flags }: { flags: { hasHistory: boolean; hasLeadership:
               <li><LLink to="membership/apply" className={col}>{t("nav.apply")}</LLink></li>
             </ul>
           </nav>
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className={head}>{t("footer.contact")}</h2>
             <ul className="space-y-3 text-[0.95rem] text-white/80">
               {CONTACT.email && email && (

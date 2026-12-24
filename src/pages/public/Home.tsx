@@ -69,7 +69,7 @@ export function Component() {
           <div className="hero-in max-w-5xl">
             <h1 className="display hero-text text-white" style={{ fontSize: "clamp(2.4rem, 4.9vw, 4.5rem)" }}><RiseWords text={t("hero.title")} /></h1>
             <p className="lede hero-text mt-6 max-w-[36rem] !text-white">{t("hero.body")}</p>
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="cta-row mt-8 flex flex-wrap gap-3 sm:mt-9 sm:gap-4">
               <ButtonLink to="membership" variant="red">{t("common:btn.exploreMembership")}</ButtonLink>
               <ButtonLink to="about" variant="ghost-light">{t("common:btn.discoverPccp")}</ButtonLink>
             </div>
@@ -96,7 +96,7 @@ export function Component() {
             <h2 className="h2" style={{ fontSize: "clamp(2.1rem, 3.6vw, 3.2rem)" }}>{t("news.title")}</h2>
             <div className="flex flex-wrap gap-x-7 gap-y-2"><LLink to="news" className="link-arrow">{t("common:btn.viewAll")}</LLink><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
           </Reveal>
-          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
+          <ul className="snap-row mt-10 md:mt-12 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-12">
             {data.news.map((n, i) => (
               <Reveal as="li" key={n.slug} delay={i * 90}>
                 <LLink to={`news/${n.slug}`} lang={isFallback(n.title, locale) ? "en" : undefined} className="group block no-underline">
@@ -171,7 +171,7 @@ export function Component() {
                 <div className="mt-6"><LLink to="about/leadership" className="link-arrow">{t("leadership.cta")}</LLink></div>
               </Reveal>
             </div>
-            <ul className="mt-12 grid grid-cols-3 gap-3 sm:gap-6 md:gap-8 [&>li]:min-w-0">
+            <ul className="snap-row mt-10 [--snap-w:62%] md:mt-12 md:grid md:grid-cols-3 md:gap-8 [&>li]:min-w-0">
               {data.leaders.map((l, i) => (
                 <Reveal as="li" key={l.id} delay={i * 110}><LeaderCard leader={l} size="sm" /></Reveal>
               ))}
@@ -200,7 +200,7 @@ export function Component() {
                 </Reveal>
               ))}
             </ul>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="cta-row mt-10 flex flex-wrap gap-3 sm:gap-4">
               <ButtonLink to="membership/apply" variant="red" onClick={() => track("membership_apply_click", { channel: "home" })}>{t("common:btn.applyMembership")}</ButtonLink>
               <ButtonLink to="membership" variant="ghost-light">{t("common:btn.exploreMembership")}</ButtonLink>
             </div>

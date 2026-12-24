@@ -36,7 +36,7 @@ export function PageHero({ title, lede, crumbs = [], children, image }: Props) {
         <div className="hero-in max-w-3xl lg:max-w-[52%]">
           <h1 className="display text-white" style={{ fontSize: "clamp(2.4rem, 5vw, 4.4rem)" }}><RiseWords text={title} step={55} /></h1>
           {lede && <p className="lede mt-6">{lede}</p>}
-          {children && <div className="mt-8 flex flex-wrap gap-4">{children}</div>}
+          {children && <div className="cta-row mt-8 flex flex-wrap gap-3 sm:gap-4">{children}</div>}
         </div>
         {photo && <Img k={photo} alt="" sizes="100vw" className="mt-10 aspect-[16/8] w-full rounded-xl object-cover lg:hidden" />}
       </div>
