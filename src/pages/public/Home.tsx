@@ -89,7 +89,30 @@ export function Component() {
         </nav>
       </section>
 
-      {/* 2. Introduction: one real launch photograph, a direct statement and a short register of verified facts */}
+      {/* 2. Latest from the chamber, straight after the hero: three photo-led stories on a warm ground */}
+      <section className="section bg-warm">
+        <div className="container-x">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6 border-b border-navy/15 pb-8">
+            <h2 className="h2" style={{ fontSize: "clamp(2.1rem, 3.6vw, 3.2rem)" }}>{t("news.title")}</h2>
+            <div className="flex flex-wrap gap-x-7 gap-y-2"><LLink to="news" className="link-arrow">{t("common:btn.viewAll")}</LLink><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
+          </Reveal>
+          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {data.news.map((n, i) => (
+              <Reveal as="li" key={n.slug} delay={i * 90}>
+                <LLink to={`news/${n.slug}`} lang={isFallback(n.title, locale) ? "en" : undefined} className="group block no-underline">
+                  <div className="overflow-hidden">
+                    <Img k={n.cover.key} alt={pickText(n.cover.alt, locale)} sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  </div>
+                  <time dateTime={n.date} className="mt-5 block text-sm font-semibold text-slate">{formatDate(n.date, locale)}</time>
+                  <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-navy group-hover:underline">{pickText(n.title, locale)}</h3>
+                </LLink>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3. Introduction: one real launch photograph, a direct statement and a short register of verified facts */}
       <section className="section overflow-hidden">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-16">
           <Reveal className="lg:col-span-6">
@@ -182,29 +205,6 @@ export function Component() {
               <ButtonLink to="membership" variant="ghost-light">{t("common:btn.exploreMembership")}</ButtonLink>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 9. Latest from the chamber: three photo-led stories */}
-      <section className="section">
-        <div className="container-x">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6 border-b border-navy/15 pb-8">
-            <h2 className="h2" style={{ fontSize: "clamp(2.1rem, 3.6vw, 3.2rem)" }}>{t("news.title")}</h2>
-            <div className="flex flex-wrap gap-x-7 gap-y-2"><LLink to="news" className="link-arrow">{t("common:btn.viewAll")}</LLink><LLink to="events" className="link-arrow">{t("events.cta")}</LLink></div>
-          </Reveal>
-          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
-            {data.news.map((n, i) => (
-              <Reveal as="li" key={n.slug} delay={i * 90}>
-                <LLink to={`news/${n.slug}`} lang={isFallback(n.title, locale) ? "en" : undefined} className="group block no-underline">
-                  <div className="overflow-hidden">
-                    <Img k={n.cover.key} alt={pickText(n.cover.alt, locale)} sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                  </div>
-                  <time dateTime={n.date} className="mt-5 block text-sm font-semibold text-slate">{formatDate(n.date, locale)}</time>
-                  <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-navy group-hover:underline">{pickText(n.title, locale)}</h3>
-                </LLink>
-              </Reveal>
-            ))}
-          </ul>
         </div>
       </section>
 
