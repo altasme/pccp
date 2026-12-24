@@ -52,7 +52,7 @@ export const DEFAULT_LOCALE: Locale = "en";
  * Built-in keys "hero/slide-N" are public/assets/hero/slide-N-{900,1672}.webp (from assets-src/hero/slide-N.webp). The admin
  * can replace the list with uploaded images ("media/<id>").
  */
-export const HERO_SLIDES: { key: string; position?: string }[] = [1, 3, 4, 7, 2].map((n) => ({ key: `hero/slide-${n}` }));
+export const HERO_SLIDES: { key: string; position?: string; mobileKey?: string | null }[] = [1, 3, 4, 7, 2].map((n) => ({ key: `hero/slide-${n}`, mobileKey: `hero/slide-${n}` }));
 
 /** Membership fee payment by bank transfer. Bank details as published on PCCP's own membership Google Form (supplied
  *  by the client, 2026-12-21). They are shown only on the payment screen after an application is submitted. */

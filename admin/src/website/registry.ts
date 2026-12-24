@@ -100,9 +100,9 @@ export const DATA_SCHEMA: Record<DataKey, { label: string; hint?: string; field:
     } },
   },
   heroSlides: {
-    label: "Hero slideshow", hint: "Shown in this order, 4 seconds each. Wide landscape photos work best (16:9).",
+    label: "Hero slideshow", hint: "Shown in this order, 4 seconds each. Photo: wide 16:9 (at least 2560 x 1440). Phone photo: a tall 9:16 version (for example 1080 x 1920) shown on phones instead of cropping the wide one.",
     field: { t: "list", label: "Slides", title: (_v, i) => `Slide ${i + 1}`, make: () => ({ key: "" }),
-      item: { t: "obj", fields: { key: { t: "image", label: "Photo" }, position: { t: "text", label: "Focus point (optional)", hint: "Which part stays in view on narrow screens, for example 50% 30%.", nullable: true } } } },
+      item: { t: "obj", fields: { key: { t: "image", label: "Photo" }, mobileKey: { t: "image", label: "Phone photo, tall 9:16 (optional)", nullable: true }, position: { t: "text", label: "Focus point (optional)", hint: "Which part stays in view on narrow screens, for example 50% 30%.", nullable: true } } } },
   },
   overview: { label: "Who we are", field: { t: "locParas", label: "Paragraphs" } },
   promise: { label: "Highlighted statement", field: loc("Statement", { multiline: true }) },

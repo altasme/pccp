@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { heroSources } from "../../lib/image";
+import { heroMobileSources, heroSources } from "../../lib/image";
 
-export type HeroSlide = { key: string; position?: string };
+/** `mobileKey` is an optional portrait (9:16) photo shown instead on phones, so the slide is not cropped to a sliver. */
+export type HeroSlide = { key: string; position?: string; mobileKey?: string | null };
 type Props = { slides: HeroSlide[]; interval?: number };
 
 
@@ -37,8 +38,9 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
         if (i > 0 && !mounted) return null;
         const active = i === index;
         return (
+          <picture key={`${s.key}-${i}`}>
+            {s.mobileKey && <source media="(max-width: 767px)" sizes="100vw" {...heroMobileSources(s.mobileKey)} />}
           <img
-            key={`${s.key}-${i}`}
             {...heroSources(s.key)}
             sizes="100vw"
             alt=""
@@ -51,6 +53,7 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
             className={`slide absolute inset-0 h-full w-full object-cover ${active ? "is-active" : ""} ${active && moving ? "is-moving" : ""}`}
             style={{ objectPosition: s.position ?? "50% 50%" }}
           />
+          </picture>
         );
       })}
       {slides.length > 1 && (

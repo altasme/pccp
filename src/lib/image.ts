@@ -51,6 +51,12 @@ export function heroSources(key: string): { src: string; srcSet: string } {
   return { src: imageSrc(key, 1600), srcSet: imageSrcSet(key) };
 }
 
+/** Portrait (9:16) version of a hero slide for phones: built-in "hero/slide-N" uses slide-N-m-{540,941}.webp. */
+export function heroMobileSources(key: string): { srcSet: string } {
+  if (key.startsWith("hero/")) { const b = `/assets/${key}-m`; return { srcSet: `${b}-540.webp 540w, ${b}-941.webp 941w` }; }
+  return { srcSet: imageSrcSet(key) };
+}
+
 export function logoSrc(width: 320 | 640 = 320) {
   return `/brand/pccp-logo-${width}.webp`;
 }
