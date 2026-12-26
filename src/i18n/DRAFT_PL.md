@@ -148,7 +148,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `mail.body` | Hello PCCP team,   | Dzień dobry,   |
 | `legal` | Organization | Organizacja |
 | `visit` | Visit | Odwiedź |
-| `noForm` | There is no contact form on this website. Email is the fastest way to reach the chamber. | Na tej stronie nie ma formularza kontaktowego. Poczta elektroniczna to najszybszy sposób kontaktu z izbą. |
+| `noForm` | Email is the fastest way to reach the chamber. To join PCCP, use the online membership application. | Poczta elektroniczna to najszybszy sposób kontaktu z Izbą. Aby dołączyć do PCCP, skorzystaj z internetowego wniosku o członkostwo. |
 
 ## events.json
 
@@ -438,6 +438,7 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `category.institutional` | Institutional Updates | Aktualizacje instytucjonalne |
 | `empty` | No announcements have been published yet. | Nie opublikowano jeszcze żadnych ogłoszeń. |
 | `noResults` | No articles match your search. | Brak artykułów pasujących do wyszukiwania. |
+| `listHeading` | Articles | Artykuły |
 | `page` | Page {{page}} of {{total}} | Strona {{page}} z {{total}} |
 | `pagination` | Pagination | Paginacja |
 | `article.gallery` | Photographs | Zdjęcia |

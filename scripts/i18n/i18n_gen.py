@@ -174,6 +174,7 @@ for k,en,pl in [('news','News','Aktualności'),('announcements','Announcements',
     N['category.'+k]=(en,pl)
 N['empty']=("No announcements have been published yet.","Nie opublikowano jeszcze żadnych ogłoszeń."); N['noResults']=("No articles match your search.","Brak artykułów pasujących do wyszukiwania.")
 N['results']=("{{count}} article","{{count}} artykuł")  # plural handled below
+N['listHeading']=("Articles","Artykuły")
 N['page']=("Page {{page}} of {{total}}","Strona {{page}} z {{total}}"); N['pagination']=("Pagination","Paginacja")
 N['article.gallery']=("Photographs","Zdjęcia"); N['article.share']=("Published by PCCP","Opublikowane przez PCCP"); N['article.more']=("More from PCCP","Więcej od PCCP"); N['article.back']=("All news","Wszystkie aktualności")
 N['article.eventDate']=("Event date","Data wydarzenia"); N['article.location']=("Location","Miejsce"); N['article.published']=("Published","Data publikacji")
@@ -182,7 +183,7 @@ K={}
 K['title']=("Let's Connect.","Skontaktujmy się."); K['lede']=("Write to the chamber about business opportunities, partnerships, membership, or trade between Poland and the Philippines.","Napisz do izby w sprawie możliwości biznesowych, partnerstw, członkostwa lub handlu między Polską a Filipinami.")
 K['email.cta']=("Email PCCP","Napisz do PCCP"); K['other']=("Other ways to reach PCCP","Inne sposoby kontaktu"); K['noChannel']=("Contact details are being confirmed.","Dane kontaktowe są w trakcie potwierdzania.")
 K['mail.body']=("Hello PCCP team,\n\n","Dzień dobry,\n\n"); K['legal']=("Organization","Organizacja"); K['visit']=("Visit","Odwiedź")
-K['noForm']=("There is no contact form on this website. Email is the fastest way to reach the chamber.","Na tej stronie nie ma formularza kontaktowego. Poczta elektroniczna to najszybszy sposób kontaktu z izbą.")
+K['noForm']=("Email is the fastest way to reach the chamber. To join PCCP, use the online membership application.","Poczta elektroniczna to najszybszy sposób kontaktu z Izbą. Aby dołączyć do PCCP, skorzystaj z internetowego wniosku o członkostwo.")
 c['en']['time']['ahead_one']="Manila is {{count}} hour ahead of Warsaw"; c['en']['time']['ahead_other']="Manila is {{count}} hours ahead of Warsaw"
 c['pl']['time']['ahead_one']="Manila wyprzedza Warszawę o {{count}} godzinę"; c['pl']['time']['ahead_few']="Manila wyprzedza Warszawę o {{count}} godziny"; c['pl']['time']['ahead_many']="Manila wyprzedza Warszawę o {{count}} godzin"; c['pl']['time']['ahead_other']="Manila wyprzedza Warszawę o {{count}} godziny"
 return_data={'common':c,'seo':build(P),'home':build(H),'about':build(A),'membership':build(M),'trade':build(T),'events':build(E),'news':build(N),'contact':build(K)}

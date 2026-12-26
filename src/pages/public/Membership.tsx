@@ -88,7 +88,12 @@ export function Membership() {
                       </li>
                     ))}
                   </ul>
-                  {!elig && <p className="mt-5 text-sm text-slate">{t("cat.eligibilityNote")}</p>}
+                  {elig && (
+                    <div className="mt-10">
+                      <h3 className="font-display text-xl font-extrabold tracking-[-0.02em] text-navy">{t("cat.eligibility")}</h3>
+                      <div className="mt-4 space-y-3 text-lg text-ink">{String(elig).split(/\n+/).filter(Boolean).map((e) => <p key={e}>{e}</p>)}</div>
+                    </div>
+                  )}
                 </div>
               </Reveal>
             );

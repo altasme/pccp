@@ -117,14 +117,17 @@ export function MissionVision() {
           ) : <div className="lg:col-span-8"><Placeholder id="PH-03" /></div>}
         </div>
       </section>
+      {/* The vision band appears once PCCP supplies an official vision (admin: Website, Mission and Vision). */}
+      {vision && (
       <section className="section-tight bg-warm">
-        <div className="container-x grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <Reveal className="lg:col-span-4"><h2 className="h2" style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}>{t("mv.vision")}</h2></Reveal>
-          <Reveal delay={100} className="lg:col-span-8">
-            {vision ? <div className="space-y-6">{vision.map((p) => <p key={p} className="font-display text-[clamp(1.5rem,2.6vw,2.2rem)] font-bold leading-snug tracking-tight text-navy">{p}</p>)}</div> : <Placeholder id="PH-03" />}
-          </Reveal>
-        </div>
-      </section>
+          <div className="container-x grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <Reveal className="lg:col-span-4"><h2 className="h2" style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}>{t("mv.vision")}</h2></Reveal>
+            <Reveal delay={100} className="lg:col-span-8">
+              <div className="space-y-6">{vision.map((p) => <p key={p} className="font-display text-[clamp(1.5rem,2.6vw,2.2rem)] font-bold leading-snug tracking-tight text-navy">{p}</p>)}</div>
+            </Reveal>
+          </div>
+        </section>
+      )}
     </>
   );
 }
@@ -188,7 +191,6 @@ export function History() {
               </Reveal>
             ))}
           </ol>
-          <p className="mt-14 border-t border-line pt-5 text-sm text-slate">{t("history.note")}</p>
           </div>
           <div className="hidden lg:block"><div className="zoom sticky top-32"><Img k={slotImage("history.side")} alt="" sizes="40vw" className="aspect-[4/5] w-full object-cover" /></div></div>
         </div>
@@ -212,7 +214,6 @@ export function Leadership() {
           <ul className="grid gap-14 sm:grid-cols-2 lg:grid-cols-3">
             {leaders.map((l, i) => <Reveal as="li" key={l.id} delay={i * 100} className="group"><LeaderCard leader={l} /></Reveal>)}
           </ul>
-          <p className="mt-16 text-center text-sm text-slate">{t("leadership.noBio")}</p>
         </div>
       </section>
     </>

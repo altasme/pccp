@@ -31,6 +31,7 @@ export function Contact() {
                 <p className="text-sm font-semibold text-slate">{t("common:channels.email")}</p>
                 <a href={email} className="mt-3 block break-words font-display text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-navy no-underline decoration-red decoration-2 underline-offset-[0.18em] hover:underline" onClick={() => track("contact_click", { channel: "email_card" })}>{CONTACT.email}</a>
                 <p className="mt-6 max-w-md text-slate">{t("noForm")}</p>
+                <LLink to="membership/apply" className="link-arrow mt-4">{t("common:btn.applyMembership")}</LLink>
               </Reveal>
             )}
             <Reveal as="dl" delay={100} className="border-t-2 border-navy lg:col-span-5 lg:col-start-8">

@@ -21,6 +21,7 @@
   },
   "empty": "Nie opublikowano jeszcze żadnych ogłoszeń.",
   "noResults": "Brak artykułów pasujących do wyszukiwania.",
+  "listHeading": "Artykuły",
   "page": "Strona {{page}} z {{total}}",
   "pagination": "Paginacja",
   "article": {

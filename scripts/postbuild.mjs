@@ -1,5 +1,5 @@
 // Post-build step: 404 pages, sitemap, robots, headers, redirects, manifest. Runs after vite-react-ssg build.
-import { existsSync, copyFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, copyFileSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const DIST = "dist";
@@ -25,8 +25,16 @@ const routes = walk(DIST)
   .map((f) => "/" + relative(DIST, f).split(sep).slice(0, -1).join("/"))
   .map((r) => (r === "/" ? "/" : r + "/"))
   .filter((r) => /^\/(en|pl)\//.test(r) && !/\/404\/$/.test(r));
-const set = new Set(routes);
-const urls = routes.sort().map((r) => {
+// A page whose canonical points elsewhere (an untranslated article in /pl/ points at /en/) is left out of the sitemap
+// and out of the hreflang set, matching the tags in its own head.
+const selfCanonical = (r) => {
+  const html = readFileSync(join(DIST, r, "index.html"), "utf8");
+  const m = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/);
+  return !m || new URL(m[1]).pathname === r;
+};
+const indexable = routes.filter(selfCanonical);
+const set = new Set(indexable);
+const urls = indexable.sort().map((r) => {
   const rest = r.replace(/^\/(en|pl)/, "");
   const alts = ["en", "pl"]
     .filter((l) => set.has(`/${l}${rest}`))

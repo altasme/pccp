@@ -51,7 +51,10 @@ export async function getLive(env: SiteEnv, force = false): Promise<Live> {
   return live;
 }
 
-const LOCALE_PAGE = /^\/(en|pl)(\/.*)?$/;
+// Only plain site paths reach the renderer: a locale and up to three lowercase slug segments. Anything else (encoded
+// characters, long or deeply nested paths) falls through to Static Assets, which serves files, redirects and the 404
+// page. This also keeps crafted paths away from React Router's path matching (advisory GHSA-x8j4-g9rr-8j87).
+const LOCALE_PAGE = /^\/(en|pl)(\/[a-z0-9-]{1,140}){0,3}\/?$/;
 const html = (body: string, status = 200) =>
   new Response(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=0, must-revalidate" } });
 

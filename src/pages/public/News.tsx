@@ -64,6 +64,7 @@ export function NewsList() {
                 </form>
               </div>
               <TranslationNotice show={filtered.length > 0} />
+              <h2 className="sr-only">{t("listHeading")}</h2>
               <p className="mt-6 text-sm text-slate" aria-live="polite">{t("results", { count: filtered.length })}</p>
               {feature && <Reveal className="mt-6"><NewsCard item={feature} variant="feature" eager /></Reveal>}
               {slice.length === 0 && !feature ? <p className="mt-10 text-lg text-slate">{t("noResults")}</p> : (
@@ -108,11 +109,11 @@ export function Article() {
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: title, datePublished: item.date, inLanguage: locale === "pl" && !english ? "pl-PL" : "en",
     image: [abs(og)], author: { "@type": "Organization", name: ORG.name }, publisher: { "@type": "Organization", name: ORG.name, logo: { "@type": "ImageObject", url: abs("/brand/pccp-logo.png") } },
-    mainEntityOfPage: abs(`/${locale}/news/${item.slug}/`),
+    mainEntityOfPage: abs(`/${english ? "en" : locale}/news/${item.slug}/`),
   };
   return (
     <>
-      <Seo locale={locale} title={title} description={desc} image={og} ogType="article" published={item.date} jsonLd={[ld]} />
+      <Seo locale={locale} title={title} description={desc} image={og} ogType="article" published={item.date} jsonLd={[ld]} canonicalLocale={english ? "en" : undefined} alternates={!isFallback(item.body, "pl")} />
       <section className="dark-surface relative isolate overflow-hidden bg-navy-deep text-white">
         <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div className="hero-in">

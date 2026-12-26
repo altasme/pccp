@@ -8,13 +8,16 @@ type Props = { slides: HeroSlide[]; interval?: number };
 
 /**
  * Full-bleed photographic slideshow. Each slide crossfades in and drifts slowly (zoom and pan) while it is shown; a row of thin
- * bars tracks the sequence. The first slide is a real image in the HTML (the LCP element); the others mount after hydration.
+ * bars tracks the sequence. The first slide is a real image in the HTML (the LCP element). Later slides mount one step ahead
+ * of the one showing, so a visitor downloads only the photos they are about to see.
  * By client decision there is no pause control. Motion stops under prefers-reduced-motion and while the tab is hidden.
  */
 export function HeroSlideshow({ slides, interval = 4000 }: Props) {
   const [index, setIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [moving, setMoving] = useState(false);
+  // Highest slide index allowed in the page so far: the next slide preloads while the current one shows.
+  const [reach, setReach] = useState(0);
 
   useEffect(() => {
     setMounted(true);
@@ -27,6 +30,11 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
   }, []);
 
   useEffect(() => {
+    if (!moving) return;
+    setReach((r) => Math.max(r, Math.min(index + 1, slides.length - 1)));
+  }, [moving, index, slides.length]);
+
+  useEffect(() => {
     if (!moving || slides.length < 2) return;
     const id = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), interval);
     return () => window.clearTimeout(id);
@@ -35,7 +43,7 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden" style={{ ["--slide-ms" as string]: `${interval}ms` }}>
       {slides.map((s, i) => {
-        if (i > 0 && !mounted) return null;
+        if (i > 0 && (!mounted || i > reach)) return null;
         const active = i === index;
         return (
           <picture key={`${s.key}-${i}`}>
@@ -47,7 +55,7 @@ export function HeroSlideshow({ slides, interval = 4000 }: Props) {
             width={1672}
             height={941}
             decoding="async"
-            loading={i === 0 ? "eager" : "lazy"}
+            loading="eager"
             {...(i === 0 ? { fetchpriority: "high" } : {})}
             data-dir={i % 4}
             className={`slide absolute inset-0 h-full w-full object-cover ${active ? "is-active" : ""} ${active && moving ? "is-moving" : ""}`}

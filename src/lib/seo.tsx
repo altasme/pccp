@@ -17,16 +17,20 @@ type SeoProps = {
   /** Set false for pages that exist in one language only. */
   alternates?: boolean;
   published?: string;
+  canonicalLocale?: Locale;
 };
 
 export const abs = (p: string) => `${SEO.siteUrl}${p.startsWith("/") ? p : `/${p}`}`;
 
 /** Per-route, per-locale metadata: title, description, canonical, hreflang pairs plus x-default, Open Graph, Twitter, JSON-LD. */
-export function Seo({ locale, title, description, path, image, ogType = "website", jsonLd = [], noindex, alternates = true, published }: SeoProps) {
+/** `canonicalLocale`: for a page whose main text exists only in another language (an untranslated article), the canonical
+ *  points at that language's version and the page drops out of the hreflang set, so search engines see one original. */
+export function Seo({ locale, title, description, path, image, ogType = "website", jsonLd = [], noindex, alternates = true, published, canonicalLocale }: SeoProps) {
   const { pathname } = useLocation();
   const rest = path ?? splitPath(pathname).rest;
   const full = rest === "" ? title : `${title} | PCCP`;
-  const canonical = abs(localePath(locale, rest));
+  const canonical = abs(localePath(canonicalLocale ?? locale, rest));
+  if (canonicalLocale && canonicalLocale !== locale) alternates = false;
   const img = abs(image ?? `/og/og-${locale}.png`);
   const hide = noindex || SEO.preview;
   return (

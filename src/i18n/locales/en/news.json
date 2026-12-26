@@ -21,6 +21,7 @@
   },
   "empty": "No announcements have been published yet.",
   "noResults": "No articles match your search.",
+  "listHeading": "Articles",
   "page": "Page {{page}} of {{total}}",
   "pagination": "Pagination",
   "article": {
