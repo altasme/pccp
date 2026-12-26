@@ -1,6 +1,7 @@
 // Single entry point for site facts, CTA seams and feature switches. Components never import the modules under
 // ./pages directly: they read through getContent.ts (the Phase 2 seam) and useTranslation.
 import type { Locale } from "./types";
+import { MEMBERSHIP_FEE_CENTAVOS } from "../lib/membership-form";
 
 export const ORG = {
   name: "Polish Chamber of Commerce in the Philippines",
@@ -58,7 +59,7 @@ export const HERO_SLIDES: { key: string; position?: string; mobileKey?: string |
  *  by the client, 2026-12-21). They are shown only on the payment screen after an application is submitted. */
 export const PAYMENT = {
   method: "bank_transfer" as const, // bank transfer only, by client decision (2026-12-21); no online card or GCash payment
-  feeCentavos: 3_000_000,
+  feeCentavos: MEMBERSHIP_FEE_CENTAVOS, // one fee for every type; the API stores the same constant with each application
   currency: "PHP",
   bank: {
     accountName: "Polish Chamber of Commerce in the Philippines Inc.",

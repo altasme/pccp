@@ -1,16 +1,19 @@
 # Development status
 
-Updated 2026-12-21.
+Updated 2026-12-26.
 
 | Milestone | State |
 |---|---|
-| Audit | Repo was empty; legacy site audited into `docs/CONTENT_INVENTORY.md` |
+| Audit | Repo was empty; the legacy site was audited into `docs/CONTENT_INVENTORY.md` |
 | Foundation (tokens, fonts, i18n, routing, content layer) | Done |
-| Pages (all spec routes, both locales) | Done, 63 prerendered pages |
-| SEO (canonical, hreflang, OG images, JSON-LD, sitemap, robots, headers, redirects) | Done |
-| Accessibility | axe-core: 0 violations on 63 routes; manual keyboard and screen reader pass not done |
-| Tests | 21 unit tests pass; dist and dash checks pass |
-| Preview deployment | Deployed as a KV-backed Worker (temporary); live smoke test run, one CSP bug found and fixed |
-| Production cutover | Not started (needs DNS control, content approvals) |
+| Public pages, both languages | Done: 63 prerendered pages |
+| SEO (canonical, hreflang, OG images, JSON-LD, sitemap, robots, headers, 98 redirects) | Done; redirects verified on the preview |
+| Accessibility | axe-core 0 violations on 63 pages; automated keyboard pass done; screen reader pass not done |
+| Membership application, payment screen, pay later | Done (client scope change); verified locally and on the live preview |
+| Admin panel | Done (client scope change); verified locally end to end; live sign-in screen checked |
+| Tests | 48 unit and API tests pass; build-output and dash checks pass |
+| Performance | Lighthouse mobile 83 to 89 on the preview; simulated LCP 3.7 to 4.3 s against a 2.5 s target |
+| Preview deployment | KV-backed Worker (temporary), same routing code as production |
+| Production cutover | Not started: needs DNS control, Workers Builds, content approvals |
 
-Open risks are listed in `HANDOVER.md` section 9. Nothing here is marked complete without the check named in `HANDOVER.md` section 6.
+Open items and the verification record are in `HANDOVER.md` sections 6, 7 and 10. Nothing here is marked done without the check named there.

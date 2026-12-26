@@ -1,157 +1,144 @@
-# HANDOVER: PCCP Website (Phase 1, public bilingual site)
+# HANDOVER: PCCP Website · Phase 1 with the membership form and admin panel
 
-Date: 2026-12-22 · Spec version: PCCP_CLAUDE_v1 (2026-12-21) · Preview URL: https://pccp-website.vanamaranto1.workers.dev (noindex, KV-backed, see section 2) · Live URL: none yet · Repo: https://github.com/altasme/pccp (branch `claude/affectionate-turing-3i3yqs`, no pull request opened)
+**Built by:** ALTAVENTURES Business Development Services
+**Handover date:** 2026-12-26 · **Spec version built:** PCCP_CLAUDE_v1 (2026-12-21), with the client-approved scope changes in section 9
+**Preview URL:** https://pccp-website.vanamaranto1.workers.dev (noindex) · **Live URL:** not live: the pccp.ph cutover is open (section 7) · **Repo:** https://github.com/altasme/pccp (`main`)
 
-## 1. Delivered
+The full history of decisions and changes made during the build is in `docs/DECISIONS.md`. This file describes the site as it is now.
 
-**Routes (each prerendered in `/en/` and `/pl/`, 63 pages in total including 404s and the language gate at `/`):**
-Home, About (overview, mission and vision, goals, history, leadership), Membership (overview, apply), Trade and Investment (index plus 5 pages), Events and Activities, News (list with category filter, search, pagination, plus 12 articles), Contact, Privacy, branded 404 in both languages.
+## 1. What was delivered
 
-**Carried over from the legacy pccp.ph (all of it recorded in `docs/CONTENT_INVENTORY.md`):** logo, overview, promise, two mission statements and 4 goals (with the Polish published on the old site), 3 leaders with portraits, 3 membership categories and 4 published membership benefits (with Polish), 12 news posts with all photos, address, info@pccp.ph, LinkedIn and Instagram links. Old URLs redirect (`docs/REDIRECTS.md`).
+**Public website, English and Polish, 63 prerendered pages** (`/en/...` and `/pl/...`, plus the language gate at `/` and branded 404 pages):
+Home; About (overview, mission and vision, goals, history, leadership); Membership (overview, apply); Trade and Investment (overview and 5 pages); Events and Activities; News (list with category filter, search and pagination, 12 articles); Contact; Privacy; 404.
 
-**Added by this build:** bilingual routing and switcher, animated Warsaw to Manila hero map with live clocks, history timeline built only from PCCP's own news, news filtering, SEO (canonical, hreflang, Open Graph images, JSON-LD), sitemap, security headers, generated OG images.
+**Membership application with payment screen** (`/en/membership/apply/`): four steps (membership type, details, motivation, review), then the payment screen with PCCP's bank details. Three membership types at one fee of PHP 30,000. Applications are saved in the database before payment, so applicants can pay later with a personal payment link. Bank transfer only. The site sends no email.
 
-**Placeholders still on screen (keys per spec section 2.1):**
+**Admin panel at `/admin`:** Dashboard; Website (every text in both languages and every image, page by page, published with one click); Membership (applications, decisions, payment status, notes, history, CSV export); News (post with photos, edit, hide and restore); Photos; Account (password and activity log).
+
+**Carried over from the old pccp.ph:** logo, overview, mission statements, goals, leadership and portraits, membership benefits, 12 news posts with their photos, address, email, LinkedIn and Instagram. All 98 old URLs redirect to their new pages (`docs/REDIRECTS.md`).
+
+**Placeholders still visible (spec section 2.1):**
 | ID | Where | Closed by |
 |---|---|---|
-| PH-03 | About: vision (the two mission statements are real) | PCCP approves a vision |
-| PH-06 | Leadership cards without a photo (none today: all 3 have portraits) | n/a unless leaders are added |
-| PH-07 | Membership: eligibility and fee per category | PCCP supplies terms |
-| PH-08 | 5 Trade and Investment pages (intro plus placeholder body) | PCCP supplies page content |
-| PH-12 | Privacy page: "Draft, pending approval" banner | PCCP approval |
-| PH-13 | Polish notice on English-only articles and pages | Native-reviewed Polish |
-Hidden, not placeholders: partner logos (PH-11, no permission seen), phone (PH-09, see section 9), upcoming events (empty state, none published).
+| PH-12 | Privacy page, both languages: "Draft, pending approval" banner | PCCP and its counsel approve the policy |
+| PH-13 | Polish news pages: "not yet translated, English shown" notice | Approved Polish translations, entered in the admin |
+
+**Hidden until PCCP supplies them** (each appears automatically once entered in the admin; nothing shows until then): the official vision statement, membership eligibility rules, leadership biographies, a fuller institutional history, a phone number, partner logos.
 
 ## 2. Run and deploy
 
 ```bash
 npm install
-npm run dev            # local
-npm run build          # typecheck, prerender both locales, postbuild, then the admin app (dist/admin) and the Worker page renderer (dist-worker)
-npm run build:preview  # same, but noindex and Disallow all
-npm run check          # typecheck, unit tests, dash check, dist check
-npm run images         # regenerates optimized images from assets-src (gitignored, see below)
-node scripts/make-og.mjs
-node scripts/a11y.mjs  # axe on every route (serve dist on :4173 first)
-npx wrangler d1 migrations apply pccp-website --local && npx wrangler dev --local   # the whole site and admin, with a local database
-ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run admin:seed   # create or reset an admin account (see item 29)
+npm run dev            # local development
+npm run build          # production build: typecheck, prerender both languages, postbuild, admin app, Worker renderer
+npm run build:preview  # same, marked noindex
+npm run check          # typecheck, unit tests, dash check, build-output check
+node scripts/a11y.mjs  # accessibility scan of every page (serve dist on port 4173 first)
+npm run nav-check -- <base-url>                                   # clicks every internal link
+npx wrangler d1 migrations apply pccp-website --local && npx wrangler dev --local   # whole site and admin with a local database
+ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run admin:seed   # create an admin or reset a forgotten password
 ```
 
-Output folder: `dist/`. Hosting: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`, worker `pccp-website`), as requested instead of Pages. The Worker (`worker/`) serves the membership application API, the admin panel and its API, and renders pages from content published in the admin (item 29). Bindings: the D1 database `DB` and the R2 bucket `MEDIA` (`pccp-website-media`, uploaded images). There are no secrets; admin passwords are stored only as PBKDF2 hashes in D1. (Originally: Phase 1 has no Worker code, no bindings, no secrets.
+- **Hosting:** Cloudflare Workers with Static Assets, worker `pccp-website` (`wrangler.jsonc`). Output folder `dist/`. Bindings: D1 database `DB` (`pccp-website`, id `6dceee2d-4bce-4230-80ff-417f59dbac1c`) and R2 bucket `MEDIA` (`pccp-website-media`). No secrets: admin passwords are stored only as PBKDF2 hashes.
+- **Database migrations:** `migrations/0001` to `0003`; the last, `0003_admin_panel.sql`, was applied to the live database on 2026-12-22. Preview and production share this one database until production is set up separately (section 10).
+- **The current preview deployment is temporary.** In the build environment `wrangler deploy` could not upload static assets (401), so the preview serves `dist/` from the Workers KV namespace `pccp-website-site` through `preview-worker/index.js`, which runs the same routing code as production (`worker/serve.ts`). Deploy it with `node scripts/deploy-preview-kv.mjs`. **To go live properly:** in the Cloudflare dashboard open Workers, `pccp-website`, Settings, Builds and connect `altasme/pccp` (branch `main`); build command `npm run build` with the variable `VITE_SITE_URL=https://pccp.ph` (do not set `VITE_PCCP_PREVIEW`); deploy command `npx wrangler deploy`. Then delete the KV namespace, `preview-worker/` and `wrangler.preview.jsonc`.
+- **Rollback:** website content: Admin, Website, version history, Restore. Code: redeploy an earlier commit (Workers, Deployments, Rollback in the dashboard once Builds is connected). Database: D1 Time Travel restores any point in the last 30 days (`npx wrangler d1 time-travel restore pccp-website --timestamp=...`).
 
-**Current preview deployment is temporary.** `wrangler deploy` of static assets returned 401 inside the build session (the network proxy replaces the asset upload token). The preview therefore runs from `preview-worker/index.js`, which serves the files of `dist/` from Workers KV namespace `pccp-website-site` (deployed with `node scripts/deploy-preview-kv.mjs`, env `CLOUDFLARE_ACCOUNT_ID`). To go properly live: in the Cloudflare dashboard open Workers, `pccp-website`, Settings, Builds, connect `altasme/pccp`; build command `npm run build`, deploy command `npx wrangler deploy` (uses `wrangler.jsonc`, assets only). Then delete the KV namespace and the `preview-worker/` folder and `wrangler.preview.jsonc`. For production set `VITE_SITE_URL=https://pccp.ph` and do not set `VITE_PCCP_PREVIEW`.
+## 3. Where to edit content
 
-Source images: `assets-src/` is gitignored (about 50 MB originals). The optimized output in `public/assets/img` and `src/content/image-manifest.json` is committed, so a build does not need it. `scripts/prepare-images.mjs` re-downloads originals from pccp.ph if they are missing.
+- **PCCP, no code:** the admin panel at `/admin`: all page text in English and Polish, all images (including the separate tall phone photos for the hero), leadership, goals, history milestones, membership types, the fee as shown, eligibility, benefits, contact and bank details, privacy sections, news posts and applications. Edits are drafts until **Save and publish**.
+- **Developer only:** the fee charged (`MEMBERSHIP_FEE_CENTAVOS` in `src/lib/membership-form.ts`, used by the payment screen and stored with each application), the form questions, page layouts, the analytics token, redirects (`scripts/postbuild.mjs`), and the built-in copy (`scripts/i18n/i18n_gen.py`, then `node scripts/draft-pl.mjs`).
+- **Recommended image sizes** for the admin: hero desktop 2560 × 1440 (16:9) and hero phone 1080 × 1920 (9:16), people kept near the centre; news, gallery and section photos 2000 × 1500 (4:3); leadership portraits 1600 × 2000 (4:5) on one plain light background; logo as SVG. Use original camera files, not photos saved from WhatsApp or Facebook.
 
-## 3. Editing content
+## 4. Phase activation map
 
-**PCCP edits the website in the admin panel at `/admin`** (item 29): every text in both languages, every image slot, the data lists (leadership, goals, milestones, membership, contact details, bank details, privacy sections), news posts and applications. What follows is how the built-in content is edited in code; anything published in the admin overrides it.
+| Switch | Phase 1 spec | Now | Status |
+|---|---|---|---|
+| Content source | static files | static files until the first admin publish, then published content from D1, rendered at the edge | Done |
+| Forms | email links | membership application stored in D1, payment report through a private link | Done (scope change) |
+| Admin | absent | `/admin`, one role | Done (scope change) |
+| Site URL | preview | preview; set `VITE_SITE_URL=https://pccp.ph` at the cutover | Open |
+| Email notifications | n/a | not built, by client decision | Not built |
+| Analytics | Cloudflare Web Analytics | wired, token not set (`ANALYTICS.cloudflareBeaconToken` in `src/content/site.ts`) | Open |
 
-- Site facts, contact, CTA targets: `src/content/site.ts`. Setting `CONTACT.phone` renders the phone row.
-- Pages: `src/content/pages/{about,history,leadership,membership,trade,privacy}.ts`. Fees render only when `fee` is set and `feeVisible` is true.
-- News: `src/content/news.ts`. Add an object (slug, date, category, title, excerpt, body, images), put the photos under `assets-src/news/<slug>/`, run `npm run images`, `node scripts/make-og.mjs`, add a redirect only if the slug had an old URL. Polish fields stay `null` until a translation is approved, then set `translationPl: "approved"`.
-- UI strings: `src/i18n/locales/{en,pl}/*.json`. Keep both languages in step (a test enforces key parity).
-- Placeholders disappear automatically when the content field is filled.
+## 5. Withheld, placeholder and draft content
 
-## 4. Upgrade map
+- **Draft copy awaiting PCCP approval:** the Home copy written to the prospective member ("Your bridge between two markets." and the section texts), the six "what PCCP opens up" items (reworded from PCCP's published goals), the five Trade and Investment pages (built only from facts PCCP has published), the Membership page texts, the application form and payment screen texts, and the Privacy Policy (draft 3, English only).
+- **Polish:** every Polish string is a draft written by the build assistant, 532 rows, listed in `src/i18n/DRAFT_PL.md`. It needs a native speaker's review.
+- **Open content blockers:** vision, eligibility, biographies, history, phone and partner logos are hidden (section 1). The site states neither a refund policy if the Board declines an application nor whether the PHP 30,000 fee is annual.
+- **Imagery to confirm:** the hero and gallery photos were supplied by the client. PCCP should confirm it owns or has licensed them. Several look retouched, and the spec allows no AI-generated imagery.
 
-Built ahead of Phase 2 at the client's request: the membership form (item 26) and the admin panel with its own sign-in (item 29; no WorkOS, by client decision). Still not built: email notifications, more than one admin role, member accounts, online payment. `scripts/check-dist.mjs` allows the admin app only at `dist/admin` (index page and assets, noindex) and still forbids admin, login, account, cart and checkout paths under `/en/` and `/pl/`.
+## 6. Verification record (checks actually run)
 
-## 5. Draft content awaiting approval
+| Check | Command or method | Date | Result |
+|---|---|---|---|
+| Build | `npm run build` (production) and `npm run build:preview` | 2026-12-26 | Pass: 63 pages, 48 sitemap URLs |
+| Type check | `tsc --noEmit` | 2026-12-26 | Pass |
+| Unit and API tests | `npx vitest run`: form rules, application API, pay later, admin API on SQLite with every migration, content rules, hero preload | 2026-12-26 | 48 of 48 pass |
+| End-to-end, local | Playwright against `wrangler dev`: application, pay later on a second device, admin sign-in, forced password change, publish, restore, news post with upload, CSV export | 2026-12-22 | Pass |
+| End-to-end, live | Application, status, payment report and wrong-link refusal against the live preview; the test row was then deleted | 2026-12-26 | Pass |
+| Accessibility | axe-core on all 63 pages (`scripts/a11y.mjs`) | 2026-12-26 | 0 violations |
+| Keyboard | Playwright: skip link, tab order, visible focus at every stop, desktop dropdown (Enter, Tab, Esc), mobile menu focus trap and Esc | 2026-12-26 | Pass |
+| Responsive | no horizontal overflow at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px, English and Polish | 2026-12-24 to 26 | Pass |
+| Full page sweep | every page at 390 and 1440 px: console errors, failed requests, broken images, missing alt text, duplicate ids, one H1, description and canonical | 2026-12-26 | Pass |
+| Internal links | `npm run nav-check` on the live preview (every internal link clicked) | 2026-12-26 | 0 problems |
+| Redirects | all 98 old pccp.ph URLs requested on the live preview | 2026-12-26 | 98 of 98 correct; re-check after the DNS cutover |
+| Lighthouse mobile, live preview | Lighthouse 12, simulated slow 4G | 2026-12-26 | Home EN: performance 89, accessibility 100, best practices 100. Home PL 83, News 86, Membership 88, all with accessibility and best practices at 100. SEO 69 only because the preview is deliberately noindex. Simulated LCP 3.7 to 4.3 s (target 2.5 s), CLS 0 |
+| JavaScript budget | gzip size of the entry bundle | 2026-12-26 | 147 KB (limit 150 KB) |
+| Dash audit | `scripts/check-dashes.py` | 2026-12-26 | 0 |
+| Placeholder sweep | `data-ph` in the built pages | 2026-12-26 | PH-12 and PH-13 only |
+| Secrets | search of the repository and its full history | 2026-12-26 | None; the temporary admin password was never committed |
+| Security headers | live responses | 2026-12-26 | CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy; immutable caching for assets |
 
-- **All Polish UI text** is a draft by the build assistant: `src/i18n/DRAFT_PL.md` (regenerate with `node scripts/draft-pl.mjs`). Includes the Polish Open Graph headline "Łączymy Polskę i Filipiny." and the shorter navigation labels.
-- **Privacy Policy** (`privacy.ts`, English only): written fresh because the old site's text was a generic German template. Needs PCCP and legal review.
-- **Timeline**: dates come from PCCP's own posts; Batangas and the parliamentary meeting are labelled "reported" because exact meeting days were not stated.
-- **Membership benefits** (4 lines) are shown as "published by PCCP". They sat under a mislabeled "Goals" heading on the old Membership page; PCCP should confirm they are intended as member benefits.
-- **Six "What PCCP does" cards** on Home are summaries of PCCP's published goals and overview, not new claims.
-- English news text was normalized: dashes and emoji removed per the style rule.
+**Not verified:** real iPhone and Android phones, Safari and Firefox, a screen reader pass, measured (field) LCP on the production host.
 
-## 6. Launch status
+## 7. Launch-integrity status
 
-| Gate | Status |
-|---|---|
-| G1 official logo | Closed: `Kopia-2025-logo.jpg` from the old site (red measured at #D61B39). Please confirm it is the current logo and supply a vector file. |
-| G2 contact channel | Closed: info@pccp.ph (mailto CTAs). Phone intentionally hidden (section 9). |
-| Other gates | Domain control for pccp.ph cutover (not yet done), Privacy approval, Polish review. |
+- [x] G1 logo: the old site's logo is used (red measured at #D61B39). PCCP should confirm it is current and supply an SVG.
+- [x] G2 contact: info@pccp.ph; email buttons tested. Phone hidden until PCCP confirms one.
+- [ ] G3 account ownership: owners of the pccp.ph registrar and DNS, the Cloudflare account and the GitHub repository to be recorded in section 8.
+- [ ] G4 Privacy Policy and the application consent wording approved by PCCP.
+- [ ] No invented content, confirmed at PCCP's review of the preview.
+- [x] No default credentials or secrets in the repository. The admin's temporary password has been changed (2026-12-26).
+- [ ] Polish reviewed by a native speaker.
+- [ ] The four test applications in the database (submitted 2026-12-21 and 2026-12-22 during review) deleted in the admin before launch.
 
-**Contrast ratios (computed, WCAG 2.1):** navy on white 14.37; white on navy 14.37; white on deep navy 17.04; white on red #D61B39 5.15; red on white 5.15; slate on white 6.26; slate on warm 5.84; gold #B99A62 on deep navy 6.38 and on navy 5.38 (dark surfaces only; 2.67 on white so never used as text there); gold-ink on white 5.76. Red on navy (2.79) and red on deep navy (3.31) fail for text, so red is never used for text on navy (decoration and large filled buttons only).
+## 8. Accounts and infrastructure (owners and pointers only, never secrets)
 
-**Verification actually run in this build:**
-- `tsc --noEmit` clean; `vite-react-ssg build` passes (63 pages); `npm test`: 21 tests pass (i18n parity, no dashes, unique slugs, membership never invents fees); `scripts/check-dashes.py`: 0 hits; `scripts/check-dist.mjs`: ok (all routes in both locales, one H1, canonical, hreflang with x-default, no raw i18n keys, no admin or API paths).
-- axe-core (WCAG 2.0 and 2.1 A and AA rules) on all 63 routes at 1280 px: 0 violations after one fix (language switcher accessible names).
-- Chromium: no horizontal overflow at 360, 768, 1280, 1440; no console errors on the home and membership pages at 360, 768, 1440; mobile menu opens.
-- Live preview (Chromium against the deployed Worker): `/`, `/en/`, `/pl/`, news and apply pages load with no console errors or failed requests; language switch works; `/` gate lands on `/pl/` for a Polish-language browser profile; 301s for `/blog/`, `/services/` and an emoji-encoded old post URL resolve to the right new pages; unknown paths return 404 with the language-specific 404 page; `robots.txt` Disallow, `X-Robots-Tag: noindex` and the security headers are served. This check found and fixed one bug (the CSP blocked inlined fonts; `font-src` now allows `data:`).
-- JavaScript budget: about 137 KB gzip total entry JS (limit 150 KB).
+| Service | Account owner | Notes |
+|---|---|---|
+| Domain registrar and DNS (pccp.ph) | to confirm with PCCP | needed for the cutover |
+| Cloudflare | account `7ff766f9140a96dfb1c6fc2fa9d65d8a` (holder to confirm) | Worker `pccp-website`, D1 `pccp-website`, R2 `pccp-website-media`, KV `pccp-website-site` (temporary) |
+| GitHub | `altasme` | repository `altasme/pccp` |
+| Email sending, Turnstile, WorkOS | n/a | not used |
 
-**Not verified (do these before launch):** real iPhone and Android devices, Safari and Firefox, keyboard-only walkthrough of the dropdowns and lightbox, Lighthouse and measured LCP/CLS, widths 390, 430 and 1920, the remaining old-URL redirects on the live host (only the three above were tried), PL page review by a native speaker, screen reader pass.
+Administrators: one account, `admin`, with full access. Add or reset accounts with `npm run admin:seed`.
 
-## 7. Analytics
+## 9. Known limitations, accepted risks, conflicts
 
-Cloudflare Web Analytics is wired but inactive: set `ANALYTICS.cloudflareBeaconToken` in `site.ts` (token from the Cloudflare dashboard, Web Analytics). Events are emitted as DOM `pccp:event` and carry no personal data. CSP already allows the beacon host.
+- **Approved scope changes beyond the Phase 1 spec:** the membership application with D1 storage and a payment screen, pay later, and the admin panel with its own sign-in (no WorkOS, by client decision). See `docs/DECISIONS.md` items 26, 29 and 30.
+- **No email notifications**, by client decision: someone at PCCP must check the admin dashboard for new applications and reported payments.
+- **The hero slideshow has no pause control**, by client decision, which falls short of WCAG 2.2.2 (Pause, Stop, Hide). It holds still for visitors who ask for reduced motion and while the tab is hidden.
+- **Admin passwords** use PBKDF2-SHA256 at 100,000 iterations, the Workers maximum and below OWASP's current guidance; mitigated by login rate limiting and lockout. One role only.
+- **The Content Security Policy** allows inline scripts and styles, which the prerendered pages need. A hash-based policy is a later hardening step.
+- **React Router advisories** (`npm audit`: an open redirect and a ReDoS in path matching, with no fixed version in the range the prerender tool supports). The site calls no router redirects, and the edge renderer accepts only plain page paths (a locale and up to three short lowercase segments), so neither is reachable. Re-check when the prerender tool updates.
+- **Preview and production share one database** until production is set up separately.
+- **The language gate at `/`** redirects in the browser by saved or browser language; search engines see `/` with canonical `/en/`.
+- **Untranslated Polish news pages** point their canonical at the English article and are left out of the sitemap, so search engines see no duplicate content.
 
-## 8. Accounts and infrastructure (pointers only)
+## 10. Recommended next steps (for PCCP)
 
-Cloudflare account that hosts the preview: the one the API credential belongs to (Workers: `pccp-website`; KV namespace: `pccp-website-site`). The credential is injected by the build environment and is not in the repo. GitHub: `altasme/pccp`. The Default build environment was given network access to `pccp.ph` and `www.pccp.ph` to read the old site.
+**Before launch**
+1. Review the preview and approve the draft copy (section 5), including the Polish with a native speaker.
+2. Approve the Privacy Policy with counsel; decide the refund policy and whether the fee is annual.
+3. Supply what is hidden: vision, eligibility, biographies, a phone number if any, and an SVG logo.
+4. Confirm ownership or licence of all supplied photos.
+5. Delete the four test applications in the admin.
+6. Connect Workers Builds and point pccp.ph at the Worker (needs DNS access); set the analytics token; check the 98 redirects again on pccp.ph.
+7. Test the site and the application form on a real iPhone and Android phone.
 
-## 9. Known limitations and source conflicts
-
-1. **Root language gate:** `/` is a static page that redirects by saved or browser language. The spec's server-side 302 by Accept-Language needs edge code (Phase 2 or a small Worker); search engines see `/` with canonical `/en/`.
-2. **Workers, not Pages:** per the client instruction. KV preview is a temporary workaround (section 2).
-3. **Register button and application form (scope change, 2026-12-21):** the old site sent "Register" to a Google Form. At the client's request the website now has its own membership application form, replacing that Google Form (`CTA.externalApplicationForm` is now `null`). This departs from the spec, which forbids PII forms and any backend in Phase 1: the form collects personal data and posts to a Worker endpoint that stores it in Cloudflare D1. See item 26 in section 10.
-4. **Phone withheld:** the old contact page showed +1 646 and +1234567890, which look like template text. Not published until PCCP confirms.
-5. **News published statically** in Phase 1 (12 real posts), with Polish missing so the English fallback and notice show.
-6. **Old About and Contact pages** were builder lorem ipsum, not carried over. Old Privacy and Legal Notice were generic templates, replaced by a draft.
-7. **Partner logo** (PAIH appears on the old site) is not shown until PCCP confirms permission.
-8. **ALTAVENTURES credit** is plain text because no URL was supplied.
-9. **CSP uses `unsafe-inline`** for scripts and styles (prerender embeds hydration data and JSON-LD). Hash-based CSP is a later hardening step.
-10. **Font fallbacks** use approximate metric overrides; CLS not measured.
-11. `npm audit` reports advisories in dev dependencies; not reviewed.
-12. Per-article OG images are generated from the first photo; no alt text is attached to OG images (not applicable).
-13. **Design:** photo-led and modern (see `DESIGN.md`). Headings use Manrope and text uses Inter, as the spec pins. An earlier serif "credential letterhead" direction was replaced after review because it read as over-styled.
-14. **Hero video:** supplied by PCCP as `pccp.webm` (1080p, 34 s, 15.8 MB, with an audio track). Re-encoded without audio to `public/assets/video/hero-1080.mp4` (about 5 MB, desktop) and `hero-720.mp4` (about 2.6 MB, screens up to 900 px wide), with `hero-poster-1280.webp` taken from the first frame. The footage shows third-party billboards in the Manila shots; **PCCP must confirm it has the licence to use the footage** (spec section 12). The video mounts only when motion is allowed and the connection is not 2g or save-data; the poster is the LCP image; a pause button is always present. Configure in `HERO_VIDEO` in `src/content/site.ts`.
-15. **Design review:** the direction tooling was unreachable from the sandbox, so there was no independent design review; the client reviewed the preview and steered it. Checks run: type-check, unit tests, axe on 63 routes, `npm run nav-check` (clicks every internal link), dash and build-output checks.
-16. **Client-side navigation:** in-app links must not end in a slash (`routePath` in `src/lib/locale.ts`), because the static loader manifest keys have none. `npm run nav-check` guards this.
-
-## 10. Next steps
-
-1. PCCP reviews content (section 5), supplies vision, membership terms, Trade page content, phone (if any), approved Privacy text.
-2. Native Polish review of `DRAFT_PL.md`.
-3. Connect Workers Builds, remove the KV workaround, point pccp.ph (needs DNS control), add the Analytics token.
-4. Run the not-verified checks in section 6 on real devices.
-5. Decide Phase 2 scope (admin, content editing, membership applications) and an authentication provider.
-
-17. **First-impression pass (2026-12-21).** Home now opens with a once-per-session logo curtain (`.intro-curtain`, set by the head script in `index.html` via `sessionStorage`), a word-by-word headline reveal (`RiseWords`), a drawn Warsaw to Manila route line with live city times (`HeroRoute`, `useCityTimes`), a two-countries band, a horizontal photo reel and a red closing band. Inner pages share bigger title bands with a slow photo zoom, and every page except Home ends with a footer call to action. All motion is disabled under `prefers-reduced-motion`. The seven stills in `public/assets/stills/` are frames taken from the supplied footage, so the licence confirmation in item 14 covers them too. The Polish copy for `home.cities.*` is draft and listed in `src/i18n/DRAFT_PL.md`.
-
-18. **Home restructure (2026-12-21).** To stop Home reading as a news site, the milestones block and the horizontal photo reel were removed. The six areas of work are now a large typographic index, and recent news is a quiet text-only list of three dated headlines. Milestones still live on the History page.
-
-19. **One membership (2026-12-21).** The client confirmed PCCP offers a single membership, which is corporate and has no other name. The site shows it simply as "Membership" (Polish: "Członkostwo"), described as for companies and organizations, with no category choice; the Individual and Institutional Partner categories, their menu and footer links, and the category picker on the Apply page were removed. The Polish wording is draft. On desktop the logo is the Home link and the "Home" menu item shows only in the mobile menu, so the longer Polish menu fits on one line.
-
-20. **Hero slideshow (2026-12-21).** At the client's request the hero video was replaced by a slideshow of seven images the client supplied (originals in `assets-src/hero/`, served from `public/assets/hero/slide-N-{900,1672}.webp`, order and list in `HERO_SLIDES` in `src/content/site.ts`). Each slide shows for 4 seconds with a crossfade and a slow zoom and drift; thin bars at the top right track the sequence. By client decision there is no pause control, which falls short of WCAG 2.2.2 (Pause, Stop, Hide); the slideshow holds still under `prefers-reduced-motion` and while the tab is hidden. The video files were removed from `public/` (they remain in git history). The client supplied seven images; the fifth was removed on 2026-12-21 because its screen names "Maciej Kurjański, PCCP Vice-chairman", and the client confirmed that the current Vice Chairman is Maciej Mikurda. Six slides remain. The images also look retouched; the spec allows only licensed or client imagery and no AI-generated imagery, so PCCP should confirm their origin.
-21. **Home speaks to the prospective member (2026-12-21).** Home copy is in the second person ("your company"), in both languages; the Polish is draft (`src/i18n/DRAFT_PL.md`). The six areas of work are the chamber's published goals, reworded as what a member can do; no new claims were added. The intro facts (launch date and venue, ZBH Manila and the Polish Embassy, Intramuros address) come from the launch news story and the contact details. The Warsaw and Manila clock band was removed from Home (the clocks remain in the footer). The flag still was removed from the intro, and the closing band now uses a launch photograph.
-22. **Leadership portraits unified (2026-12-21).** The three supplied portraits had different grounds (light grey, a blue circle, a white cut-out). `scripts/unify-portraits.py` puts each on the same light ground with the same 4:5 framing (`assets-src/people-unified/`); faces are not retouched. `npm run images` uses these files when present. They are shown in full colour. Higher resolution portraits on a plain ground from PCCP would still be better, and Mr Mikurda's source is cut by its circle at the shoulders.
-23. **Client photographs and closing band (2026-12-21).** Fourteen photographs supplied by the client are in `assets-src/gallery/` and served from `public/assets/img/gallery/` (`npm run images` includes them). They illustrate the inner page title bands, the areas of work on Home and the closing band. They carry no captions because the client did not say which event each shows. One supplied photo was not used: its screen reads "Address by Maciej Kurjański, PCCP Vice-chairman", 28 November 2024, which conflicts with the leadership data (Vice Chairman Maciej Mikurda); the launch news story also names "Maciek Kurjański" among the chamber's leadership. The client confirmed on 2026-12-21 that the current Vice Chairman is Maciej Mikurda, as the leadership data says; the launch news story is left as published. The red closing band was replaced by one shared closing section (`ClosingBand`): a full-bleed photograph of the PCCP community under a navy scrim, shown on every page except Contact, Privacy and Apply.
-24. **Trade & Investment copy (2026-12-21, draft for PCCP approval).** The five subpages now have full copy in place of the PH-08 placeholder: an opening statement, four ways the chamber can help, three audiences, related news and links to the other subpages. It is written to persuade a prospective member, but every factual statement comes from what PCCP has published: its goals, the four membership benefits, its cooperation with the Polish Embassy, PAIH and local chambers, and the Batangas City and Malolos delegations in its news. The only general fact added is that Poland is a member of the European Union. No figures, market statistics or new services were added. The copy is in `src/i18n/locales/*/trade.json` (`page.<slug>.*`); the Polish is draft. PCCP should approve it before launch.
-25. **About and Membership polish (2026-12-21).** About: the grey boxes became a ruled register under a photograph, and "Explore more about PCCP" is a row of four photo links on a light ground (it no longer runs into the dark closing band). Mission and Vision: the mission statements are a numbered list in large type; the vision placeholder sits in its own band. Goals: numbered, in large type. Leadership: the extra Contact button was removed (the closing band already invites contact). Membership: "Why your company should join", a photo beside the numbered benefits ("What membership gives your company", still marked as published by PCCP), and a three-step "Joining takes three steps" section built from the Apply page copy. The Polish wording is draft.
-26. **Membership application form and payment screen (2026-12-21, scope change).** PCCP's Google Form is replaced by a form on the Apply page (`/en/membership/apply/`, `/pl/membership/apply/`). Its questions follow the Google Form the client supplied; the membership types and fee were set by the client the same day: **three types at one fee of PHP 30,000**: Corporate Member (companies and organizations), Individual Member (entrepreneurs and professionals) and Institutional Partner (chambers, associations and government bodies). The Membership page shows the three types under the one fee.
-    - **Steps:** (1) Membership: the fee and the type; (2) Your details: about you, then your company, business or institution (labels adapt to the type; organization and registration number are optional for individuals, registration number and TIN for institutions), and an optional main contact person (not offered to individuals); (3) Your motivation: the Google Form's three questions, with character counts; (4) Review and submit: every answer with Edit links, then the fee commitment, the declaration and consent under the Privacy Policy. Answers are kept in the browser tab (session storage) so a reload does not lose them. Copy: `scripts/i18n/form_copy.py` (key `membership:form.*`); the Polish is draft.
-    - **Payment screen (5):** after submission the applicant gets a reference (`PCCP-` and 8 characters), the amount, and PCCP's bank details from the Google Form (BDO account, SWIFT, branch) with copy buttons and a print view, plus a short form to report the transfer (date, bank transaction reference, payer name). The report is recorded against the application (`payment_status = 'reported'`). Payment is by bank transfer only, by client decision (2026-12-21); there is no online card or GCash payment. Adding one later would need PCCP's own payment gateway account (for example PayMongo or Maya). PCCP confirms payments itself, in the admin panel (Membership, set the fee to Paid).
-    - **How it works:** one set of rules in `src/lib/membership-form.ts` is used by the form and the API (`worker/api.ts`), so they cannot disagree. Without JavaScript all steps show as one form that posts normally; the Worker redirects back and the page shows the bank details.
-    - **Storage:** `POST /api/membership-applications` stores the application in the D1 database `pccp-website` (id `6dceee2d-4bce-4230-80ff-417f59dbac1c`), table `membership_applications`, with `status = 'new'` and `payment_status = 'awaiting'`; it returns the reference and a one-time token. `POST /api/membership-applications/payment` accepts a payment report only with that token (only its SHA-256 hash is stored). There is no endpoint that reads applications back. Schema: `migrations/0001_membership_applications.sql` then `0002_membership_types_and_payment.sql`, which rebuilds the table and **keeps existing rows**; both are recorded in D1's `d1_migrations` table, so `npx wrangler d1 migrations apply pccp-website --remote` will not re-run them. Applications are reviewed in the admin panel (item 29). The database can also be read in the Cloudflare dashboard (D1, `pccp-website`, Console) or with `npx wrangler d1 execute pccp-website --remote --command "SELECT reference, created_at, membership_type, full_name, organization, payment_status FROM membership_applications ORDER BY created_at DESC"`.
-    - **Incident, 2026-12-21:** while changing the schema, the table was dropped while it held one application (reference PCCP-61400537, submitted 09:39 UTC, a test by Altaventures). It was restored within minutes with D1 Time Travel and carried into the new schema by migration 0002, where it is marked as a version 1 submission. No data was lost. Schema changes now go only through migrations that copy existing rows.
-    - **Abuse protection:** a hidden honeypot field, a minimum fill time, a same-origin check, a 40 KB body limit and five applications per hour per connection (by a daily-rotating SHA-256 hash of the IP; the IP itself is not stored). Cloudflare Turnstile is not added yet; add it if spam appears.
-    - **Notifications:** none, by client decision: PCCP is not emailed when an application arrives. The admin dashboard shows new applications and payments to check on sign-in; email alerts are not built.
-    - **Open for PCCP:** what happens to the fee if the Board declines an application (refund policy), and whether the fee is annual. The site states neither.
-    - **Privacy:** the Privacy Policy draft (now draft 3) lists what the form and the payment report collect, that Cloudflare stores it, and the session storage. Retention and the legal basis are still for PCCP and its counsel to confirm.
-    - **Tests:** `tests/membership-form.test.ts` (validation per type, storage, the token-protected payment report, bot traps, the origin check, the no-JavaScript redirect). The whole flow, including a reload mid-way and the payment report, was also run in a browser against the built site.
-27. **Language picker as flags (2026-12-21).** The EN and PL buttons in the header, mobile menu and footer are now the United Kingdom and Polish flags (inline SVG), with the language name kept for screen readers and as a tooltip. The current language has a ring.
-28. **Copy generator in the repo.** The script that writes every `src/i18n/locales/*/*.json` file is now `scripts/i18n/i18n_gen.py` (with `trade_copy.py` and `form_copy.py`). Edit copy there, run `python3 scripts/i18n/i18n_gen.py`, then `node scripts/draft-pl.mjs`.
-29. **Admin panel (2026-12-22, scope change).** At the client's request the site has an admin panel at **`/admin`** (`admin/`, built by `vite.admin.config.ts` into `dist/admin`). Sections: **Dashboard** (new applications, payments to check, approved members, live articles, latest applications, quick actions, recent activity); **Website** (every page in a list; per page a Content tab for data lists, a Text tab with English and Polish side by side for every string, an Images tab for every photo slot; edits stay a draft until **Save and publish**, one click, which makes them live at once; Discard, a warning before leaving with unpublished changes, a check that refuses to overwrite someone else's newer publish, and version History with Restore, including back to the original content); **Membership** (applications by status with counts, search, payment and type filters, a detail page with every answer, the payment report, status and fee decisions, internal notes, history, CSV export and delete with the reference typed to confirm); **News** (a Facebook-style composer: headline, text, photos by upload, drag and drop or the library, category and date, and under More options event dates, location, summary, Trade and Investment topics and a Polish version; **Post now** publishes at once; the feed shows the original articles and new posts with Edit, Hide, Delete, and for original articles Remove and Undo my edits); **Photos** (upload, search, copy link, delete); **Account** (password change and the activity log of every change).
-    - **Sign-in:** username and password, no third-party provider. The first account is `admin`, created with the temporary password the client chose; **it must be changed at first sign-in**, and nothing else works until it is. The temporary password is not in the repository: it is set with `scripts/admin-seed.mjs` from the `ADMIN_TEMP_PASSWORD` environment variable, which also resets a forgotten password (and signs that account out everywhere). Passwords need 12 characters, three kinds of character and must not contain the username. PBKDF2-SHA256 with 100,000 iterations (the Workers maximum). Sessions are an HttpOnly, Secure, SameSite=Strict `__Host-` cookie for 12 hours; only the token's SHA-256 is stored. Five wrong passwords lock the account for 15 minutes; 20 attempts per connection per 15 minutes. Every change request must carry the admin header and come from the site's own origin. Changing a password ends the user's other sessions. One role: every admin can do everything.
-    - **How publishing works:** published content is stored in D1 (`site_content`, one row per version; `news_posts`; `media`). While nothing is published (`site_state.version = 0`) the Worker serves the prerendered files unchanged. After a publish the Worker renders each page at the edge with the same React code (`src/entry-server.tsx`, bundled by `vite.worker.config.ts`) inside the prerendered page shell, embeds the published content for the browser (`src/content/boot.ts` applies it before hydration), and generates the page data, sitemap and news pages to match. Rendered pages are cached in the Worker per version. Text edits override keys of `src/i18n/locales`; data edits replace whole lists of `src/content/runtime.ts`; image slots are listed in `src/content/images.ts`. Uploaded photos are resized in the browser to WebP at 480, 960 and 1600 px and stored in R2 (`/media/<id>-<width>.webp`).
-    - **Database:** `migrations/0003_admin_panel.sql` adds `admin_users`, `admin_sessions`, `admin_login_attempts`, `site_state`, `site_content`, `news_posts`, `media`, `admin_audit` and two columns on `membership_applications`. It was applied to the live database on 2026-12-22 after a Time Travel bookmark (`00000009-00000000-00005149-631ab7c48b0a729865eeef6a5592db8b`); the existing applications were kept.
-    - **Tests:** `tests/admin.test.ts` runs the admin API against SQLite with every migration (lockout, forced password change, origin checks, publish and conflict, restore, invalid content, application updates and delete, news slugs and visibility). The whole panel was also run in a browser against `wrangler dev`: sign-in, forced change, edit and publish (seen on the public page in both languages, including client-side navigation), restore, a news post with an uploaded photo, hiding and restoring original articles, an application decision, CSV export, Photos and Account; axe found no violations on any admin screen, and there is no horizontal overflow on a phone.
-    - **Not built:** email alerts, several roles, a rich text editor for long articles (paragraphs and bullet lists only), scheduling posts for later.
-30. **Pay later (2026-12-22).** The application is saved in D1 the moment the applicant submits the review step, before the payment screen, so paying is optional at that point and shows in the admin as "Awaiting payment". The payment screen now says the application is saved and offers to pay now or later. The submitted application is remembered on that device (localStorage), and each applicant gets a **personal payment link** (`/<lang>/membership/apply/#pay=<id>.<token>`) with Copy and "Email the link to me" (opens their own mail app; the site sends no email). The link reopens the payment screen on any device, shows the current payment state (awaiting, reported, or paid once PCCP confirms it in the admin) and lets the applicant report the transfer. The id and token are in the URL fragment, so they never reach a server log or a Referer header; `POST /api/membership-applications/status` checks the token's hash and returns only the reference, fee, payment state and the applicant's email (for the mail link). "Start a new application" clears the saved one from the device. Without JavaScript the applicant still gets the reference and bank details, but no link. Copy in `scripts/i18n/form_copy.py` (`pay.*`); the Polish is draft. Tested in `tests/admin.test.ts` (pay later) and in a browser: submit, close and reopen on the same device, open the link on another device, report the payment, see it on the first device, an invalid link, and starting a new application.
-31. **Hero slideshow order (2026-12-24).** At the client's request the Ambassador's address slide (former slide 6) was removed and the Polish flag (slide 2) moved to the end: the hero now shows five photos in the order 1, 3, 4, 7, 2 (`HERO_SLIDES` in `src/content/site.ts`).
-32. **Home section order (2026-12-24).** At the client's request "Latest from the chamber" moved from the bottom of Home to straight after the hero, on the warm grey ground. Order now: hero, latest news, introduction, what PCCP opens up, leadership, membership, closing band.
-33. **Mobile view and phone hero photos (2026-12-24, approved by the client from a preview).** Phones (under 768 px) get: a white menu panel with collapsible About, Membership and Trade groups (the current section opens) and "Become a Member" with the language flags pinned at the bottom; full-width stacked buttons in the hero, membership panel, page headers and closing band (`.cta-row`); latest news and leadership as swipeable rows with the next card peeking in (`.snap-row`); footer links in two columns; slightly tighter section spacing. Tablet and desktop are unchanged. The hero slideshow now shows a tall 9:16 photo on phones (`mobileKey` on each `HERO_SLIDES` entry; files `public/assets/hero/slide-N-m-{540,941}.webp` from `assets-src/hero/slide-N-m.webp`, supplied by the client at 941 x 1672), and the admin has a "Phone photo, tall 9:16 (optional)" field per slide. Recommended image sizes for future photos: hero 3840 x 2160 (16:9) plus 1080 x 1920 (9:16) for phones; page headers and section photos 2400 x 1600 (3:2); news and gallery 2000 x 1500 (4:3); portraits 1600 x 2000 (4:5); logo as SVG.
+**Later, optional**
+- Email alerts to PCCP for new applications and payments, and a confirmation email to applicants.
+- Online payment (card or GCash) through PCCP's own payment provider account.
+- More admin roles (for example an editor who cannot see applications), scheduled news posts, a member directory.
+- Separate production and preview databases.
