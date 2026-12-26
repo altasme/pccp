@@ -32,6 +32,7 @@ export type Fetcher = (path: string) => Promise<Response | null>;
  */
 export async function route(request: Request, env: SiteEnv, read: AssetReader, fetchAsset: Fetcher): Promise<Response | null> {
   const url = new URL(request.url);
+  if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return languageRedirect(request, url);
   if (isApi(url)) return handleApi(request, env as Parameters<typeof handleApi>[1]);
   if (isAdminApi(url)) return handleAdmin(request, env);
   if (isAdminApp(url)) {
@@ -43,4 +44,24 @@ export async function route(request: Request, env: SiteEnv, read: AssetReader, f
     return adminHeaders(res, !isFile);
   }
   return handleSite(request, env, read);
+}
+
+/**
+ * "/" goes straight to a language, with no screen in between: the visitor's saved choice (the language switcher's
+ * cookie), else Polish when the browser prefers Polish over English, else English. Varies on both, so caches keep
+ * them apart. Crawlers get English, the canonical.
+ */
+export function languageRedirect(request: Request, url: URL): Response {
+  const saved = /(?:^|;\s*)pccp-locale=(en|pl)\b/.exec(request.headers.get("Cookie") ?? "")?.[1];
+  let lang = saved;
+  if (!lang) {
+    for (const part of (request.headers.get("Accept-Language") ?? "").split(",")) {
+      const base = part.trim().split(";")[0].toLowerCase().split("-")[0];
+      if (base === "pl" || base === "en") { lang = base; break; }
+    }
+  }
+  return new Response(null, {
+    status: 302,
+    headers: { Location: `${url.origin}/${lang ?? "en"}/${url.search}`, Vary: "Cookie, Accept-Language", "Cache-Control": "private, no-store" },
+  });
 }

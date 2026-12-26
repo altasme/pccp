@@ -6,9 +6,9 @@ import { SEO } from "../../content/site";
 import { detectLocale, localePath } from "../../lib/locale";
 
 /**
- * "/" is a tiny language gate. Visitors are sent to their stored language, else Polish when their browser prefers it,
- * else English. Crawlers do not execute this and read the English canonical plus hreflang pairs instead.
- * (A server-side 302 by Accept-Language needs edge code; see HANDOVER section 9.)
+ * "/" fallback. The Worker redirects "/" to /en/ or /pl/ before this page is served (worker/serve.ts). Where it is
+ * served anyway, the browser picks the saved language, else the browser language, else English; crawlers read the
+ * English canonical plus hreflang pairs.
  */
 export function RootGate() {
   useEffect(() => { window.location.replace(localePath(detectLocale())); }, []);
@@ -29,16 +29,10 @@ export function RootGate() {
         <meta property="og:url" content={abs("/en/")} />
         <noscript>{`<meta http-equiv="refresh" content="0; url=/en/">`}</noscript>
       </Head>
-      <main className="grid min-h-screen place-items-center bg-navy-deep px-6 text-center text-white">
-        <div>
-          <Logo height={56} plate />
-          <p className="mt-8 font-display text-xl font-bold">Polish Chamber of Commerce in the Philippines</p>
-          <p className="mt-1 text-white/70" lang="pl">Polska Izba Handlowa na Filipinach</p>
-          <p className="mt-8 flex justify-center gap-4">
-            <a className="btn btn-light" href="/en/" hrefLang="en" lang="en">English</a>
-            <a className="btn btn-ghost-light" href="/pl/" hrefLang="pl" lang="pl">Polski</a>
-          </p>
-        </div>
+      {/* Normally never seen: the server sends "/" straight to a language. If a host serves this file, it shows the
+          same white logo screen as the first-visit curtain while the browser redirects. */}
+      <main className="grid min-h-screen place-items-center bg-white px-6" aria-busy="true">
+        <Logo height={56} />
       </main>
     </>
   );
