@@ -1,10 +1,17 @@
 // Post-build step: 404 pages, sitemap, robots, headers, redirects, manifest. Runs after vite-react-ssg build.
 import { existsSync, copyFileSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { withHeroPreload } from "../shared/hero-preload.mjs";
 
 const DIST = "dist";
 const PREVIEW = process.env.VITE_PCCP_PREVIEW === "1";
 const SITE = (process.env.VITE_SITE_URL || "https://pccp.ph").replace(/\/$/, "");
+
+// 0. Preload the first hero photo on the Home pages (shared/hero-preload.mjs explains why it is not in the head manager).
+for (const p of ["en", "pl"]) {
+  const f = join(DIST, p, "index.html");
+  if (existsSync(f)) writeFileSync(f, withHeroPreload(readFileSync(f, "utf8")));
+}
 
 // 1. 404 pages (Workers Static Assets "404-page" handling serves the nearest 404.html).
 for (const p of ["404", "en/404", "pl/404"]) {

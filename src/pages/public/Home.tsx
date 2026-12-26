@@ -15,8 +15,7 @@ import { formatDate } from "../../lib/format";
 import { LLink, isFallback, pickText, useLocale } from "../../lib/locale-context";
 import { abs, Seo } from "../../lib/seo";
 import { track } from "../../lib/analytics";
-import { heroMobileSources, heroSources, slotImage } from "../../lib/image";
-import { Head } from "vite-react-ssg";
+import { slotImage } from "../../lib/image";
 
 type Data = {
   overview: Localized<string[]>;
@@ -215,17 +214,6 @@ export function Component() {
 
 function HomeSeo({ locale }: { locale: Locale }) {
   const { t } = useTranslation("seo");
-  const first = HERO_SLIDES[0];
-  const wide = first ? heroSources(first.key) : null;
-  const tall = first?.mobileKey ? heroMobileSources(first.mobileKey) : null;
-  return (
-    <>
-      <Seo locale={locale} title={t("seo.home.title")} description={t("seo.home.desc")} path="" jsonLd={jsonLd(locale)} />
-      {/* Start fetching the first hero photo (the largest paint) before the stylesheet and fonts finish. */}
-      <Head>
-        {tall && <link rel="preload" as="image" type="image/webp" imageSrcSet={tall.srcSet} imageSizes="100vw" media="(max-width: 767px)" fetchPriority="high" />}
-        {wide && <link rel="preload" as="image" type="image/webp" imageSrcSet={wide.srcSet} imageSizes="100vw" media={tall ? "(min-width: 768px)" : undefined} fetchPriority="high" />}
-      </Head>
-    </>
-  );
+  // The first hero photo is preloaded by shared/hero-preload.mjs, outside the head manager.
+  return <Seo locale={locale} title={t("seo.home.title")} description={t("seo.home.desc")} path="" jsonLd={jsonLd(locale)} />;
 }

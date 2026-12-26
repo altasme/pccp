@@ -4,6 +4,7 @@
 // served as they are. After the first publish, every /en and /pl page is rendered here with the edge renderer
 // (src/entry-server.tsx) and the published content, inside the prerendered page's own HTML shell, so scripts, styles
 // and hydration stay exactly as built. Client-side navigation fetches loader data, which is rendered here too.
+import { withHeroPreload } from "../shared/hero-preload.mjs";
 import * as edge from "../dist-worker/entry-server.js";
 import type { NewsOverlay, SiteContent } from "../src/content/runtime";
 import type { NewsItem } from "../src/content/types";
@@ -75,7 +76,7 @@ function assemble(shell: string, r: { head: string; html: string; htmlAttributes
   out = out.replace(/<div id="root" data-server-rendered="true">[\s\S]*?<\/div>\s*(?=<script>window\.__VITE_REACT_SSG_HASH__)/,
     () => `<div id="root" data-server-rendered="true">${r.html}</div>\n`);
   out = out.replace(/window\.__VITE_REACT_SSG_HASH__ = '[^']*'/, `window.__VITE_REACT_SSG_HASH__ = 'c${l.version}'`);
-  return out;
+  return withHeroPreload(out);
 }
 
 async function shellFor(path: string, read: AssetReader): Promise<string | null> {
