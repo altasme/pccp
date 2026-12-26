@@ -2,18 +2,39 @@
 //   POST /api/membership-applications           store a new application (status "new", payment "awaiting")
 //   POST /api/membership-applications/payment   the applicant reports their bank transfer
 //   POST /api/membership-applications/status    the applicant reopens their saved application to pay later
-// They validate with the same rules as the form (src/lib/membership-form.ts) and write to D1 (binding DB). The only
-// read is "status", which needs the application's one-time token and returns its reference and payment state alone.
+// Applications are checked against the live form, as published from the admin's form builder (src/lib/form-schema.ts),
+// and written to D1 (binding DB) with a snapshot of the questions they answered. The only read is "status", which
+// needs the application's one-time token and returns its reference and payment state alone.
+import {
+  defaultForm, normalizeAnswers, sanitizeForm, snapshot, systemField, typeOptions, validateAnswers, chosenType, TOGGLE_PREFIX,
+  type FormDefinition,
+} from "../src/lib/form-schema";
 import {
   API_PATH, HONEYPOT, MEMBERSHIP_FEE_CENTAVOS, MIN_FILL_MS, PAYMENT_API_PATH, STATUS_API_PATH,
-  normalize, normalizePayment, shortRef, validate, validatePayment,
+  normalizePayment, shortRef, validatePayment,
 } from "../src/lib/membership-form";
 
 export interface ApiEnv { DB?: D1Like }
 type Stmt = { run(): Promise<{ meta?: { changes?: number } } | unknown>; first<T>(): Promise<T | null> };
 type D1Like = { prepare(q: string): { bind(...v: unknown[]): Stmt } };
 
-const FORM_VERSION = 2;
+/** 1: the first form; 2: membership types and payment; 3: built from a form definition (with a snapshot). */
+const FORM_VERSION = 3;
+const BUILT_IN = defaultForm();
+
+/** The form applicants see now: the published revision, or the built-in form when none is published or it cannot be read. */
+export async function liveForm(db: D1Like | undefined): Promise<{ revision: number; definition: FormDefinition }> {
+  if (!db) return { revision: 0, definition: BUILT_IN };
+  try {
+    const row = await db.prepare("SELECT f.version AS version, f.definition AS definition FROM site_state s JOIN form_versions f ON f.version = s.form_revision WHERE s.id = ?")
+      .bind(1).first<{ version: number; definition: string }>();
+    if (row && typeof row.definition === "string") {
+      const d = sanitizeForm(JSON.parse(row.definition));
+      if (typeof d === "object") return { revision: row.version, definition: d };
+    }
+  } catch { /* fall back to the built-in form */ }
+  return { revision: 0, definition: BUILT_IN };
+}
 const MAX_BODY = 40_000;
 const RATE_LIMIT_PER_HOUR = 5;
 
@@ -36,7 +57,14 @@ async function readBody(request: Request, isForm: boolean): Promise<Record<strin
   try {
     const text = await request.text();
     if (text.length > MAX_BODY) return json(413, { ok: false, error: "tooLarge" });
-    return isForm ? Object.fromEntries(new URLSearchParams(text)) : JSON.parse(text);
+    if (!isForm) return JSON.parse(text);
+    // Checkbox groups send one value per ticked box under the same name.
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of new URLSearchParams(text)) {
+      const had = out[k];
+      out[k] = had === undefined ? v : Array.isArray(had) ? [...had, v] : [had, v];
+    }
+    return out;
   } catch { return json(400, { ok: false, error: "invalid" }); }
 }
 
@@ -65,10 +93,21 @@ async function apply(request: Request, env: ApiEnv, url: URL): Promise<Response>
     return isForm ? back("sent=1") : json(200, { ok: true, id: crypto.randomUUID(), reference: "PCCP-00000000", token: "" });
   }
 
-  const app = normalize(raw);
-  const errors = validate(app);
-  if (Object.keys(errors).length) return fail(422, "validation", { errors });
+  const form = await liveForm(env.DB);
+  const def = form.definition;
+  const app = normalizeAnswers(def, raw);
+  const errors = validateAnswers(def, app);
+  if (Object.keys(errors).length) {
+    // The applicant started on an older form that PCCP has since changed: ask them to check the new questions.
+    const sentRevision = Number(raw.formRevision);
+    if (Number.isFinite(sentRevision) && sentRevision !== form.revision) return fail(409, "formChanged", { errors, formRevision: form.revision });
+    return fail(422, "validation", { errors });
+  }
   if (!env.DB) return fail(503, "unavailable");
+  const type = chosenType(def, app);
+  const value = (role: "fullName" | "email" | "organization") => { const f = systemField(def, role); const v = f ? app[f.id] : ""; return typeof v === "string" ? v : ""; };
+  const typeLabel = typeOptions(def).find((o) => o.id === type)?.label.en ?? type;
+  const stored = Object.fromEntries(Object.entries(app).filter(([k]) => !k.startsWith(TOGGLE_PREFIX)));
 
   const ip = request.headers.get("CF-Connecting-IP") || "";
   const day = new Date().toISOString().slice(0, 10);
@@ -85,11 +124,12 @@ async function apply(request: Request, env: ApiEnv, url: URL): Promise<Response>
   try {
     await env.DB.prepare(
       `INSERT INTO membership_applications (id, reference, created_at, status, locale, membership_type, full_name, email, organization,
-        fee_centavos, data, form_version, payment_status, payment_token_hash, ip_hash, user_agent)
-       VALUES (?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting', ?, ?, ?)`,
+        fee_centavos, data, form_version, payment_status, payment_token_hash, ip_hash, user_agent, form_revision, form_snapshot, membership_type_label)
+       VALUES (?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting', ?, ?, ?, ?, ?, ?)`,
     ).bind(
-      id, reference, new Date().toISOString(), locale, app.membershipType, app.fullName, app.email, app.organization,
-      MEMBERSHIP_FEE_CENTAVOS, JSON.stringify(app), FORM_VERSION, await sha256(payToken), ipHash, (request.headers.get("User-Agent") || "").slice(0, 300),
+      id, reference, new Date().toISOString(), locale, type, value("fullName"), value("email"), value("organization"),
+      MEMBERSHIP_FEE_CENTAVOS, JSON.stringify(stored), FORM_VERSION, await sha256(payToken), ipHash, (request.headers.get("User-Agent") || "").slice(0, 300),
+      form.revision, JSON.stringify(snapshot(def, form.revision, type)), typeLabel,
     ).run();
   } catch {
     return fail(503, "unavailable");

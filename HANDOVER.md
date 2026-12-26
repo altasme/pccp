@@ -13,7 +13,7 @@ Home; About (overview, mission and vision, goals, history, leadership); Membersh
 
 **Membership application with payment screen** (`/en/membership/apply/`): four steps (membership type, details, motivation, review), then the payment screen with PCCP's bank details. Three membership types at one fee of PHP 30,000. Applications are saved in the database before payment, so applicants can pay later with a personal payment link. Bank transfer only. The site sends no email.
 
-**Admin panel at `/admin`:** Dashboard; Website (every text in both languages and every image, page by page, published with one click); Membership (applications, decisions, payment status, notes, history, CSV export); News (post with photos, edit, hide and restore); Photos; Account (password and activity log).
+**Admin panel at `/admin`:** Dashboard; Website (every text in both languages and every image, page by page, published with one click); Membership (applications, decisions, payment status, notes, history, CSV export, and the application form builder: add, reword, reorder or remove questions, steps and membership types by click or drag and drop, in English and Polish, with a live preview, autosaved drafts, undo, version history and one-click publish); News (post with photos, edit, hide and restore); Photos; Account (password and activity log).
 
 **Carried over from the old pccp.ph:** logo, overview, mission statements, goals, leadership and portraits, membership benefits, 12 news posts with their photos, address, email, LinkedIn and Instagram. All 98 old URLs redirect to their new pages (`docs/REDIRECTS.md`).
 
@@ -46,8 +46,8 @@ ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run
 
 ## 3. Where to edit content
 
-- **PCCP, no code:** the admin panel at `/admin`: all page text in English and Polish, all images (including the separate tall phone photos for the hero), leadership, goals, history milestones, membership types, the fee as shown, eligibility, benefits, contact and bank details, privacy sections, news posts and applications. Edits are drafts until **Save and publish**.
-- **Developer only:** the fee charged (`MEMBERSHIP_FEE_CENTAVOS` in `src/lib/membership-form.ts`, used by the payment screen and stored with each application), the form questions, page layouts, the analytics token, redirects (`scripts/postbuild.mjs`), and the built-in copy (`scripts/i18n/i18n_gen.py`, then `node scripts/draft-pl.mjs`).
+- **PCCP, no code:** the application form's questions, steps and membership types in Admin, Membership, Application form (published with one click; applications keep the questions as they were asked). The admin panel at `/admin` also holds all page text in English and Polish, all images (including the separate tall phone photos for the hero), leadership, goals, history milestones, membership types, the fee as shown, eligibility, benefits, contact and bank details, privacy sections, news posts and applications. Edits are drafts until **Save and publish**.
+- **Developer only:** the fee charged (`MEMBERSHIP_FEE_CENTAVOS` in `src/lib/membership-form.ts`, used by the payment screen and stored with each application), page layouts, the analytics token, redirects (`scripts/postbuild.mjs`), and the built-in copy (`scripts/i18n/i18n_gen.py`, then `node scripts/draft-pl.mjs`).
 - **Recommended image sizes** for the admin: hero desktop 2560 × 1440 (16:9) and hero phone 1080 × 1920 (9:16), people kept near the centre; news, gallery and section photos 2000 × 1500 (4:3); leadership portraits 1600 × 2000 (4:5) on one plain light background; logo as SVG. Use original camera files, not photos saved from WhatsApp or Facebook.
 
 ## 4. Phase activation map
@@ -57,6 +57,7 @@ ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run
 | Content source | static files | static files until the first admin publish, then published content from D1, rendered at the edge | Done |
 | Forms | email links | membership application stored in D1, payment report through a private link | Done (scope change) |
 | Admin | absent | `/admin`, one role | Done (scope change) |
+| Application form | fixed questions | edited in the admin form builder; each application stores the questions it answered | Done (scope change) |
 | Site URL | preview | preview; set `VITE_SITE_URL=https://pccp.ph` at the cutover | Open |
 | Email notifications | n/a | not built, by client decision | Not built |
 | Analytics | Cloudflare Web Analytics | wired, token not set (`ANALYTICS.cloudflareBeaconToken` in `src/content/site.ts`) | Open |
@@ -74,8 +75,10 @@ ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run
 |---|---|---|---|
 | Build | `npm run build` (production) and `npm run build:preview` | 2026-12-26 | Pass: 63 pages, 48 sitemap URLs |
 | Type check | `tsc --noEmit` | 2026-12-26 | Pass |
-| Unit and API tests | `npx vitest run`: form rules, application API, pay later, admin API on SQLite with every migration, content rules, hero preload | 2026-12-26 | 48 of 48 pass |
+| Unit and API tests | `npx vitest run`: form rules, application API, pay later, admin API on SQLite with every migration, content rules, hero preload | 2026-12-26 | 60 of 60 pass (adds the form builder's editing operations and its admin endpoints: draft, publish, refusal of a broken or stale form, restore) |
 | End-to-end, local | Playwright against `wrangler dev`: application, pay later on a second device, admin sign-in, forced password change, publish, restore, news post with upload, CSV export | 2026-12-22 | Pass |
+| Form builder, local | Playwright against `wrangler dev`: add and edit a question, autosave, live preview, publish; the public form then requires and shows the new answer; admin detail and CSV show it; drag and drop from the palette and between questions; undo and redo; Polish editing; phone layout | 2026-12-26 | Pass, no console errors |
+| Accessibility, admin form builder | axe-core on the builder: overview, selected question and section, publish and history dialogs, preview, phone sheet | 2026-12-26 | 0 violations |
 | End-to-end, live | Application, status, payment report and wrong-link refusal against the live preview; the test row was then deleted | 2026-12-26 | Pass |
 | Accessibility | axe-core on all 63 pages (`scripts/a11y.mjs`) | 2026-12-26 | 0 violations |
 | Keyboard | Playwright: skip link, tab order, visible focus at every stop, desktop dropdown (Enter, Tab, Esc), mobile menu focus trap and Esc | 2026-12-26 | Pass |
@@ -88,7 +91,7 @@ ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run
 | Dash audit | `scripts/check-dashes.py` | 2026-12-26 | 0 |
 | Placeholder sweep | `data-ph` in the built pages | 2026-12-26 | PH-12 and PH-13 only |
 | Secrets | search of the repository and its full history | 2026-12-26 | None; the temporary admin password was never committed |
-| Security headers | live responses | 2026-12-26 | CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy; immutable caching for assets |
+| Security headers | live responses | 2026-12-26 | CSP, HSTS, X-Frame-Options SAMEORIGIN with `frame-ancestors 'self'` (so the form builder's preview can show the Apply page; other sites still cannot frame it; the admin itself stays `frame-ancestors 'none'`), nosniff, Referrer-Policy, Permissions-Policy; immutable caching for assets |
 
 **Not verified:** real iPhone and Android phones, Safari and Firefox, a screen reader pass, measured (field) LCP on the production host.
 
@@ -117,6 +120,7 @@ Administrators: one account, `admin`, with full access. Add or reset accounts wi
 ## 9. Known limitations, accepted risks, conflicts
 
 - **Approved scope changes beyond the Phase 1 spec:** the membership application with D1 storage and a payment screen, pay later, and the admin panel with its own sign-in (no WorkOS, by client decision). See `docs/DECISIONS.md` items 26, 29 and 30.
+- **Form builder limits:** no file-upload questions (they would need storage and screening); questions can be shown, made optional or reworded per membership type, but there is no other conditional logic; the payment screen and fee are fixed (the fee is in code). Publishing a form turns on edge rendering, as publishing website content does. Removing a question never deletes answers already received.
 - **No email notifications**, by client decision: someone at PCCP must check the admin dashboard for new applications and reported payments.
 - **The hero slideshow has no pause control**, by client decision, which falls short of WCAG 2.2.2 (Pause, Stop, Hide). It holds still for visitors who ask for reduced motion and while the tab is hidden.
 - **Admin passwords** use PBKDF2-SHA256 at 100,000 iterations, the Workers maximum and below OWASP's current guidance; mitigated by login rate limiting and lockout. One role only.

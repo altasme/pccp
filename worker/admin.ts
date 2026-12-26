@@ -7,6 +7,8 @@
 //   PATCH  applications/:id                   DELETE applications/:id
 //   GET    news                               POST news | PUT news/:slug | POST news/:slug/visibility | DELETE news/:slug
 //   GET    media                              POST media | DELETE media/:id
+//   GET    form | form/history                POST form/draft | DELETE form/draft | POST form/publish | form/restore
+import { defaultForm, sanitizeForm, snapshot, type Snapshot } from "../src/lib/form-schema";
 import { changePassword, getSession, login, readCookie, sessionCookie, SESSION_COOKIE, sha256hex, type Session } from "./auth";
 import { invalidateLive } from "./site";
 import type { D1, SiteEnv } from "./types";
@@ -98,6 +100,12 @@ export async function handleAdmin(request: Request, env: SiteEnv): Promise<Respo
     const m = route.match(/^media\/([a-z0-9-]{8,64})$/);
     if (m && method === "DELETE") return deleteMedia(db, env, s, m[1]);
     if (route === "audit" && method === "GET") return listAudit(db);
+    if (route === "form" && method === "GET") return getForm(db);
+    if (route === "form/draft" && method === "POST") return saveFormDraft(db, s, request);
+    if (route === "form/draft" && method === "DELETE") return discardFormDraft(db, s);
+    if (route === "form/publish" && method === "POST") return publishForm(db, s, request);
+    if (route === "form/history" && method === "GET") return formHistory(db);
+    if (route === "form/restore" && method === "POST") return restoreForm(db, s, request);
   } catch (e) {
     return json(500, { error: "server", detail: e instanceof Error ? e.message : String(e) });
   }
@@ -218,7 +226,7 @@ async function restoreContent(db: D1, s: Session, request: Request) {
 /* ---------- Membership applications ---------- */
 const APP_STATUSES = ["new", "in_review", "approved", "declined", "archived"];
 const PAY_STATUSES = ["awaiting", "reported", "confirmed", "refunded"];
-const LIST_COLS = "id, reference, created_at, status, locale, membership_type, full_name, email, organization, fee_centavos, payment_status, payment_reported_at, payment_date, payment_confirmed_at, reviewed_at";
+const LIST_COLS = "id, reference, created_at, status, locale, membership_type, membership_type_label, full_name, email, organization, fee_centavos, payment_status, payment_reported_at, payment_date, payment_confirmed_at, reviewed_at";
 
 async function listApplications(db: D1, url: URL) {
   const where: string[] = [];
@@ -229,25 +237,28 @@ async function listApplications(db: D1, url: URL) {
   const q = (url.searchParams.get("q") || "").trim().slice(0, 100);
   if (status && APP_STATUSES.includes(status)) { where.push("status = ?"); args.push(status); }
   if (payment && PAY_STATUSES.includes(payment)) { where.push("payment_status = ?"); args.push(payment); }
-  if (type && ["corporate", "individual", "institutional"].includes(type)) { where.push("membership_type = ?"); args.push(type); }
+  if (type && /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(type)) { where.push("membership_type = ?"); args.push(type); }
   if (q) { where.push("(full_name LIKE ? OR email LIKE ? OR organization LIKE ? OR reference LIKE ?)"); const like = `%${q}%`; args.push(like, like, like, like); }
   const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const limit = Math.min(Number(url.searchParams.get("limit")) || 50, 200);
   const offset = Math.max(Number(url.searchParams.get("offset")) || 0, 0);
-  const [rows, total, counts] = await db.batch([
+  const [rows, total, counts, types] = await db.batch([
     db.prepare(`SELECT ${LIST_COLS} FROM membership_applications ${w} ORDER BY created_at DESC LIMIT ? OFFSET ?`).bind(...args, limit, offset),
     db.prepare(`SELECT COUNT(*) AS n FROM membership_applications ${w}`).bind(...args),
     db.prepare("SELECT status, COUNT(*) AS n FROM membership_applications GROUP BY status"),
+    db.prepare("SELECT membership_type AS id, MAX(membership_type_label) AS label FROM membership_applications GROUP BY membership_type ORDER BY MIN(created_at)"),
   ]);
-  return json(200, { items: rows.results, total: (total.results[0] as { n: number }).n, counts: counts.results });
+  return json(200, { items: rows.results, total: (total.results[0] as { n: number }).n, counts: counts.results, types: types.results });
 }
 
 async function getApplication(db: D1, id: string) {
-  const row = await db.prepare(`SELECT ${LIST_COLS}, data, form_version, payment_reference, payment_payer, notes, reviewed_by, status_changed_at, user_agent FROM membership_applications WHERE id = ?`)
-    .bind(id).first<Record<string, unknown> & { data: string }>();
+  const row = await db.prepare(`SELECT ${LIST_COLS}, data, form_version, form_revision, form_snapshot, payment_reference, payment_payer, notes, reviewed_by, status_changed_at, user_agent FROM membership_applications WHERE id = ?`)
+    .bind(id).first<Record<string, unknown> & { data: string; form_snapshot: string | null; membership_type: string }>();
   if (!row) return json(404, { error: "notFound" });
+  // Applications sent before the form builder answered the built-in form.
+  const snap = row.form_snapshot ? (JSON.parse(row.form_snapshot) as Snapshot) : snapshot(BUILT_IN_FORM, 0, row.membership_type);
   const history = await db.prepare("SELECT at, username, action, detail FROM admin_audit WHERE target = ? ORDER BY id DESC LIMIT 30").bind(row.reference).all();
-  return json(200, { item: { ...row, data: JSON.parse(row.data) }, history: history.results });
+  return json(200, { item: { ...row, form_snapshot: undefined, snapshot: snap, data: JSON.parse(row.data) }, history: history.results });
 }
 
 async function updateApplication(db: D1, s: Session, id: string, request: Request) {
@@ -294,19 +305,132 @@ const csvCell = (v: unknown) => {
   return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
 };
 async function exportApplications(db: D1, s: Session) {
-  const r = await db.prepare(`SELECT ${LIST_COLS}, data, payment_reference, payment_payer, notes FROM membership_applications ORDER BY created_at DESC`).all<Record<string, unknown> & { data: string }>();
-  const fields = ["fullName", "email", "phone", "position", "organization", "registrationNumber", "tin", "industry", "address", "website", "repName", "repPosition", "repEmail", "repPhone", "connection", "expectations", "contribution"];
-  const head = ["reference", "created_at", "status", "membership_type", "fee_php", "payment_status", "payment_date", "payment_reference", "payment_payer", "payment_confirmed_at", "locale", ...fields, "notes"];
-  const lines = [head.join(",")];
-  for (const row of r.results) {
-    const d = JSON.parse(row.data) as Record<string, unknown>;
-    lines.push([row.reference, row.created_at, row.status, row.membership_type, Number(row.fee_centavos) / 100, row.payment_status, row.payment_date, row.payment_reference, row.payment_payer, row.payment_confirmed_at, row.locale,
-      ...fields.map((f) => d[f]), row.notes].map(csvCell).join(","));
+  const r = await db.prepare(`SELECT ${LIST_COLS}, data, form_snapshot, payment_reference, payment_payer, notes FROM membership_applications ORDER BY created_at DESC`)
+    .all<Record<string, unknown> & { data: string; form_snapshot: string | null; membership_type: string }>();
+  // One column per question ever asked: the live form's order first, then questions that only older forms had.
+  const cols: { id: string; label: string }[] = [];
+  const seen = new Set<string>();
+  const add = (snap: Snapshot) => { for (const sec of snap.sections) for (const f of sec.fields) if (!seen.has(f.id)) { seen.add(f.id); cols.push({ id: f.id, label: f.label }); } };
+  const live = await liveFormDef(db);
+  add(snapshot(live.definition, live.revision, ""));
+  const rows = r.results.map((row) => {
+    const snap = row.form_snapshot ? (JSON.parse(row.form_snapshot) as Snapshot) : snapshot(BUILT_IN_FORM, 0, row.membership_type);
+    add(snap);
+    return { row, snap, d: JSON.parse(row.data) as Record<string, unknown> };
+  });
+  const head = ["reference", "created_at", "status", "membership_type", "fee_php", "payment_status", "payment_date", "payment_reference", "payment_payer", "payment_confirmed_at", "locale", ...cols.map((c) => c.label), "notes"];
+  const lines = [head.map(csvCell).join(",")];
+  const show = (snap: Snapshot, id: string, v: unknown) => {
+    const f = snap.sections.flatMap((x) => x.fields).find((x) => x.id === id);
+    const name = (o: string) => f?.options?.[o] ?? o;
+    if (v === true) return "Yes";
+    if (v === false || v === undefined || v === null) return "";
+    if (Array.isArray(v)) return v.map((x) => name(String(x))).join("; ");
+    return f?.options ? name(String(v)) : v;
+  };
+  for (const { row, snap, d } of rows) {
+    lines.push([row.reference, row.created_at, row.status, row.membership_type_label || row.membership_type, Number(row.fee_centavos) / 100, row.payment_status, row.payment_date, row.payment_reference, row.payment_payer, row.payment_confirmed_at, row.locale,
+      ...cols.map((c) => show(snap, c.id, d[c.id])), row.notes].map(csvCell).join(","));
   }
   await audit(db, s, "applications.export", "", `${r.results.length} rows`);
   return new Response(`\uFEFF${lines.join("\r\n")}\r\n`, {
     headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="pccp-applications-${nowIso().slice(0, 10)}.csv"`, "Cache-Control": "no-store" },
   });
+}
+
+/* ---------- Membership form builder ---------- */
+const BUILT_IN_FORM = defaultForm();
+const MAX_FORM_JSON = 300_000;
+
+async function liveFormDef(db: D1) {
+  const st = await db.prepare("SELECT form_revision FROM site_state WHERE id = 1").first<{ form_revision: number }>();
+  const rev = st?.form_revision ?? 0;
+  if (rev > 0) {
+    const row = await db.prepare("SELECT definition, published_at, published_by FROM form_versions WHERE version = ?").bind(rev).first<{ definition: string; published_at: string; published_by: string }>();
+    const d = row ? sanitizeForm(JSON.parse(row.definition)) : null;
+    if (d && typeof d === "object") return { revision: rev, definition: d, publishedAt: row!.published_at, publishedBy: row!.published_by };
+  }
+  return { revision: 0, definition: BUILT_IN_FORM, publishedAt: null, publishedBy: null };
+}
+
+async function getForm(db: D1) {
+  const [live, draft, counts] = await Promise.all([
+    liveFormDef(db),
+    db.prepare("SELECT definition, base_revision, updated_at, updated_by FROM form_draft WHERE id = 1").first<{ definition: string; base_revision: number; updated_at: string; updated_by: string }>(),
+    db.prepare("SELECT form_revision AS revision, COUNT(*) AS n FROM membership_applications GROUP BY form_revision").all<{ revision: number; n: number }>(),
+  ]);
+  return json(200, {
+    live, builtIn: BUILT_IN_FORM,
+    draft: draft ? { definition: JSON.parse(draft.definition), baseRevision: draft.base_revision, updatedAt: draft.updated_at, updatedBy: draft.updated_by } : null,
+    applicationsByRevision: counts.results,
+  });
+}
+
+/** Autosave: the builder sends its work as it goes. A draft may be unfinished, so it is only checked for size and shape. */
+async function saveFormDraft(db: D1, s: Session, request: Request) {
+  const text = await request.text();
+  if (text.length > MAX_FORM_JSON) return json(413, { error: "tooLarge" });
+  let b: { definition?: unknown; baseRevision?: number };
+  try { b = JSON.parse(text); } catch { return json(400, { error: "invalid" }); }
+  if (!b.definition || typeof b.definition !== "object" || !Array.isArray((b.definition as { steps?: unknown }).steps)) return json(400, { error: "invalid" });
+  const at = nowIso();
+  await db.prepare(`INSERT INTO form_draft (id, definition, base_revision, updated_at, updated_by) VALUES (1, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET definition = excluded.definition, base_revision = excluded.base_revision, updated_at = excluded.updated_at, updated_by = excluded.updated_by`)
+    .bind(JSON.stringify(b.definition), Number(b.baseRevision) || 0, at, s.user.username).run();
+  return json(200, { ok: true, updatedAt: at });
+}
+
+async function discardFormDraft(db: D1, s: Session) {
+  await db.prepare("DELETE FROM form_draft WHERE id = 1").run();
+  await audit(db, s, "form.discard", "", "Discarded the unpublished form changes");
+  return json(200, { ok: true });
+}
+
+async function storeForm(db: D1, s: Session, definition: unknown, summary: string, action: string) {
+  const d = sanitizeForm(definition);
+  if (typeof d === "string") return json(422, { error: "invalidForm", detail: d });
+  const max = await db.prepare("SELECT COALESCE(MAX(version), 0) AS v FROM form_versions").first<{ v: number }>();
+  const version = (max?.v ?? 0) + 1;
+  const at = nowIso();
+  await db.batch([
+    db.prepare("INSERT INTO form_versions (version, definition, summary, published_at, published_by) VALUES (?, ?, ?, ?, ?)").bind(version, JSON.stringify(d), summary, at, s.user.username),
+    db.prepare("UPDATE site_state SET form_revision = ?, version = version + 1, updated_at = ? WHERE id = 1").bind(version, at),
+    db.prepare("DELETE FROM form_draft WHERE id = 1"),
+  ]);
+  invalidateLive();
+  await audit(db, s, action, `form v${version}`, summary);
+  return json(200, { ok: true, revision: version, definition: d, publishedAt: at });
+}
+
+async function publishForm(db: D1, s: Session, request: Request) {
+  const text = await request.text();
+  if (text.length > MAX_FORM_JSON) return json(413, { error: "tooLarge" });
+  let b: { definition?: unknown; baseRevision?: number; summary?: string };
+  try { b = JSON.parse(text); } catch { return json(400, { error: "invalid" }); }
+  const st = await db.prepare("SELECT form_revision FROM site_state WHERE id = 1").first<{ form_revision: number }>();
+  if ((st?.form_revision ?? 0) !== (Number(b.baseRevision) || 0)) return json(409, { error: "conflict", revision: st?.form_revision ?? 0 });
+  return storeForm(db, s, b.definition, String(b.summary ?? "Published the membership form").slice(0, 500), "form.publish");
+}
+
+async function formHistory(db: D1) {
+  const [r, st] = await Promise.all([
+    db.prepare("SELECT version, summary, published_at, published_by FROM form_versions ORDER BY version DESC LIMIT 50").all(),
+    db.prepare("SELECT form_revision FROM site_state WHERE id = 1").first<{ form_revision: number }>(),
+  ]);
+  return json(200, { versions: r.results, live: st?.form_revision ?? 0 });
+}
+
+async function restoreForm(db: D1, s: Session, request: Request) {
+  const b = await body<{ version?: number }>(request);
+  const v = Number(b?.version);
+  if (!Number.isInteger(v) || v < 0) return json(400, { error: "invalid" });
+  let def: unknown = BUILT_IN_FORM;
+  if (v > 0) {
+    const row = await db.prepare("SELECT definition FROM form_versions WHERE version = ?").bind(v).first<{ definition: string }>();
+    if (!row) return json(404, { error: "notFound" });
+    def = JSON.parse(row.definition);
+  }
+  return storeForm(db, s, def, v > 0 ? `Restored form version ${v}` : "Restored the original form", "form.restore");
 }
 
 /* ---------- News ---------- */

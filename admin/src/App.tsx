@@ -7,6 +7,7 @@ import { ForcedPasswordChange, Login } from "./pages/Auth";
 import { Dashboard } from "./pages/Dashboard";
 import { Media } from "./pages/Media";
 import { ApplicationDetail, Applications } from "./pages/Membership";
+import { FormBuilder } from "./pages/FormBuilder";
 import { News } from "./pages/News";
 import { Website } from "./pages/Website";
 import { ConfirmProvider, Spinner, ToastProvider } from "./ui";
@@ -98,6 +99,7 @@ export function App() {
                   <Route path="/website" element={<Website />} />
                   <Route path="/website/:page" element={<Website />} />
                   <Route path="/membership" element={<Applications />} />
+                  <Route path="/membership/form" element={<FormBuilder />} />
                   <Route path="/membership/:id" element={<ApplicationDetail />} />
                   <Route path="/news" element={<News />} />
                   <Route path="/media" element={<Media />} />

@@ -1,29 +1,37 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Check, Copy, Link2, Loader2, Mail, Printer, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Eye, Link2, Loader2, Mail, Printer, RotateCcw } from "lucide-react";
 import {
-  API_PATH, HONEYPOT, MEMBERSHIP_TYPES, PAYMENT_API_PATH, PAYMENT_FIELDS, STATUS_API_PATH, STEP_KEYS, STEPS, TEXT_FIELDS,
-  applies, isOptional, normalize, normalizePayment, parsePayFragment, payLink, validate, validatePayment,
-  type ErrorCode, type Errors, type FieldName, type PaymentErrors, type PaymentField, type TextField,
+  API_PATH, HONEYPOT, PAYMENT_API_PATH, PAYMENT_FIELDS, STATUS_API_PATH,
+  normalizePayment, parsePayFragment, payLink, validatePayment,
+  type PaymentErrors, type PaymentField,
 } from "../../lib/membership-form";
+import {
+  TOGGLE_PREFIX, answerText, chosenType, fieldRequired, fieldShown, helpOf, isInput, labelOf, maxOf, normalizeAnswers,
+  sanitizeForm, sectionShown, stepOfField, systemField, text as locText, titleOf, validateAnswers,
+  type Answers, type Field, type FormDefinition, type FormErrorCode, type FormErrors, type Section,
+} from "../../lib/form-schema";
+import { currentForm, setFormPreview } from "../../content/runtime";
 import { PAYMENT } from "../../content/site";
 import { formatMoney } from "../../lib/format";
 import { track } from "../../lib/analytics";
 import { LLink, useLocale } from "../../lib/locale-context";
 
-type Values = Record<string, string | boolean>;
+type Values = Answers;
 type PayState = "awaiting" | "reported" | "confirmed" | "refunded";
 type Result = { id: string; reference: string; token: string; email: string; paymentStatus?: PayState };
 type Status = { kind: "idle" | "sending" } | { kind: "error"; code: string };
 
 const DRAFT_KEY = "pccp-membership-draft";
 const RESULT_KEY = "pccp-membership-result";
-const LAST = STEPS.length - 1;
+/** The admin's form builder shows this page in a frame and sends it the form being edited (see the builder). */
+export const PREVIEW_MESSAGE = "pccp-form-preview";
 
 const INPUT =
   "block w-full rounded-[6px] border border-[#7A8899] bg-white px-4 py-3 text-base text-ink placeholder:text-slate/70 transition-[border-color,box-shadow] duration-200 hover:border-navy focus:border-navy focus:outline-none focus:ring-[3px] focus:ring-navy/20 aria-[invalid=true]:border-red aria-[invalid=true]:ring-red/15";
 const H2 = "font-display text-[clamp(1.7rem,2.8vw,2.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy outline-none";
 const LEGEND = "font-display text-lg font-extrabold tracking-[-0.01em] text-navy";
+const BOX = "mt-0.5 h-6 w-6 flex-none cursor-pointer accent-[var(--color-navy)]";
 
 /** The submitted application is kept on this device (localStorage) so the applicant can come back and pay later;
  *  the personal payment link (payLink) reopens it on any device. The unsent draft stays in the tab only. */
@@ -47,31 +55,59 @@ const session = {
   del(k: string) { try { sessionStorage.removeItem(k); } catch { /* ignore */ } },
 };
 
-/** Membership application in four steps, then a payment screen. Rendered in full on the server, where it works
- *  without JavaScript as one long form that posts to the Worker; once hydrated it becomes the step-by-step form. */
+/** Is this page the form builder's preview frame? Only then does it accept a form sent by its parent (same origin). */
+const inPreviewFrame = () => {
+  try { return window.parent !== window && new URLSearchParams(window.location.search).has("formPreview"); } catch { return false; }
+};
+
+/** The membership application, built from the form PCCP publishes in the admin (src/lib/form-schema.ts), then a
+ *  payment screen. Rendered in full on the server, where it works without JavaScript as one long form that posts to
+ *  the Worker; once hydrated it becomes the step-by-step form. */
 export function MembershipForm({ emailHref, email }: { emailHref?: string | null; email?: string | null }) {
   const { t } = useTranslation("membership");
   const locale = useLocale();
+  const live = currentForm();
+  const [def, setDef] = useState<FormDefinition>(live.definition);
+  const [preview, setPreview] = useState(false);
   const [enhanced, setEnhanced] = useState(false);
   const [step, setStep] = useState(0);
   const [reached, setReached] = useState(0);
   const [values, setValues] = useState<Values>({});
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [result, setResult] = useState<Result | null>(null);
-  const [showRep, setShowRep] = useState(false);
   const [opening, setOpening] = useState(false);
   const [startedAt, setStartedAt] = useState("");
   const top = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
 
-  const type = typeof values.membershipType === "string" ? values.membershipType : "";
+  const LAST = def.steps.length - 1;
+  const type = chosenType(def, values);
   const fee = formatMoney(PAYMENT.feeCentavos, PAYMENT.currency, locale);
 
   useEffect(() => {
     setEnhanced(true);
     setStartedAt(String(Date.now()));
+    if (inPreviewFrame()) {
+      // Builder preview: nothing is saved or sent; the parent sends the form as it is edited.
+      setPreview(true);
+      const onMessage = (e: MessageEvent) => {
+        if (e.origin !== window.location.origin || e.source !== window.parent) return;
+        const m = e.data as { type?: string; definition?: unknown; step?: number };
+        if (m?.type !== PREVIEW_MESSAGE) return;
+        const d = sanitizeForm(m.definition);
+        if (typeof d === "string") return;
+        setFormPreview(d);
+        setDef(d);
+        if (typeof m.step === "number" && m.step >= 0 && m.step < d.steps.length) { setStep(m.step); setReached(d.steps.length - 1); setErrors({}); }
+        else setStep((s) => Math.min(s, d.steps.length - 1));
+      };
+      window.addEventListener("message", onMessage);
+      window.parent.postMessage({ type: `${PREVIEW_MESSAGE}-ready` }, window.location.origin);
+      requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" }));
+      return () => { window.removeEventListener("message", onMessage); setFormPreview(null); };
+    }
     // Pay later: a personal payment link reopens the saved application on any device.
     const link = parsePayFragment(window.location.hash);
     if (link) {
@@ -99,25 +135,27 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
       return;
     }
     const draft = session.get<{ values: Values; step: number; reached: number }>(DRAFT_KEY);
-    if (draft) {
+    if (draft && draft.values && typeof draft.values === "object") {
       setValues(draft.values);
-      setStep(Math.min(draft.step, LAST));
-      setReached(Math.min(draft.reached, LAST));
-      setShowRep(["repName", "repPosition", "repEmail", "repPhone"].some((k) => draft.values[k]));
+      const last = live.definition.steps.length - 1;
+      setStep(Math.min(Math.max(0, draft.step | 0), last));
+      setReached(Math.min(Math.max(0, draft.reached | 0), last));
     }
     const q = new URLSearchParams(window.location.search);
     if (q.get("error")) setStatus({ kind: "error", code: q.get("error") || "unavailable" });
+    // The page is built once; the draft key keeps answers across reloads.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!enhanced || result) return;
+    if (!enhanced || result || preview) return;
     const id = setTimeout(() => session.set(DRAFT_KEY, { values, step, reached }), 300);
     return () => clearTimeout(id);
-  }, [values, step, reached, enhanced, result]);
+  }, [values, step, reached, enhanced, result, preview]);
 
-  const set = (name: string, v: string | boolean) => {
+  const set = (name: string, v: Values[string]) => {
     setValues((s) => ({ ...s, [name]: v }));
-    if (errors[name as FieldName]) setErrors((e) => { const n = { ...e }; delete n[name as FieldName]; return n; });
+    if (errors[name]) setErrors((e) => { const n = { ...e }; delete n[name]; return n; });
   };
 
   const scrollTop = () =>
@@ -128,7 +166,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
 
   const goTo = (n: number) => { setStep(n); setReached((r) => Math.max(r, n)); setErrors({}); scrollTop(); };
 
-  const showErrors = (e: Errors) => {
+  const showErrors = (e: FormErrors) => {
     setErrors(e);
     const first = Object.keys(e)[0];
     requestAnimationFrame(() => {
@@ -138,34 +176,38 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
   };
 
   const next = () => {
-    const e = validate(normalize(values), STEPS[step]);
+    const e = validateAnswers(def, normalizeAnswers(def, values), step);
     if (Object.keys(e).length) { showErrors(e); return; }
-    track("membership_form_step", { step: STEP_KEYS[step + 1] });
+    track("membership_form_step", { step: def.steps[step + 1]?.id ?? "" });
     goTo(step + 1);
   };
+
+  const firstStepWith = (e: FormErrors) => Math.min(...Object.keys(e).map((id) => stepOfField(def, id)).filter((i) => i >= 0), LAST);
 
   const submit = async (ev: React.FormEvent) => {
     if (!enhanced) return; // native POST to the Worker
     ev.preventDefault();
     if (step < LAST) { next(); return; }
-    const all = validate(normalize(values));
+    const all = validateAnswers(def, normalizeAnswers(def, values));
     if (Object.keys(all).length) {
-      const firstStep = STEPS.findIndex((fs) => fs.some((f) => all[f]));
+      const firstStep = firstStepWith(all);
       if (firstStep !== step) setStep(firstStep);
       showErrors(all);
       return;
     }
+    if (preview) { setStatus({ kind: "error", code: "preview" }); return; }
     setStatus({ kind: "sending" });
     try {
       const res = await fetch(API_PATH, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, locale, startedAt, [HONEYPOT]: (formRef.current?.elements.namedItem(HONEYPOT) as HTMLInputElement | null)?.value || "" }),
+        body: JSON.stringify({ ...values, locale, startedAt, formRevision: live.revision, [HONEYPOT]: (formRef.current?.elements.namedItem(HONEYPOT) as HTMLInputElement | null)?.value || "" }),
       });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; reference?: string; token?: string; error?: string; errors?: Errors };
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; reference?: string; token?: string; error?: string; errors?: FormErrors };
       if (res.ok && body.ok && body.id && body.reference) {
         track("membership_form_submit", { type });
-        const r: Result = { id: body.id, reference: body.reference, token: body.token || "", email: String(values.email || ""), paymentStatus: "awaiting" };
+        const mail = systemField(def, "email");
+        const r: Result = { id: body.id, reference: body.reference, token: body.token || "", email: String((mail && values[mail.id]) || ""), paymentStatus: "awaiting" };
         session.del(DRAFT_KEY);
         device.set(RESULT_KEY, r);
         setResult(r);
@@ -173,9 +215,9 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
         requestAnimationFrame(() => { top.current?.scrollIntoView({ block: "start" }); top.current?.querySelector<HTMLElement>("[data-pay-heading]")?.focus({ preventScroll: true }); });
         return;
       }
+      if (body.error === "formChanged") { setStatus({ kind: "error", code: "formChanged" }); return; }
       if (body.errors && Object.keys(body.errors).length) {
-        const firstStep = STEPS.findIndex((fs) => fs.some((f) => body.errors![f]));
-        if (firstStep >= 0) setStep(firstStep);
+        setStep(firstStepWith(body.errors));
         setStatus({ kind: "idle" });
         showErrors(body.errors);
         return;
@@ -186,25 +228,25 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
     }
   };
 
-  const errText = (f: FieldName, code: ErrorCode) =>
-    code === "required"
-      ? t(f === "membershipType" ? "form.errors.requiredType" : f in TEXT_FIELDS ? "form.errors.required" : "form.errors.requiredCheck")
+  const errText = (field: Field, code: FormErrorCode) =>
+    code === "requiredChoice" && field.type === "membershipType" ? t("form.errors.requiredType")
+      : code === "choice" ? t(field.type === "membershipType" ? "form.errors.requiredType" : "form.errors.requiredChoice")
       : t(`form.errors.${code}`);
-  const label = (f: string) => t(`form.fields.${f}_${type}`, { defaultValue: t(`form.fields.${f}`) });
-  const hintOf = (f: string) => t(`form.hints.${f}_${type}`, { defaultValue: t(`form.hints.${f}`, { defaultValue: "" }) });
   const visible = (n: number) => !enhanced || step === n;
   const errorCount = Object.keys(errors).length;
-  const repApplies = applies("repName", type);
+  const stepTitle = (i: number) => (i < def.steps.length ? locText(def.steps[i].title, locale) : t("form.steps.payment"));
+  const total = def.steps.length + 1;
 
   // ---- layout --------------------------------------------------------------------------------------------------
   const rail = (
     <aside className="lg:sticky lg:top-28 lg:self-start">
       {enhanced && (
         <ol className="hidden border-t-2 border-navy lg:block" aria-label={t("form.title")}>
-          {[...STEP_KEYS, "payment" as const].map((k, i) => {
-            const current = result ? i === STEP_KEYS.length : i === step;
-            const done = result ? i < STEP_KEYS.length : i < step || (i <= reached && i !== step);
-            const canGo = !result && i <= reached && i !== step && i < STEP_KEYS.length;
+          {[...def.steps.map((s) => s.id), "payment"].map((k, i) => {
+            const current = result ? i === def.steps.length : i === step;
+            // In the admin preview every step can be opened, so only the steps before the one shown count as done.
+            const done = result ? i < def.steps.length : i < step || (!preview && i <= reached && i !== step);
+            const canGo = !result && i <= reached && i !== step && i < def.steps.length;
             const inner = (
               <>
                 <span
@@ -214,7 +256,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
                 >
                   {done && !current ? <Check aria-hidden className="h-4 w-4" /> : i + 1}
                 </span>
-                <span className={`text-[0.975rem] font-semibold ${current ? "text-navy" : done ? "text-navy" : "text-slate"}`}>{t(`form.steps.${k}`)}</span>
+                <span className={`text-[0.975rem] font-semibold ${current ? "text-navy" : done ? "text-navy" : "text-slate"}`}>{stepTitle(i)}</span>
               </>
             );
             return (
@@ -233,7 +275,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
         <h2 className="font-display text-[1.6rem] font-extrabold leading-tight tracking-[-0.03em] text-navy">{t("form.title")}</h2>
         <p className="mt-4 text-[0.975rem] leading-relaxed text-slate">{t("form.intro")}</p>
         <p className="mt-3 text-[0.975rem] leading-relaxed text-slate">{t("form.confidential")}</p>
-        {enhanced && !result && <p className="mt-3 text-sm text-slate">{t("form.draftSaved")}</p>}
+        {enhanced && !result && !preview && <p className="mt-3 text-sm text-slate">{t("form.draftSaved")}</p>}
         {emailHref && !result && (
           <p className="mt-6 border-t border-line pt-5 text-sm text-slate">
             <span className="font-semibold text-navy">{t("form.alt.title")}</span> {t("form.alt.body")}{" "}
@@ -244,14 +286,15 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
     </aside>
   );
 
+  const shown = result ? def.steps.length : step;
   const mobileProgress = enhanced && (
     <div className="mb-6 lg:hidden">
       <p className="flex items-baseline justify-between gap-4 text-sm">
-        <span className="font-semibold text-navy">{t(`form.steps.${result ? "payment" : STEP_KEYS[step]}`)}</span>
-        <span className="tabular-nums text-slate">{t("form.stepOf", { n: (result ? STEP_KEYS.length : step) + 1, total: STEP_KEYS.length + 1 })}</span>
+        <span className="font-semibold text-navy">{stepTitle(shown)}</span>
+        <span className="tabular-nums text-slate">{t("form.stepOf", { n: shown + 1, total })}</span>
       </p>
       <span className="mt-2 block h-1 overflow-hidden rounded-full bg-line">
-        <span className="block h-full rounded-full bg-navy transition-[width] duration-500" style={{ width: `${(((result ? STEP_KEYS.length : step) + 1) / (STEP_KEYS.length + 1)) * 100}%` }} />
+        <span className="block h-full rounded-full bg-navy transition-[width] duration-500" style={{ width: `${((shown + 1) / total) * 100}%` }} />
       </span>
     </div>
   );
@@ -279,9 +322,13 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
       {rail}
       <div className="min-w-0">
         {mobileProgress}
+        {preview && (
+          <p className="mb-3 flex items-center gap-2 rounded-[6px] bg-navy px-4 py-3 text-sm font-semibold text-white"><Eye aria-hidden className="h-4 w-4" />{t("form.previewNote")}</p>
+        )}
         <form ref={formRef} action={API_PATH} method="post" noValidate={enhanced} onSubmit={submit} className="bg-white p-6 sm:p-10 lg:p-12">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="startedAt" value={startedAt} />
+          <input type="hidden" name="formRevision" value={live.revision} />
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label>Fax<input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" defaultValue="" /></label>
           </div>
@@ -290,113 +337,20 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
           {status.kind === "error" && (
             <div role="alert" className="mb-8 bg-red/[0.07] px-5 py-4 text-[0.975rem] text-red-deep">
               {t(`form.errors.${status.code}`, { defaultValue: t("form.errors.unavailable") })}
-              {emailHref && <> <a href={emailHref} className="font-semibold underline underline-offset-4">{t("form.alt.title")}</a></>}
+              {emailHref && status.code !== "preview" && <> <a href={emailHref} className="font-semibold underline underline-offset-4">{t("form.alt.title")}</a></>}
             </div>
           )}
           <div ref={summaryRef} aria-live="assertive">
             {errorCount > 0 && <p className="mb-8 bg-red/[0.07] px-5 py-4 font-semibold text-red-deep">{t("form.errors.summary", { count: errorCount })}</p>}
           </div>
 
-          {/* 1. Membership */}
-          <div hidden={!visible(0)}>
-            {stepHeading(0)}
-            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-y border-line py-6">
-              <div>
-                <p className="text-sm font-semibold text-slate">{t("form.fee.label")}</p>
-                <p className="mt-1 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.02em] tabular-nums text-navy">{fee}</p>
-              </div>
-              <p className="text-[0.95rem] text-slate">{t("form.fee.note")}</p>
+          {def.steps.map((s, i) => (
+            <div key={s.id} hidden={!visible(i)} className={enhanced || i === 0 ? "" : "mt-16"}>
+              {stepHeading(i)}
+              {enhanced && s.kind === "review" && review()}
+              {s.sections.map((sec, j) => sectionBlock(sec, j))}
             </div>
-            <fieldset className="mt-8" aria-describedby={errors.membershipType ? "err-membershipType" : undefined}>
-              <legend className={LEGEND}>{t("form.type.legend")}<Req /></legend>
-              <div className="mt-4 grid gap-3 md:grid-cols-3">
-                {MEMBERSHIP_TYPES.map((ty) => (
-                  <label
-                    key={ty}
-                    className="group relative flex min-h-[9.5rem] cursor-pointer flex-col rounded-[6px] border border-[#7A8899] bg-white p-5 transition-[border-color,box-shadow,background-color] duration-200 hover:border-navy has-[:checked]:border-navy has-[:checked]:bg-navy has-[:checked]:text-white has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-navy/30 has-[:focus-visible]:ring-offset-2"
-                  >
-                    <input
-                      type="radio" name="membershipType" value={ty} required className="sr-only"
-                      checked={values.membershipType === ty} onChange={() => set("membershipType", ty)}
-                      aria-invalid={errors.membershipType ? true : undefined}
-                    />
-                    <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#7A8899] transition-colors group-has-[:checked]:border-white">
-                      <span className="h-2.5 w-2.5 scale-0 rounded-full bg-white transition-transform duration-200 group-has-[:checked]:scale-100" />
-                    </span>
-                    <span className="mt-auto pt-6 font-display text-[1.2rem] font-extrabold leading-tight tracking-[-0.01em] text-navy group-has-[:checked]:text-white">{t(`form.type.${ty}.name`)}</span>
-                    <span className="mt-1.5 text-[0.925rem] leading-snug text-slate group-has-[:checked]:text-white/85">{t(`form.type.${ty}.body`)}</span>
-                  </label>
-                ))}
-              </div>
-              {errors.membershipType && <ErrorMsg id="err-membershipType">{errText("membershipType", errors.membershipType)}</ErrorMsg>}
-            </fieldset>
-          </div>
-
-          {/* 2. Details */}
-          <div hidden={!visible(1)} className={enhanced ? "" : "mt-16"}>
-            {stepHeading(1)}
-            <fieldset className="mt-8">
-              <legend className={LEGEND}>{t("form.group.you")}</legend>
-              <div className="mt-5 grid gap-x-6 gap-y-6 md:grid-cols-2">
-                {text("fullName", { auto: "name" })}
-                {text("position", { auto: "organization-title" })}
-                {text("email", { type: "email", auto: "email" })}
-                {text("phone", { type: "tel", auto: "tel" })}
-              </div>
-            </fieldset>
-            <fieldset className="mt-12">
-              <legend className={LEGEND}>{t(`form.group.org.${type || "corporate"}`)}</legend>
-              <div className="mt-5 grid gap-x-6 gap-y-6 md:grid-cols-2">
-                {text("organization", { auto: "organization", className: "md:col-span-2" })}
-                {text("registrationNumber")}
-                {text("tin")}
-                {text("industry")}
-                {text("website", { type: "url", auto: "url" })}
-                {text("address", { auto: "street-address", long: true, rows: 3, className: "md:col-span-2", counter: false })}
-              </div>
-            </fieldset>
-            {(repApplies || !enhanced) && (
-              <fieldset className="mt-12">
-                <legend className={LEGEND}>{t("form.rep.legend")} <span className="ml-1 text-sm font-medium text-slate">({t("form.optional")})</span></legend>
-                {enhanced ? (
-                  <label className="mt-4 flex cursor-pointer items-start gap-4">
-                    <input type="checkbox" checked={showRep} onChange={(e) => setShowRep(e.target.checked)} className="mt-0.5 h-6 w-6 flex-none cursor-pointer accent-[var(--color-navy)]" />
-                    <span className="text-[1.0125rem] leading-relaxed text-ink">{t("form.rep.hint")}</span>
-                  </label>
-                ) : <p className="mt-2 text-[0.95rem] text-slate">{t("form.rep.hint")}</p>}
-                {(showRep || !enhanced) && (
-                  <div className="mt-6 grid gap-x-6 gap-y-6 md:grid-cols-2">
-                    {text("repName", { auto: "off" })}
-                    {text("repPosition")}
-                    {text("repEmail", { type: "email", auto: "off" })}
-                    {text("repPhone", { type: "tel", auto: "off" })}
-                  </div>
-                )}
-              </fieldset>
-            )}
-          </div>
-
-          {/* 3. Motivation */}
-          <div hidden={!visible(2)} className={enhanced ? "" : "mt-16"}>
-            {stepHeading(2)}
-            <div className="mt-8 grid gap-y-9">
-              {text("connection", { long: true, rows: 5 })}
-              {text("expectations", { long: true, rows: 5 })}
-              {text("contribution", { long: true, rows: 5 })}
-            </div>
-          </div>
-
-          {/* 4. Review */}
-          <div hidden={!visible(3)} className={enhanced ? "" : "mt-16"}>
-            {stepHeading(3)}
-            {enhanced && review()}
-            <fieldset className="mt-10">
-              <legend className={LEGEND}>{t("form.review.confirm")}</legend>
-              {check("feesCommitment")}
-              {check("declaration")}
-              {check("privacyConsent", <>{" "}<LLink to="privacy" target="_blank" className="font-semibold text-navy underline underline-offset-4 hover:text-red">{t("form.privacyLink")}</LLink>.</>)}
-            </fieldset>
-          </div>
+          ))}
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
             {enhanced && step > 0 ? (
@@ -417,103 +371,253 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
 
   // ---- pieces (plain functions, so inputs keep their identity between renders) ----------------------------------
   function stepHeading(n: number) {
+    const s = def.steps[n];
+    const intro = locText(s.intro, locale);
     return (
       <div>
         <h2 data-step-heading tabIndex={-1} className={H2}>
-          {enhanced ? <span className="sr-only">{t("form.stepOf", { n: n + 1, total: STEP_KEYS.length + 1 })}: </span> : <span className="mr-3 tabular-nums text-red">{String(n + 1).padStart(2, "0")}</span>}
-          {t(`form.steps.${STEP_KEYS[n]}`)}
+          {enhanced ? <span className="sr-only">{t("form.stepOf", { n: n + 1, total })}: </span> : <span className="mr-3 tabular-nums text-red">{String(n + 1).padStart(2, "0")}</span>}
+          {locText(s.title, locale)}
         </h2>
-        <p className="mt-3 max-w-2xl text-[1.0125rem] text-slate">{t(`form.stepLede.${STEP_KEYS[n]}`)}</p>
+        {intro && <p className="mt-3 max-w-2xl whitespace-pre-line text-[1.0125rem] text-slate">{intro}</p>}
       </div>
     );
   }
 
-  function text(f: TextField, o: { type?: string; auto?: string; long?: boolean; rows?: number; className?: string; counter?: boolean } = {}) {
-    if (enhanced && !applies(f, type)) return null;
-    const rule = TEXT_FIELDS[f];
-    const optional = isOptional(f, type);
-    const hint = hintOf(f);
-    const id = `f-${f}`;
-    const v = String(values[f] ?? "");
-    const describedBy = [hint ? `${id}-hint` : "", errors[f] ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
-    const common = {
-      id, name: f, required: !optional, maxLength: rule.max, autoComplete: o.auto ?? "off", value: v,
-      onChange: (e: { target: { value: string } }) => set(f, e.target.value),
-      "aria-invalid": errors[f] ? true : undefined, "aria-describedby": describedBy,
-    };
-    const showCount = o.long && o.counter !== false;
+  function sectionBlock(sec: Section, j: number) {
+    // Before the applicant chooses a type, sections limited to some types stay hidden (all show without JavaScript).
+    if (enhanced && !sectionShown(sec, values, type, true)) return null;
+    const title = titleOf(sec, enhanced ? type : "", locale);
+    const description = locText(sec.description, locale);
+    const toggleKey = TOGGLE_PREFIX + sec.id;
+    const open = !sec.toggle || values[toggleKey] === true || !enhanced;
+    const fields = sec.fields.filter((f) => !enhanced || !f.showFor?.length || f.showFor.includes(type));
+    const onlyType = fields.length === 1 && fields[0].type === "membershipType";
+    if (onlyType) return <div key={sec.id} className="mt-8">{fieldBlock(fields[0], sec)}</div>;
+    const consentOnly = fields.length > 0 && fields.every((f) => f.type === "consent" || f.type === "content");
+    const body = (
+      <>
+        {description && <p className="mt-2 max-w-2xl whitespace-pre-line text-[0.95rem] text-slate">{description}</p>}
+        {sec.toggle && (
+          <label className="mt-4 flex cursor-pointer items-start gap-4">
+            <input type="checkbox" name={toggleKey} value="on" checked={values[toggleKey] === true} onChange={(e) => set(toggleKey, e.target.checked)} className={BOX} />
+            <span className="text-[1.0125rem] leading-relaxed text-ink">{locText(sec.toggle, locale)}</span>
+          </label>
+        )}
+        {open && fields.length > 0 && (
+          consentOnly
+            ? <div className={sec.toggle ? "mt-4" : ""}>{fields.map((f) => fieldBlock(f, sec))}</div>
+            : <div className={`${title || sec.toggle || description ? "mt-5" : ""} grid gap-x-6 gap-y-7 md:grid-cols-2`}>{fields.map((f) => fieldBlock(f, sec))}</div>
+        )}
+      </>
+    );
+    const space = j === 0 ? "mt-8" : "mt-12";
+    if (!title) return <div key={sec.id} className={space}>{body}</div>;
     return (
-      <div key={f} className={`min-w-0 ${o.className ?? ""}`}>
-        <label htmlFor={id} className={`block font-semibold text-ink ${o.long && showCount ? "text-[1.05rem] leading-snug" : "text-[0.95rem]"}`}>
-          {label(f)}{optional ? <span className="ml-2 text-sm font-medium text-slate">({t("form.optional")})</span> : <Req />}
-        </label>
-        {o.long && hint && <p id={`${id}-hint`} className="mt-1 text-sm text-slate">{hint}</p>}
-        <div className="mt-2">
-          {o.long ? <textarea {...common} rows={o.rows ?? 4} className={`${INPUT} resize-y leading-relaxed`} /> : <input {...common} type={o.type ?? "text"} className={`${INPUT} min-h-[3rem]`} />}
+      <fieldset key={sec.id} className={space}>
+        <legend className={LEGEND}>{title}{sec.toggle && <span className="ml-2 text-sm font-medium text-slate">({t("form.optional")})</span>}</legend>
+        {body}
+      </fieldset>
+    );
+  }
+
+  function fieldBlock(f: Field, sec: Section) {
+    if (enhanced && f.type !== "membershipType" && !fieldShown(f, sec, values, type)) return null;
+    if (f.type === "content") {
+      const help = locText(f.help, locale);
+      return (
+        <div key={f.id} className="md:col-span-2">
+          <p className="whitespace-pre-line text-[1.0125rem] leading-relaxed text-ink">{locText(f.label, locale)}</p>
+          {help && <p className="mt-1 whitespace-pre-line text-sm text-slate">{help}</p>}
         </div>
-        {!o.long && hint && <p id={`${id}-hint`} className="mt-1.5 text-sm text-slate">{hint}</p>}
+      );
+    }
+    if (f.type === "membershipType") return typeChoice(f);
+    if (f.type === "consent") return consent(f);
+    const id = `f-${f.id}`;
+    const required = enhanced ? fieldRequired(f, type) : f.required && !f.optionalFor?.length;
+    const label = labelOf(f, enhanced ? type : "", locale);
+    const hint = helpOf(f, enhanced ? type : "", locale);
+    const err = errors[f.id];
+    const describedBy = [hint ? `${id}-hint` : "", err ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
+    const span = f.width === "half" ? "" : "md:col-span-2";
+    const req = required ? <Req /> : <span className="ml-2 text-sm font-medium text-slate">({t("form.optional")})</span>;
+    const ph = locText(f.placeholder, locale) || undefined;
+
+    if (f.type === "radio" || f.type === "checkboxes") {
+      const multi = f.type === "checkboxes";
+      const list = Array.isArray(values[f.id]) ? (values[f.id] as string[]) : [];
+      return (
+        <fieldset key={f.id} className={`min-w-0 ${span}`} aria-describedby={describedBy}>
+          <legend className="text-[0.95rem] font-semibold text-ink">{label}{req}</legend>
+          {hint && <p id={`${id}-hint`} className="mt-1 text-sm text-slate">{hint}</p>}
+          <div className={`mt-3 grid gap-2 ${(f.options?.length ?? 0) > 4 ? "sm:grid-cols-2" : ""}`}>
+            {(f.options ?? []).map((o) => {
+              const checked = multi ? list.includes(o.id) : values[f.id] === o.id;
+              const desc = locText(o.description, locale);
+              return (
+                <label key={o.id} className="flex min-h-[3rem] cursor-pointer items-start gap-3 rounded-[6px] border border-line px-4 py-3 transition-colors hover:border-navy has-[:checked]:border-navy has-[:checked]:bg-navy/[0.04] has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-navy/25">
+                  <input
+                    type={multi ? "checkbox" : "radio"} name={f.id} value={o.id} checked={checked}
+                    onChange={(e) => set(f.id, multi ? (e.target.checked ? [...list, o.id] : list.filter((x) => x !== o.id)) : o.id)}
+                    aria-invalid={err ? true : undefined} className="mt-0.5 h-5 w-5 flex-none cursor-pointer accent-[var(--color-navy)]"
+                  />
+                  <span className="text-[0.975rem] leading-snug text-ink">{locText(o.label, locale)}{desc && <span className="mt-0.5 block text-sm text-slate">{desc}</span>}</span>
+                </label>
+              );
+            })}
+          </div>
+          {err && <ErrorMsg id={`${id}-err`}>{errText(f, err)}</ErrorMsg>}
+        </fieldset>
+      );
+    }
+
+    const v = typeof values[f.id] === "string" ? (values[f.id] as string) : "";
+    const max = maxOf(f);
+    const common = {
+      id, name: f.id, required, value: v, placeholder: ph,
+      onChange: (e: { target: { value: string } }) => set(f.id, e.target.value),
+      "aria-invalid": err ? true : undefined, "aria-describedby": describedBy,
+    };
+    const long = f.type === "textarea";
+    const showCount = long && !!max && max >= 1000;
+    let input: ReactNode;
+    if (long) input = <textarea {...common} maxLength={max} rows={f.rows ?? 4} autoComplete={f.autocomplete ?? "off"} className={`${INPUT} resize-y leading-relaxed`} />;
+    else if (f.type === "select") {
+      input = (
+        <span className="relative block">
+          <select {...common} className={`${INPUT} min-h-[3rem] appearance-none pr-12`}>
+            <option value="">{ph ?? t("form.choose")}</option>
+            {(f.options ?? []).map((o) => <option key={o.id} value={o.id}>{locText(o.label, locale)}</option>)}
+          </select>
+          <ChevronDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate" />
+        </span>
+      );
+    } else {
+      const htmlType = f.type === "email" ? "email" : f.type === "phone" ? "tel" : f.type === "url" ? "url" : f.type === "date" ? "date" : "text";
+      input = (
+        <input
+          {...common} type={htmlType} maxLength={f.type === "number" || f.type === "date" ? undefined : max}
+          inputMode={f.type === "number" ? "decimal" : undefined} autoComplete={f.autocomplete ?? "off"} className={`${INPUT} min-h-[3rem]`}
+        />
+      );
+    }
+    return (
+      <div key={f.id} className={`min-w-0 ${span}`}>
+        <label htmlFor={id} className={`block font-semibold text-ink ${showCount ? "text-[1.05rem] leading-snug" : "text-[0.95rem]"}`}>{label}{req}</label>
+        {long && hint && <p id={`${id}-hint`} className="mt-1 text-sm text-slate">{hint}</p>}
+        <div className="mt-2">{input}</div>
+        {!long && hint && <p id={`${id}-hint`} className="mt-1.5 text-sm text-slate">{hint}</p>}
         <div className="flex items-start justify-between gap-4">
-          {errors[f] ? <ErrorMsg id={`${id}-err`}>{errText(f, errors[f]!)}</ErrorMsg> : <span />}
-          {showCount && enhanced && (
-            <span className={`mt-2 flex-none text-xs tabular-nums ${v.length > rule.max * 0.9 ? "text-red-deep" : "text-slate"}`}>{t("form.chars", { n: v.length.toLocaleString(), max: rule.max.toLocaleString() })}</span>
+          {err ? <ErrorMsg id={`${id}-err`}>{errText(f, err)}</ErrorMsg> : <span />}
+          {showCount && enhanced && max && (
+            <span className={`mt-2 flex-none text-xs tabular-nums ${v.length > max * 0.9 ? "text-red-deep" : "text-slate"}`}>{t("form.chars", { n: v.length.toLocaleString(), max: max.toLocaleString() })}</span>
           )}
         </div>
       </div>
     );
   }
 
-  function check(f: "feesCommitment" | "declaration" | "privacyConsent", extra?: ReactNode) {
-    const id = `f-${f}`;
+  function typeChoice(f: Field) {
+    const err = errors[f.id];
+    const opts = f.options ?? [];
     return (
-      <div className="mt-5">
+      <div key={f.id} className="md:col-span-2">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-y border-line py-6">
+          <div>
+            <p className="text-sm font-semibold text-slate">{t("form.fee.label")}</p>
+            <p className="mt-1 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.02em] tabular-nums text-navy">{fee}</p>
+          </div>
+          <p className="text-[0.95rem] text-slate">{t("form.fee.note")}</p>
+        </div>
+        <fieldset className="mt-8" aria-describedby={err ? `err-${f.id}` : undefined}>
+          <legend className={LEGEND}>{locText(f.label, locale)}<Req /></legend>
+          {locText(f.help, locale) && <p className="mt-1 text-sm text-slate">{locText(f.help, locale)}</p>}
+          <div className={`mt-4 grid gap-3 ${opts.length === 2 || opts.length === 4 ? "md:grid-cols-2" : opts.length > 1 ? "md:grid-cols-3" : ""}`}>
+            {opts.map((o) => (
+              <label
+                key={o.id}
+                className="group relative flex min-h-[9.5rem] cursor-pointer flex-col rounded-[6px] border border-[#7A8899] bg-white p-5 transition-[border-color,box-shadow,background-color] duration-200 hover:border-navy has-[:checked]:border-navy has-[:checked]:bg-navy has-[:checked]:text-white has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-navy/30 has-[:focus-visible]:ring-offset-2"
+              >
+                <input
+                  type="radio" name={f.id} value={o.id} required className="sr-only"
+                  checked={values[f.id] === o.id} onChange={() => set(f.id, o.id)}
+                  aria-invalid={err ? true : undefined}
+                />
+                <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#7A8899] transition-colors group-has-[:checked]:border-white">
+                  <span className="h-2.5 w-2.5 scale-0 rounded-full bg-white transition-transform duration-200 group-has-[:checked]:scale-100" />
+                </span>
+                <span className="mt-auto pt-6 font-display text-[1.2rem] font-extrabold leading-tight tracking-[-0.01em] text-navy group-has-[:checked]:text-white">{locText(o.label, locale)}</span>
+                {locText(o.description, locale) && <span className="mt-1.5 text-[0.925rem] leading-snug text-slate group-has-[:checked]:text-white/85">{locText(o.description, locale)}</span>}
+              </label>
+            ))}
+          </div>
+          {err && <ErrorMsg id={`err-${f.id}`}>{errText(f, err)}</ErrorMsg>}
+        </fieldset>
+      </div>
+    );
+  }
+
+  function consent(f: Field) {
+    const id = `f-${f.id}`;
+    const err = errors[f.id];
+    const help = locText(f.help, locale);
+    return (
+      <div key={f.id} className="mt-5 md:col-span-2">
         <div className="flex items-start gap-4">
           <input
-            id={id} type="checkbox" name={f} value="on" required checked={values[f] === true}
-            onChange={(e) => set(f, e.target.checked)} aria-invalid={errors[f] ? true : undefined} aria-describedby={errors[f] ? `${id}-err` : undefined}
-            className="mt-0.5 h-6 w-6 flex-none cursor-pointer accent-[var(--color-navy)]"
+            id={id} type="checkbox" name={f.id} value="on" required={f.required} checked={values[f.id] === true}
+            onChange={(e) => set(f.id, e.target.checked)} aria-invalid={err ? true : undefined} aria-describedby={err ? `${id}-err` : help ? `${id}-hint` : undefined}
+            className={BOX}
           />
-          <label htmlFor={id} className="cursor-pointer text-[1.0125rem] leading-relaxed text-ink">{t(`form.fields.${f}`)}{extra}<Req /></label>
+          <label htmlFor={id} className="cursor-pointer text-[1.0125rem] leading-relaxed text-ink">
+            {locText(f.label, locale)}
+            {f.privacyLink && <>{" "}<LLink to="privacy" target="_blank" className="font-semibold text-navy underline underline-offset-4 hover:text-red">{t("form.privacyLink")}</LLink>.</>}
+            {f.required ? <Req /> : <span className="ml-2 text-sm font-medium text-slate">({t("form.optional")})</span>}
+          </label>
         </div>
-        {errors[f] && <div className="ml-10"><ErrorMsg id={`${id}-err`}>{errText(f, errors[f]!)}</ErrorMsg></div>}
+        {help && <p id={`${id}-hint`} className="ml-10 mt-1 text-sm text-slate">{help}</p>}
+        {err && <div className="ml-10"><ErrorMsg id={`${id}-err`}>{errText(f, err)}</ErrorMsg></div>}
       </div>
     );
   }
 
   function review() {
-    const row = (f: TextField) => {
-      if (!applies(f, type)) return null;
-      const v = String(values[f] ?? "").trim();
-      if (!v && f.startsWith("rep")) return null;
-      return (
-        <div key={f} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-6">
-          <dt className="text-sm text-slate">{f.startsWith("rep") ? `${t("form.rep.legend")}: ${label(f).toLowerCase()}` : label(f)}</dt>
-          <dd className={`min-w-0 whitespace-pre-line break-words text-[0.975rem] ${v ? "text-ink" : "italic text-slate"}`}>{v || t("form.review.empty")}</dd>
-        </div>
-      );
-    };
-    const group = (title: string, to: number, fields: TextField[], lead?: ReactNode) => (
-      <section className="border-t border-line pt-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-base font-bold text-navy">{title}</h3>
-          <button type="button" onClick={() => goTo(to)} className="text-sm font-semibold text-navy underline underline-offset-4 hover:text-red">
-            {t("form.review.edit")}<span className="sr-only">: {title}</span>
-          </button>
-        </div>
-        <dl className="mt-2 divide-y divide-line/70">{lead}{fields.map(row)}</dl>
-      </section>
-    );
-    return (
-      <div className="mt-8 space-y-8">
-        {group(t("form.steps.membership"), 0, [], (
-          <div className="grid gap-1 py-3 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-6">
-            <dt className="text-sm text-slate">{t("form.type.legend")}</dt>
-            <dd className="text-[0.975rem] font-semibold text-ink">{type ? t(`form.type.${type}.name`) : t("form.review.empty")} <span className="font-normal text-slate">· {fee}</span></dd>
+    const groups = def.steps.slice(0, LAST).map((s, i) => {
+      const rows: ReactNode[] = [];
+      for (const sec of s.sections) {
+        if (!sectionShown(sec, values, type)) continue;
+        const secTitle = titleOf(sec, type, locale);
+        for (const f of sec.fields) {
+          if (!isInput(f.type) || f.type === "consent") continue;
+          if (f.type !== "membershipType" && !fieldShown(f, sec, values, type)) continue;
+          const v = answerText(f, values[f.id], locale);
+          if (!v && sec.toggle) continue;
+          const name = labelOf(f, type, locale);
+          rows.push(
+            <div key={f.id} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-6">
+              <dt className="text-sm text-slate">{sec.toggle && secTitle ? `${secTitle}: ${name.toLowerCase()}` : name}</dt>
+              <dd className={`min-w-0 whitespace-pre-line break-words text-[0.975rem] ${v ? (f.type === "membershipType" ? "font-semibold text-ink" : "text-ink") : "italic text-slate"}`}>
+                {v || t("form.review.empty")}{f.type === "membershipType" && v && <span className="font-normal text-slate"> · {fee}</span>}
+              </dd>
+            </div>,
+          );
+        }
+      }
+      const title = locText(s.title, locale);
+      return rows.length ? (
+        <section key={s.id} className="border-t border-line pt-5">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="text-base font-bold text-navy">{title}</h3>
+            <button type="button" onClick={() => goTo(i)} className="text-sm font-semibold text-navy underline underline-offset-4 hover:text-red">
+              {t("form.review.edit")}<span className="sr-only">: {title}</span>
+            </button>
           </div>
-        ))}
-        {group(t("form.steps.details"), 1, ["fullName", "position", "email", "phone", "organization", "registrationNumber", "tin", "industry", "address", "website", "repName", "repPosition", "repEmail", "repPhone"])}
-        {group(t("form.steps.motivation"), 2, ["connection", "expectations", "contribution"])}
-      </div>
-    );
+          <dl className="mt-2 divide-y divide-line/70">{rows}</dl>
+        </section>
+      ) : null;
+    });
+    return <div className="mt-8 space-y-8">{groups}</div>;
   }
 }
 

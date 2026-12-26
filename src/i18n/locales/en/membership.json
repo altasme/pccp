@@ -163,6 +163,11 @@
       "url": "Enter a website address like company.com.",
       "date": "Enter the date of the transfer.",
       "tooLong": "This is too long. Please shorten it.",
+      "requiredChoice": "Please choose an answer.",
+      "choice": "Please choose one of the answers listed.",
+      "number": "Enter a number in the range shown.",
+      "formChanged": "PCCP updated this form while you were filling it in. Reload the page to see the new questions; your answers are kept.",
+      "preview": "This is a preview. Applications are not sent from the form builder.",
       "summary_one": "Please correct 1 field below.",
       "summary_few": "Please correct {{count}} fields below.",
       "summary_many": "Please correct {{count}} fields below.",
@@ -173,6 +178,8 @@
       "payLink": "This payment link could not be opened. Check that you copied the whole link, or email PCCP with your reference.",
       "forbidden": "This payment report could not be matched to your application. Please email PCCP with your reference."
     },
+    "choose": "Choose an answer",
+    "previewNote": "Preview of your unpublished changes. Nothing you enter here is sent.",
     "pay": {
       "received": "Application saved",
       "title": "Pay now, or whenever you are ready.",

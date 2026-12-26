@@ -10,6 +10,8 @@ export type SitePage = {
 };
 
 const ABOUT_OVERVIEW = ["title", "lede", "who", "serve", "how", "explore"];
+/** Question texts now live in the form builder's definition; editing them here would change nothing. */
+const FORM_BUILDER_KEYS = ["form.fields", "form.hints", "form.type", "form.group", "form.rep", "form.stepLede", "form.steps.membership", "form.steps.details", "form.steps.motivation", "form.steps.review", "form.review.confirm"];
 const MEMBERSHIP_PAGE = ["title", "lede", "why", "cat", "benefits", "steps", "cta"];
 
 export const SITE_PAGES: SitePage[] = [
@@ -27,8 +29,8 @@ export const SITE_PAGES: SitePage[] = [
     text: [{ ns: "about", prefixes: ["leadership"] }, { ns: "seo", prefixes: ["seo.leadership"] }], data: ["leadership"], images: ["leadership.hero"] },
   { id: "membership", label: "Membership", group: "Membership", path: "membership", description: "Why join, the membership types and fee, benefits and how to join.",
     text: [{ ns: "membership", prefixes: MEMBERSHIP_PAGE }, { ns: "seo", prefixes: ["seo.membership"] }], data: ["membershipCategories", "membershipBenefits"], images: ["membership.hero", "membership.benefits"] },
-  { id: "apply", label: "Apply and payment", group: "Membership", path: "membership/apply", description: "The application form, its messages and the payment screen with PCCP's bank details.",
-    text: [{ ns: "membership", prefixes: ["apply", "form"] }, { ns: "seo", prefixes: ["seo.apply"] }], data: ["bank"], images: ["apply.hero"] },
+  { id: "apply", label: "Apply and payment", group: "Membership", path: "membership/apply", description: "The Apply page, the form's buttons and messages, and the payment screen with PCCP's bank details. The questions themselves are edited in Membership, Application form.",
+    text: [{ ns: "membership", prefixes: ["apply", "form"], exclude: FORM_BUILDER_KEYS }, { ns: "seo", prefixes: ["seo.apply"] }], data: ["bank"], images: ["apply.hero"] },
   { id: "trade", label: "Trade and Investment", group: "Pages", path: "trade-investment", description: "The overview page and its five topic pages.",
     text: [{ ns: "trade" }, { ns: "seo", prefixes: ["seo.trade"] }], data: [], images: ["trade.hero", "trade.poland-philippines-cooperation", "trade.doing-business-in-the-philippines", "trade.doing-business-in-poland", "trade.investment-opportunities", "trade.networking-partnerships"] },
   { id: "events", label: "Events", group: "Pages", path: "events", description: "Events and activities. The entries themselves are news posts marked as events (see News).",

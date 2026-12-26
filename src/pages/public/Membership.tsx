@@ -1,4 +1,5 @@
-import { MEMBERSHIP_TYPES } from "../../lib/membership-form";
+import { text as formText, typeOptions } from "../../lib/form-schema";
+import { currentForm } from "../../content/runtime";
 import { MembershipForm } from "../../components/forms/MembershipForm";
 import { useTranslation } from "react-i18next";
 import { useLoaderData } from "react-router-dom";
@@ -78,12 +79,12 @@ export function Membership() {
                 </div>
                 <div className="lg:col-span-6 lg:col-start-7">
                   <ul className="divide-y divide-navy/15 border-y border-navy/15">
-                    {MEMBERSHIP_TYPES.map((ty, i) => (
-                      <li key={ty} id={ty} className="grid scroll-mt-28 grid-cols-[2.75rem_1fr] gap-4 py-6">
+                    {typeOptions(currentForm().definition).map((ty, i) => (
+                      <li key={ty.id} id={ty.id} className="grid scroll-mt-28 grid-cols-[2.75rem_1fr] gap-4 py-6">
                         <span className="pt-1 font-display text-lg font-extrabold tabular-nums text-red">{String(i + 1).padStart(2, "0")}</span>
                         <span>
-                          <span className="block font-display text-[clamp(1.4rem,2.2vw,1.85rem)] font-extrabold leading-tight tracking-[-0.02em] text-navy">{t(`form.type.${ty}.name`)}</span>
-                          <span className="mt-1 block text-lg text-slate">{t(`form.type.${ty}.body`)}</span>
+                          <span className="block font-display text-[clamp(1.4rem,2.2vw,1.85rem)] font-extrabold leading-tight tracking-[-0.02em] text-navy">{formText(ty.label, locale)}</span>
+                          {ty.description && <span className="mt-1 block text-lg text-slate">{formText(ty.description, locale)}</span>}
                         </span>
                       </li>
                     ))}

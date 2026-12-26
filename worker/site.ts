@@ -5,6 +5,7 @@
 // (src/entry-server.tsx) and the published content, inside the prerendered page's own HTML shell, so scripts, styles
 // and hydration stay exactly as built. Client-side navigation fetches loader data, which is rendered here too.
 import { withHeroPreload } from "../shared/hero-preload.mjs";
+import { sanitizeForm } from "../src/lib/form-schema";
 import * as edge from "../dist-worker/entry-server.js";
 import type { NewsOverlay, SiteContent } from "../src/content/runtime";
 import type { NewsItem } from "../src/content/types";
@@ -21,22 +22,27 @@ export async function getLive(env: SiteEnv, force = false): Promise<Live> {
   const now = Date.now();
   if (!env.DB) return { version: 0, content: { v: 0 }, news: { posts: [], hidden: [] }, checkedAt: now };
   if (live && !force && now - live.checkedAt < CHECK_MS) return live;
-  const state = await env.DB.prepare("SELECT version, content_version FROM site_state WHERE id = 1").first<{ version: number; content_version: number }>()
+  const state = await env.DB.prepare("SELECT version, content_version, form_revision FROM site_state WHERE id = 1").first<{ version: number; content_version: number; form_revision: number }>()
     .catch(() => null);
   const version = state?.version ?? 0;
   if (live && live.version === version) { live.checkedAt = now; return live; }
   let content: SiteContent = { v: version };
   if (version > 0) {
-    const [row, media, posts] = await Promise.all([
+    const [row, media, posts, form] = await Promise.all([
       state!.content_version > 0
         ? env.DB.prepare("SELECT content FROM site_content WHERE version = ?").bind(state!.content_version).first<{ content: string }>()
         : Promise.resolve(null),
       env.DB.prepare("SELECT id, widths, w, h FROM media").all<{ id: string; widths: string; w: number; h: number }>(),
       env.DB.prepare("SELECT slug, status, data FROM news_posts").all<{ slug: string; status: string; data: string | null }>(),
+      state!.form_revision > 0
+        ? env.DB.prepare("SELECT definition FROM form_versions WHERE version = ?").bind(state!.form_revision).first<{ definition: string }>()
+        : Promise.resolve(null),
     ]);
+    const def = form ? sanitizeForm(JSON.parse(form.definition)) : null;
     const parsed = row ? (JSON.parse(row.content) as Omit<SiteContent, "v">) : {};
     content = {
       v: version, i18n: parsed.i18n, data: parsed.data, images: parsed.images,
+      ...(def && typeof def === "object" ? { form: { revision: state!.form_revision, definition: def } } : {}),
       media: Object.fromEntries(media.results.map((m) => [`media/${m.id}`, { widths: JSON.parse(m.widths) as number[], w: m.w, h: m.h, ratio: m.w / m.h }])),
     };
     const news: NewsOverlay = { posts: [], hidden: [] };

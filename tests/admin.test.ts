@@ -8,6 +8,7 @@ import { handleAdmin, slugify } from "../worker/admin";
 import { hashPassword, passwordProblems, b64 } from "../worker/auth";
 import { handleApi } from "../worker/api";
 import { parsePayFragment, payLink } from "../src/lib/membership-form";
+import { defaultForm, type FormDefinition } from "../src/lib/form-schema";
 import type { D1, D1Stmt } from "../worker/types";
 
 const ORIGIN = "https://pccp.test";
@@ -109,6 +110,57 @@ describe("admin API", () => {
     beforeEach(async () => {
       await call("POST", "login", { username: "admin", password: "Temporary#Pass1" });
       await call("POST", "password", { current: "Temporary#Pass1", next: "A much better pass 9" });
+    });
+
+    it("saves a form draft, publishes it, refuses a broken or stale form, and restores the original", async () => {
+      const start = await call("GET", "form");
+      expect(start.status).toBe(200);
+      expect(start.body.live.revision).toBe(0);
+      expect(start.body.draft).toBeNull();
+
+      const next: FormDefinition = structuredClone(defaultForm());
+      next.steps[2].sections[0].fields.push({ id: "size", type: "radio", label: { en: "Company size", pl: "" }, required: true,
+        options: [{ id: "s", label: { en: "Small", pl: "" } }, { id: "l", label: { en: "Large", pl: "" } }] });
+      expect((await call("POST", "form/draft", { definition: next, baseRevision: 0 })).status).toBe(200);
+      expect((await call("GET", "form")).body.draft.definition.steps[2].sections[0].fields.at(-1).id).toBe("size");
+
+      // The email question is needed by the system: a form without it is refused.
+      const broken = structuredClone(next);
+      broken.steps[1].sections[0].fields = broken.steps[1].sections[0].fields.filter((f) => f.id !== "email");
+      expect(await call("POST", "form/publish", { definition: broken, baseRevision: 0 })).toMatchObject({ status: 422, body: { error: "invalidForm" } });
+
+      const pub = await call("POST", "form/publish", { definition: next, baseRevision: 0, summary: "Added company size" });
+      expect(pub.status).toBe(200);
+      expect(pub.body.revision).toBe(1);
+      expect((await call("POST", "form/publish", { definition: next, baseRevision: 0 })).body.error).toBe("conflict");
+      const after = await call("GET", "form");
+      expect(after.body.live.revision).toBe(1);
+      expect(after.body.draft).toBeNull();
+
+      // The public API now needs the new answer, and keeps the questions as they were asked.
+      const body = { membershipType: "individual", fullName: "Jan Kowalski", email: "jan@example.com", phone: "+48 22 123 4567", position: "",
+        tin: "123-456-789-000", industry: "Consulting", address: "Warsaw", connection: "Trade.", expectations: "Contacts.", contribution: "Know-how.",
+        feesCommitment: true, declaration: true, privacyConsent: true, locale: "en", startedAt: Date.now() - 60_000, formRevision: 1 };
+      const send = (b: object) => handleApi(new Request(`${ORIGIN}/api/membership-applications`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), env);
+      expect(await (await send(body)).json()).toMatchObject({ error: "validation", errors: { size: "requiredChoice" } });
+      const ok = await send({ ...body, size: "l" });
+      expect(ok.status).toBe(201);
+      const { id } = (await ok.json()) as { id: string };
+      const detail = await call("GET", `applications/${id}`);
+      expect(detail.body.item.data.size).toBe("l");
+      expect(detail.body.item.snapshot.sections.flatMap((x: { fields: { id: string }[] }) => x.fields).find((f: { id: string }) => f.id === "size")).toMatchObject({ label: "Company size", options: { l: "Large" } });
+      const csv = (await call("GET", "applications/export.csv")).body as string;
+      expect(csv.split("\n")[0]).toContain("Company size");
+      expect(csv).toContain("Large");
+
+      // An applicant still on the old form is told the form changed instead of seeing an unexplained error.
+      expect(await (await send({ ...body, formRevision: 0 })).json()).toMatchObject({ error: "formChanged" });
+
+      expect((await call("POST", "form/restore", { version: 0 })).status).toBe(200);
+      const restored = await call("GET", "form");
+      expect(restored.body.live.revision).toBe(2);
+      expect(restored.body.live.definition).toEqual(defaultForm());
+      expect((await call("GET", "form/history")).body.versions.map((v: { version: number }) => v.version)).toEqual([2, 1]);
     });
 
     it("publishes content, rejects a stale publish and restores versions", async () => {

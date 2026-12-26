@@ -1,15 +1,15 @@
-import { ArrowLeft, Building2, Download, ExternalLink, FileText, Mail, Phone, Search, Trash2, User, Users } from "lucide-react";
+import { ArrowLeft, Building2, ClipboardList, Download, ExternalLink, FileText, Inbox, Mail, Phone, Search, Trash2, User, Users } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import en from "../../../src/i18n/locales/en/membership.json";
+import { Link, NavLink, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import type { Snapshot } from "../../../src/lib/form-schema";
 import { api } from "../api";
 import { AutoText, Badge, Button, Empty, Notice, PageHeader, Spinner, fmtDate, fmtRelative, useConfirm, useToast } from "../ui";
 
 type Row = {
-  id: string; reference: string; created_at: string; status: string; locale: string; membership_type: string; full_name: string; email: string; organization: string;
+  id: string; reference: string; created_at: string; status: string; locale: string; membership_type: string; membership_type_label: string | null; full_name: string; email: string; organization: string;
   fee_centavos: number; payment_status: string; payment_reported_at: string | null; payment_date: string | null; payment_confirmed_at: string | null; reviewed_at: string | null;
 };
-type Detail = Row & { data: Record<string, unknown>; form_version: number; payment_reference: string | null; payment_payer: string | null; notes: string | null; reviewed_by: string | null; status_changed_at: string | null; user_agent: string | null };
+type Detail = Row & { data: Record<string, unknown>; snapshot: Snapshot; form_version: number; form_revision: number; payment_reference: string | null; payment_payer: string | null; notes: string | null; reviewed_by: string | null; status_changed_at: string | null; user_agent: string | null };
 
 export const STATUS: Record<string, { label: string; tone: "info" | "warn" | "ok" | "bad" | "neutral" }> = {
   new: { label: "New", tone: "info" }, in_review: { label: "In review", tone: "warn" }, approved: { label: "Approved", tone: "ok" },
@@ -19,6 +19,17 @@ export const PAYMENT: Record<string, { label: string; tone: "info" | "warn" | "o
   awaiting: { label: "Awaiting payment", tone: "neutral" }, reported: { label: "Payment reported", tone: "warn" }, confirmed: { label: "Paid", tone: "ok" }, refunded: { label: "Refunded", tone: "bad" },
 };
 export const TYPE: Record<string, string> = { corporate: "Corporate Member", individual: "Individual Member", institutional: "Institutional Partner" };
+/** The two parts of Membership: the applications received, and the form applicants fill in. */
+export function MembershipTabs({ compact = false }: { compact?: boolean }) {
+  const tab = ({ isActive }: { isActive: boolean }) => `inline-flex items-center gap-2 border-b-2 px-1 pb-2.5 text-sm font-semibold no-underline transition-colors ${isActive ? "border-red text-navy" : "border-transparent text-slate hover:text-navy"}`;
+  return (
+    <nav aria-label="Membership" className={`flex gap-6 ${compact ? "" : "mb-6 border-b border-line-soft"}`}>
+      <NavLink to="/membership" end className={tab}><Inbox size={16} />Applications</NavLink>
+      <NavLink to="/membership/form" className={tab}><ClipboardList size={16} />Application form</NavLink>
+    </nav>
+  );
+}
+const typeLabel = (r: { membership_type: string; membership_type_label: string | null }) => r.membership_type_label || TYPE[r.membership_type] || r.membership_type;
 const php = (c: number) => `PHP ${(c / 100).toLocaleString("en-PH")}`;
 
 export function Applications() {
@@ -27,7 +38,7 @@ export function Applications() {
   const payment = sp.get("payment") ?? "";
   const type = sp.get("type") ?? "";
   const [q, setQ] = useState(sp.get("q") ?? "");
-  const [data, setData] = useState<{ items: Row[]; total: number; counts: { status: string; n: number }[] } | null>(null);
+  const [data, setData] = useState<{ items: Row[]; total: number; counts: { status: string; n: number }[]; types?: { id: string; label: string | null }[] } | null>(null);
   const [error, setError] = useState(false);
   const nav = useNavigate();
 
@@ -56,6 +67,7 @@ export function Applications() {
 
   return (
     <div className="px-6 py-8 lg:px-10">
+      <MembershipTabs />
       <PageHeader title="Membership applications" description="Every application sent through the website, with its payment report. Review, record the Board's decision and confirm payments here."
         actions={<a href="/api/admin/applications/export.csv" className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-navy no-underline hover:bg-warm"><Download size={16} />Export CSV</a>} />
 
@@ -77,7 +89,7 @@ export function Applications() {
           <option value="">Any payment</option>{Object.entries(PAYMENT).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </select>
         <select className="input !w-auto" value={type} onChange={(e) => set("type", e.target.value)} aria-label="Membership type">
-          <option value="">Any type</option>{Object.entries(TYPE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          <option value="">Any type</option>{(data?.types?.length ? data.types.map((x) => [x.id, x.label || TYPE[x.id] || x.id]) : Object.entries(TYPE)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </div>
 
@@ -98,7 +110,7 @@ export function Applications() {
                         <Link to={`/membership/${r.id}`} className="font-semibold text-ink no-underline hover:underline" onClick={(e) => e.stopPropagation()}>{r.full_name}</Link>
                         <p className="text-xs text-slate">{r.organization || r.email}</p>
                       </td>
-                      <td className="px-4 py-3.5 text-slate">{TYPE[r.membership_type] ?? r.membership_type}</td>
+                      <td className="px-4 py-3.5 text-slate">{typeLabel(r)}</td>
                       <td className="px-4 py-3.5 font-mono text-xs text-slate">{r.reference}</td>
                       <td className="px-4 py-3.5 text-slate" title={fmtDate(r.created_at, true)}>{fmtRelative(r.created_at)}</td>
                       <td className="px-4 py-3.5"><Badge tone={PAYMENT[r.payment_status]?.tone}>{PAYMENT[r.payment_status]?.label ?? r.payment_status}</Badge></td>
@@ -115,8 +127,6 @@ export function Applications() {
   );
 }
 
-const F = en.form.fields as Record<string, string>;
-const label = (f: string, t: string) => F[`${f}_${t}`] ?? F[f] ?? f;
 
 export function ApplicationDetail() {
   const { id = "" } = useParams();
@@ -136,7 +146,6 @@ export function ApplicationDetail() {
   if (missing) return <div className="px-10 py-10"><Notice tone="bad">This application was not found. It may have been deleted.</Notice><Link to="/membership" className="mt-4 inline-block font-semibold">Back to applications</Link></div>;
   if (!d) return <Spinner />;
   const a = d.item;
-  const t = a.membership_type;
   const dirty = status !== a.status || pay !== a.payment_status || notes !== (a.notes ?? "");
 
   const save = async () => {
@@ -152,28 +161,44 @@ export function ApplicationDetail() {
     catch { toast("bad", "Not deleted. Please try again."); }
   };
 
-  const row = (f: string) => {
-    const v = a.data[f];
-    if (v === undefined || v === null || v === "") return null;
-    const text = String(v);
-    const link = f === "email" || f === "repEmail" ? `mailto:${text}` : f === "phone" || f === "repPhone" ? `tel:${text.replace(/[^\d+]/g, "")}` : f === "website" ? (/^https?:/i.test(text) ? text : `https://${text}`) : null;
+  // The questions exactly as this applicant saw them (a snapshot stored with the application).
+  type SnapField = Snapshot["sections"][number]["fields"][number];
+  const shown = (f: SnapField): string => {
+    const v = a.data[f.id];
+    if (v === undefined || v === null || v === "" || v === false) return "";
+    if (v === true) return "Yes";
+    if (Array.isArray(v)) return v.map((x) => f.options?.[String(x)] ?? String(x)).join(", ");
+    return f.options ? f.options[String(v)] ?? String(v) : String(v);
+  };
+  const row = (f: SnapField) => {
+    const text = shown(f);
+    if (!text || f.type === "consent") return null;
+    if (f.type === "textarea") return (
+      <div key={f.id} className="py-4">
+        <p className="text-sm font-semibold text-navy">{f.label}</p>
+        <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink">{text}</p>
+      </div>
+    );
+    const link = f.type === "email" ? `mailto:${text}` : f.type === "phone" ? `tel:${text.replace(/[^\d+]/g, "")}` : f.type === "url" ? (/^https?:/i.test(text) ? text : `https://${text}`) : null;
     return (
-      <div key={f} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr] sm:gap-4">
-        <dt className="text-sm text-slate">{label(f, t)}</dt>
-        <dd className="min-w-0 break-words text-sm font-medium text-ink">{link ? <a href={link} target={f === "website" ? "_blank" : undefined} rel="noopener noreferrer" className="text-navy">{text}</a> : text}</dd>
+      <div key={f.id} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr] sm:gap-4">
+        <dt className="text-sm text-slate">{f.label}</dt>
+        <dd className="min-w-0 break-words text-sm font-medium text-ink">{link ? <a href={link} target={f.type === "url" ? "_blank" : undefined} rel="noopener noreferrer" className="text-navy">{text}</a> : text}</dd>
       </div>
     );
   };
-  const section = (title: string, icon: React.ReactNode, fields: string[]) => {
-    const rows = fields.map(row).filter(Boolean);
+  const icons = [<User size={17} key="u" />, <Building2 size={17} key="b" />, <Users size={17} key="c" />, <FileText size={17} key="f" />];
+  const consents = a.snapshot.sections.flatMap((x) => x.fields).filter((f) => f.type === "consent");
+  const sections = a.snapshot.sections.map((sec, i) => {
+    const rows = sec.fields.map(row).filter(Boolean);
     if (!rows.length) return null;
     return (
-      <section className="card p-6">
-        <h2 className="mb-2 flex items-center gap-2 text-base"><span className="text-mute">{icon}</span>{title}</h2>
+      <section key={i} className="card p-6">
+        <h2 className="mb-2 flex items-center gap-2 text-base"><span className="text-mute">{icons[Math.min(i, icons.length - 1)]}</span>{sec.title}</h2>
         <dl className="divide-y divide-line-soft">{rows}</dl>
       </section>
     );
-  };
+  });
 
   return (
     <div className="px-6 py-8 lg:px-10">
@@ -181,7 +206,7 @@ export function ApplicationDetail() {
       <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3"><h1 className="text-[1.75rem] font-extrabold tracking-[-0.03em]">{a.full_name}</h1><Badge tone={STATUS[a.status]?.tone} dot>{STATUS[a.status]?.label}</Badge></div>
-          <p className="mt-1 text-slate">{a.organization ? `${a.organization} · ` : ""}{TYPE[t]} · <span className="font-mono text-sm">{a.reference}</span> · Submitted {fmtDate(a.created_at, true)}{a.locale === "pl" ? " · in Polish" : ""}</p>
+          <p className="mt-1 text-slate">{a.organization ? `${a.organization} · ` : ""}{typeLabel(a)} · <span className="font-mono text-sm">{a.reference}</span> · Submitted {fmtDate(a.created_at, true)}{a.locale === "pl" ? " · in Polish" : ""}</p>
         </div>
         <div className="flex gap-2">
           <a href={`mailto:${a.email}?subject=${encodeURIComponent(`Your PCCP membership application ${a.reference}`)}`} className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-navy no-underline hover:bg-warm"><Mail size={16} />Email applicant</a>
@@ -190,19 +215,17 @@ export function ApplicationDetail() {
 
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
         <div className="grid gap-6">
-          {section("Applicant", <User size={17} />, ["fullName", "position", "email", "phone"])}
-          {section(t === "individual" ? "Business" : t === "institutional" ? "Institution" : "Company", <Building2 size={17} />, ["organization", "registrationNumber", "tin", "industry", "address", "website"])}
-          {section("Main contact person", <Users size={17} />, ["repName", "repPosition", "repEmail", "repPhone"])}
-          <section className="card p-6">
-            <h2 className="mb-2 flex items-center gap-2 text-base"><span className="text-mute"><FileText size={17} /></span>Motivation</h2>
-            {(["connection", "expectations", "contribution"] as const).map((f) => a.data[f] ? (
-              <div key={f} className="border-t border-line-soft py-4 first:border-t-0">
-                <p className="text-sm font-semibold text-navy">{label(f, t)}</p>
-                <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink">{String(a.data[f])}</p>
-              </div>
-            ) : null)}
-          </section>
+          {sections}
+          {consents.length > 0 && (
+            <section className="card p-6">
+              <h2 className="mb-3 text-base">Confirmations</h2>
+              <ul className="grid gap-2 text-sm">
+                {consents.map((f) => <li key={f.id} className="flex gap-2"><span className={a.data[f.id] === true ? "font-bold text-ok" : "font-bold text-mute"}>{a.data[f.id] === true ? "Yes" : "No"}</span><span className="text-slate">{f.label}</span></li>)}
+              </ul>
+            </section>
+          )}
           {a.form_version < 2 && <Notice tone="info">This application was sent with the first version of the form, before membership types and the payment screen existed.</Notice>}
+          {a.form_version >= 3 && <p className="text-xs text-mute">Answered {a.form_revision ? `version ${a.form_revision}` : "the original version"} of the application form. Questions are shown as the applicant saw them.</p>}
         </div>
 
         <aside className="grid gap-6 xl:sticky xl:top-6">

@@ -163,6 +163,11 @@
       "url": "Wpisz adres strony, np. firma.com.",
       "date": "Podaj datę przelewu.",
       "tooLong": "Ten tekst jest za długi. Skróć go.",
+      "requiredChoice": "Wybierz odpowiedź.",
+      "choice": "Wybierz jedną z podanych odpowiedzi.",
+      "number": "Wpisz liczbę z podanego zakresu.",
+      "formChanged": "PCCP zaktualizowała ten formularz w trakcie jego wypełniania. Odśwież stronę, aby zobaczyć nowe pytania; Twoje odpowiedzi zostaną zachowane.",
+      "preview": "To jest podgląd. Z kreatora formularza nie wysyła się wniosków.",
       "summary_one": "Popraw 1 pole poniżej.",
       "summary_few": "Popraw {{count}} pola poniżej.",
       "summary_many": "Popraw {{count}} pól poniżej.",
@@ -173,6 +178,8 @@
       "payLink": "Nie udało się otworzyć tego linku do płatności. Sprawdź, czy skopiowano cały link, lub napisz do PCCP, podając numer referencyjny.",
       "forbidden": "Nie udało się powiązać zgłoszenia płatności z Twoim wnioskiem. Napisz do PCCP, podając numer referencyjny."
     },
+    "choose": "Wybierz odpowiedź",
+    "previewNote": "Podgląd nieopublikowanych zmian. Nic, co tu wpiszesz, nie zostanie wysłane.",
     "pay": {
       "received": "Wniosek zapisany",
       "title": "Zapłać teraz lub w dogodnym momencie.",

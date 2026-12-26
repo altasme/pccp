@@ -68,7 +68,8 @@ const csp = [
   "img-src 'self' data:",
   "font-src 'self' data:",
   "connect-src 'self' https://cloudflareinsights.com",
-  "frame-ancestors 'none'",
+  // 'self' (not 'none'): the admin's form builder shows the Apply page in a frame on the same site.
+  "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
@@ -77,7 +78,7 @@ writeFileSync(
   `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
+  X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: ${csp}

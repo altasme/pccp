@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalize, shortRef, STEPS, validate, validatePayment, normalizePayment } from "../src/lib/membership-form";
+import { shortRef, validatePayment, normalizePayment } from "../src/lib/membership-form";
 import { handleApi } from "../worker/api";
 
 const good = {
@@ -10,31 +10,7 @@ const good = {
   feesCommitment: true, declaration: true, privacyConsent: true,
 };
 
-describe("membership form validation", () => {
-  it("accepts a complete application and leaves optional fields empty", () => {
-    expect(validate(normalize(good))).toEqual({});
-  });
-  it("requires a membership type and flags malformed answers", () => {
-    const e = validate(normalize({ ...good, membershipType: "gold", email: "nope", phone: "call me", website: "not a site", declaration: false, fullName: "  " }));
-    expect(e).toMatchObject({ membershipType: "required", email: "email", phone: "phone", website: "url", declaration: "required", fullName: "required" });
-  });
-  it("adapts required fields to the membership type", () => {
-    const individual = normalize({ ...good, membershipType: "individual", organization: "", registrationNumber: "", repName: "Someone" });
-    expect(validate(individual)).toEqual({});
-    expect(individual.repName).toBe(""); // a representative does not apply to individual members
-    expect(validate(normalize({ ...good, membershipType: "institutional", registrationNumber: "", tin: "" }))).toEqual({});
-    expect(validate(normalize({ ...good, organization: "", tin: "" }))).toMatchObject({ organization: "required", tin: "required" });
-  });
-  it("rejects over-long answers", () => {
-    expect(validate(normalize({ ...good, connection: "x".repeat(3001) })).connection).toBe("tooLong");
-  });
-  it("validates one step at a time", () => {
-    expect(Object.keys(validate(normalize({}), STEPS[0]))).toEqual(["membershipType"]);
-    expect(Object.keys(validate(normalize({}), STEPS[3])).sort()).toEqual(["declaration", "feesCommitment", "privacyConsent"]);
-  });
-  it("drops unknown keys", () => {
-    expect("admin" in normalize({ ...good, admin: "1" })).toBe(false);
-  });
+describe("payment report", () => {
   it("checks a payment report", () => {
     const today = new Date("2026-12-21T12:00:00Z");
     expect(validatePayment(normalizePayment({ paidOn: "2026-12-20", bankReference: "BDO123" }), today)).toEqual({});

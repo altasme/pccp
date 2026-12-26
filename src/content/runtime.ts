@@ -10,7 +10,9 @@
 //   images any image slot on any page (src/content/images.ts) and the hero slides
 //   media  the manifest of images uploaded in the admin (served from R2 at /media/)
 //   news   posts written in the admin, edits of built-in articles, and hidden articles
+//   form   the membership application form published from the admin's form builder
 import { resetI18n, resources } from "../i18n";
+import { defaultForm, type FormDefinition } from "../lib/form-schema";
 import { GOALS, MISSION, OVERVIEW, PROMISE, VISION } from "./pages/about";
 import { HISTORY } from "./pages/history";
 import { LEADERSHIP } from "./pages/leadership";
@@ -28,6 +30,8 @@ export type SiteContent = {
   data?: Partial<DataValues>;
   images?: Record<string, string>;
   media?: Record<string, MediaEntry>;
+  /** The live membership form: its revision (0 = built-in) and definition. */
+  form?: { revision: number; definition: FormDefinition };
 };
 
 /** News changes from the admin: full posts (new, or edits that replace a built-in article by slug) and hidden slugs. */
@@ -74,6 +78,16 @@ export const contentVersion = () => current.v;
 export const imageOverride = (slot: string): string | undefined => current.images?.[slot];
 export const mediaEntry = (key: string): MediaEntry | undefined => current.media?.[key];
 export const currentNews = () => newsOverlay;
+
+const BUILT_IN_FORM = defaultForm();
+let formPreview: FormDefinition | null = null;
+/** The membership form pages render: a builder preview, else the published form, else the built-in one. */
+export function currentForm(): { revision: number; definition: FormDefinition; preview: boolean } {
+  if (formPreview) return { revision: current.form?.revision ?? 0, definition: formPreview, preview: true };
+  return current.form ? { ...current.form, preview: false } : { revision: 0, definition: BUILT_IN_FORM, preview: false };
+}
+/** Used only by the form builder's preview frame (src/components/forms/MembershipForm.tsx). */
+export function setFormPreview(d: FormDefinition | null) { formPreview = d; }
 
 function setPath(target: Record<string, unknown>, path: string, value: string) {
   const parts = path.split(".");

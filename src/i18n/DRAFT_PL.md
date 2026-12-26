@@ -356,6 +356,11 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.errors.url` | Enter a website address like company.com. | Wpisz adres strony, np. firma.com. |
 | `form.errors.date` | Enter the date of the transfer. | Podaj datę przelewu. |
 | `form.errors.tooLong` | This is too long. Please shorten it. | Ten tekst jest za długi. Skróć go. |
+| `form.errors.requiredChoice` | Please choose an answer. | Wybierz odpowiedź. |
+| `form.errors.choice` | Please choose one of the answers listed. | Wybierz jedną z podanych odpowiedzi. |
+| `form.errors.number` | Enter a number in the range shown. | Wpisz liczbę z podanego zakresu. |
+| `form.errors.formChanged` | PCCP updated this form while you were filling it in. Reload the page to see the new questions; your answers are kept. | PCCP zaktualizowała ten formularz w trakcie jego wypełniania. Odśwież stronę, aby zobaczyć nowe pytania; Twoje odpowiedzi zostaną zachowane. |
+| `form.errors.preview` | This is a preview. Applications are not sent from the form builder. | To jest podgląd. Z kreatora formularza nie wysyła się wniosków. |
 | `form.errors.summary_one` | Please correct 1 field below. | Popraw 1 pole poniżej. |
 | `form.errors.summary_few` | Please correct {{count}} fields below. | Popraw {{count}} pola poniżej. |
 | `form.errors.summary_many` | Please correct {{count}} fields below. | Popraw {{count}} pól poniżej. |
@@ -365,6 +370,8 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.errors.network` | We could not reach the server. Check your connection and try again. Your answers are still here. | Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie. Twoje odpowiedzi są zachowane. |
 | `form.errors.payLink` | This payment link could not be opened. Check that you copied the whole link, or email PCCP with your reference. | Nie udało się otworzyć tego linku do płatności. Sprawdź, czy skopiowano cały link, lub napisz do PCCP, podając numer referencyjny. |
 | `form.errors.forbidden` | This payment report could not be matched to your application. Please email PCCP with your reference. | Nie udało się powiązać zgłoszenia płatności z Twoim wnioskiem. Napisz do PCCP, podając numer referencyjny. |
+| `form.choose` | Choose an answer | Wybierz odpowiedź |
+| `form.previewNote` | Preview of your unpublished changes. Nothing you enter here is sent. | Podgląd nieopublikowanych zmian. Nic, co tu wpiszesz, nie zostanie wysłane. |
 | `form.pay.received` | Application saved | Wniosek zapisany |
 | `form.pay.title` | Pay now, or whenever you are ready. | Zapłać teraz lub w dogodnym momencie. |
 | `form.pay.lede` | Your application is saved with PCCP. Pay the membership fee by bank transfer to the Chamber's account below, now or later, and write your reference in the transfer details so PCCP can match the payment to your application. | Twój wniosek jest zapisany w PCCP. Opłać składkę przelewem na poniższe konto Izby, teraz lub później, i wpisz numer referencyjny w tytule przelewu, aby PCCP mogła powiązać płatność z Twoim wnioskiem. |
