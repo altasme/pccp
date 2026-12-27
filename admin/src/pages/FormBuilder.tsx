@@ -4,7 +4,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { takenIds, typeOptions, type Field, type FieldType, type FormDefinition, type Loc, type Section } from "../../../src/lib/form-schema";
+import { DEFAULT_FEE_CENTAVOS, FEE_LIMITS, feeOf, takenIds, typeOptions, type Field, type FieldType, type FormDefinition, type Loc, type Section } from "../../../src/lib/form-schema";
 import { api, ApiError } from "../api";
 import {
   PALETTE, TYPE_NAME, blankField, blankSection, blankStep, changes, duplicateItem, insertField, insertSection, insertStep, issues, locate,
@@ -368,7 +368,8 @@ export function FormBuilder() {
             </div>
           ) : (
             <div className="mx-auto max-w-3xl px-4 py-6 lg:px-8 lg:py-8" onDragEnd={endDrag}>
-              {onPayment && <PaymentScreen def={def} lang={lang} onEdit={(to) => void leaveTo(to)} />}
+              {onPayment && <PaymentScreen def={def} lang={lang} onEdit={(to) => void leaveTo(to)} applied={data.applicationsByRevision.reduce((n, x) => n + x.n, 0)}
+                onFee={(c) => change({ ...def, feeCentavos: c === DEFAULT_FEE_CENTAVOS ? undefined : c }, "fee")} />}
               {/* Add button for screens without the palette */}
               {!onPayment && (
               <div className="relative mb-4 xl:hidden">
@@ -681,7 +682,8 @@ function PublishDialog({ open, onOpenChange, def, data, problems, toTranslate, o
     setBusy(true);
     try {
       const auto = [c.added.length && `${c.added.length} added`, c.removed.length && `${c.removed.length} removed`, c.edited.length && `${c.edited.length} changed`].filter(Boolean).join(", ");
-      const r = await api<{ revision: number; definition: FormDefinition; publishedAt: string }>("form/publish", { method: "POST", json: { definition: def, baseRevision: data.live.revision, summary: note.trim() || (auto ? `Questions ${auto}` : "Updated the form") } });
+      const feeNote = c.fee ? `Fee ${php(c.fee.to)}` : "";
+      const r = await api<{ revision: number; definition: FormDefinition; publishedAt: string }>("form/publish", { method: "POST", json: { definition: def, baseRevision: data.live.revision, summary: note.trim() || [auto && `Questions ${auto}`, feeNote].filter(Boolean).join("; ") || "Updated the form" } });
       onPublished({ revision: r.revision, definition: r.definition, publishedAt: r.publishedAt, publishedBy: null });
       onOpenChange(false);
       toast("ok", "Published. The application form on the website now uses these questions.");
@@ -705,6 +707,7 @@ function PublishDialog({ open, onOpenChange, def, data, problems, toTranslate, o
             {c.added.length > 0 && <li><span className="font-semibold text-ok">Added:</span> {names(c.added)}</li>}
             {c.edited.length > 0 && <li><span className="font-semibold text-navy">Changed:</span> {names(c.edited)}</li>}
             {c.removed.length > 0 && <li><span className="font-semibold text-red-deep">Removed:</span> {names(c.removed)}. Old applications keep these answers.</li>}
+            {c.fee && <li><span className="font-semibold text-navy">Membership fee:</span> {php(c.fee.from)} becomes {php(c.fee.to)} for new applications. Applications already received keep their fee.</li>}
             {c.structure && !c.added.length && !c.removed.length && !c.edited.length && <li>Steps or sections were changed.</li>}
           </ul>
         )}
@@ -752,7 +755,7 @@ function HistoryDialog({ open, onOpenChange, live, dirty, onRestored }: { open: 
 }
 
 /* ---------- Payment screen (after the form) ---------- */
-function PaymentScreen({ def, lang, onEdit }: { def: FormDefinition; lang: Lang; onEdit: (to: string) => void }) {
+function PaymentScreen({ def, lang, onEdit, onFee, applied }: { def: FormDefinition; lang: Lang; onEdit: (to: string) => void; onFee: (centavos: number) => void; applied: number }) {
   const types = typeOptions(def).map((t) => pick(t.label, lang)).join(", ");
   const row = (label: string, value: string) => (
     <div className="flex items-baseline justify-between gap-4 border-b border-line-soft py-2.5 text-sm last:border-0"><span className="text-slate">{label}</span><span className="font-semibold text-ink">{value}</span></div>
@@ -764,6 +767,8 @@ function PaymentScreen({ def, lang, onEdit }: { def: FormDefinition; lang: Lang;
         <h2 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy">Payment</h2>
         <p className="mt-1.5 text-sm text-slate">Applicants see this once their application is saved. It shows their reference, the fee and PCCP's bank details, gives them a personal link to pay later, and lets them report their transfer, which marks the application "Payment reported" in Applications.</p>
       </div>
+
+      <FeeEditor value={feeOf(def)} onChange={onFee} applied={applied} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <button type="button" onClick={() => onEdit("/website/apply?tab=content")} className="group rounded-xl border-2 border-transparent bg-white p-5 text-left transition-colors hover:border-navy">
@@ -787,12 +792,52 @@ function PaymentScreen({ def, lang, onEdit }: { def: FormDefinition; lang: Lang;
       <div className="rounded-xl bg-white p-6">
         <h3 className="mb-2 text-sm">What the applicant sees</h3>
         {row("Reference", "PCCP-1A2B3C4D (example)")}
-        {row("Membership fee", "PHP 30,000")}
+        {row("Membership fee", php(feeOf(def)))}
         {row("Membership types", types)}
         {row("Payment method", "Bank transfer")}
         <p className="mt-4 flex gap-2 rounded-lg bg-warm px-3 py-2.5 text-xs text-slate"><Banknote size={15} className="flex-none text-mute" />
-          The fee is stored with every application, so it is changed by a developer, not here. The screen's layout stays the same so payment links and payment reports keep working.</p>
+          The screen's layout stays the same so payment links and payment reports keep working.</p>
       </div>
+    </div>
+  );
+}
+
+const php = (c: number) => `PHP ${(c / 100).toLocaleString("en-PH", { maximumFractionDigits: 0 })}`;
+
+/** The membership fee for every type, in whole pesos. Published with the form; each application keeps the fee it was charged. */
+function FeeEditor({ value, onChange, applied }: { value: number; onChange: (centavos: number) => void; applied: number }) {
+  const fmt = (c: number) => (c / 100).toLocaleString("en-PH", { maximumFractionDigits: 0 });
+  const [textValue, setTextValue] = useState(fmt(value));
+  const [focused, setFocused] = useState(false);
+  // Follow outside changes (undo, "Back to", restore) but never rewrite what is being typed.
+  useEffect(() => { if (!focused) setTextValue(fmt(value)); }, [value, focused]);
+  const pesos = Number(textValue.replace(/[,\s]/g, ""));
+  const bad = !textValue.trim() || !Number.isInteger(pesos) || pesos * 100 < FEE_LIMITS.min || pesos * 100 > FEE_LIMITS.max;
+  return (
+    <div className="rounded-xl bg-white p-6">
+      <div className="flex flex-wrap items-end gap-4">
+        <label className="grid gap-1.5" htmlFor="fee-amount">
+          <span className="text-sm font-bold text-navy">Membership fee</span>
+          <span className="text-xs text-slate">One fee for every membership type, in Philippine pesos.</span>
+          <span className={`mt-1 flex w-fit items-center rounded-lg border focus-within:ring-[3px] ${bad ? "border-red focus-within:ring-red/15" : "border-line focus-within:border-navy focus-within:ring-navy/15"}`}>
+            <span className="pl-3 text-sm font-semibold text-slate">PHP</span>
+            <input id="fee-amount" inputMode="numeric" onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); if (!bad) setTextValue(fmt(pesos * 100)); }}
+              className="h-11 w-36 rounded-lg bg-transparent px-2 text-lg font-bold tabular-nums text-ink outline-none focus-visible:outline-none"
+              value={textValue} aria-invalid={bad || undefined} aria-describedby="fee-help"
+              onChange={(e) => {
+                const v = e.target.value.replace(/[^\d,\s]/g, "");
+                setTextValue(v);
+                const n = Number(v.replace(/[,\s]/g, ""));
+                if (v.trim() && Number.isInteger(n) && n * 100 >= FEE_LIMITS.min && n * 100 <= FEE_LIMITS.max) onChange(n * 100);
+              }} />
+          </span>
+        </label>
+        {value !== DEFAULT_FEE_CENTAVOS && <Button size="sm" variant="ghost" icon={<RotateCcw size={14} />} onClick={() => onChange(DEFAULT_FEE_CENTAVOS)}>Back to {php(DEFAULT_FEE_CENTAVOS)}</Button>}
+      </div>
+      <p id="fee-help" className={`mt-2 text-xs ${bad ? "font-semibold text-red-deep" : "text-mute"}`}>
+        {bad ? `Enter a whole amount from ${php(FEE_LIMITS.min)} to ${php(FEE_LIMITS.max)}.` : "Applies to new applications once you publish. It also updates the fee shown on the Membership and Apply pages."}
+      </p>
+      {applied > 0 && <p className="mt-3 rounded-lg bg-info-soft px-3 py-2.5 text-xs text-info">The {applied} application{applied === 1 ? "" : "s"} already received keep the fee they were asked to pay.</p>}
     </div>
   );
 }

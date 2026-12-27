@@ -7,7 +7,7 @@ import {
   type PaymentErrors, type PaymentField,
 } from "../../lib/membership-form";
 import {
-  TOGGLE_PREFIX, answerText, chosenType, fieldRequired, fieldShown, helpOf, isInput, labelOf, maxOf, normalizeAnswers,
+  TOGGLE_PREFIX, answerText, chosenType, feeOf, fieldRequired, fieldShown, helpOf, isInput, labelOf, maxOf, normalizeAnswers,
   sanitizeForm, sectionShown, stepOfField, systemField, text as locText, titleOf, validateAnswers,
   type Answers, type Field, type FormDefinition, type FormErrorCode, type FormErrors, type Section,
 } from "../../lib/form-schema";
@@ -19,7 +19,8 @@ import { LLink, useLocale } from "../../lib/locale-context";
 
 type Values = Answers;
 type PayState = "awaiting" | "reported" | "confirmed" | "refunded";
-type Result = { id: string; reference: string; token: string; email: string; paymentStatus?: PayState };
+/** feeCentavos: the fee stored with the application, so a later fee change never alters what this applicant owes. */
+type Result = { id: string; reference: string; token: string; email: string; paymentStatus?: PayState; feeCentavos?: number };
 type Status = { kind: "idle" | "sending" } | { kind: "error"; code: string };
 
 const DRAFT_KEY = "pccp-membership-draft";
@@ -40,11 +41,11 @@ const device = {
   set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage may be blocked */ } },
   del(k: string) { try { localStorage.removeItem(k); } catch { /* ignore */ } },
 };
-async function fetchStatus(id: string, token: string): Promise<{ ok: true; reference: string; paymentStatus: PayState; email: string } | { ok: false; error: string }> {
+async function fetchStatus(id: string, token: string): Promise<{ ok: true; reference: string; paymentStatus: PayState; email: string; feeCentavos?: number } | { ok: false; error: string }> {
   try {
     const res = await fetch(STATUS_API_PATH, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token }) });
-    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; paymentStatus?: PayState; email?: string; error?: string };
-    if (res.ok && body.ok && body.reference) return { ok: true, reference: body.reference, paymentStatus: body.paymentStatus ?? "awaiting", email: body.email ?? "" };
+    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; paymentStatus?: PayState; email?: string; feeCentavos?: number; error?: string };
+    if (res.ok && body.ok && body.reference) return { ok: true, reference: body.reference, paymentStatus: body.paymentStatus ?? "awaiting", email: body.email ?? "", feeCentavos: typeof body.feeCentavos === "number" ? body.feeCentavos : undefined };
     return { ok: false, error: body.error === "forbidden" ? "payLink" : "unavailable" };
   } catch { return { ok: false, error: "network" }; }
 }
@@ -84,7 +85,9 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
 
   const LAST = def.steps.length - 1;
   const type = chosenType(def, values);
-  const fee = formatMoney(PAYMENT.feeCentavos, PAYMENT.currency, locale);
+  const fee = formatMoney(feeOf(def), PAYMENT.currency, locale);
+  // On the payment screen: the fee this applicant was charged when they applied.
+  const owed = result?.feeCentavos ? formatMoney(result.feeCentavos, PAYMENT.currency, locale) : fee;
 
   useEffect(() => {
     setEnhanced(true);
@@ -116,7 +119,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
       void fetchStatus(link.id, link.token).then((r) => {
         setOpening(false);
         if (r.ok) {
-          const res: Result = { id: link.id, token: link.token, reference: r.reference, email: r.email, paymentStatus: r.paymentStatus };
+          const res: Result = { id: link.id, token: link.token, reference: r.reference, email: r.email, paymentStatus: r.paymentStatus, feeCentavos: r.feeCentavos };
           device.set(RESULT_KEY, res);
           setResult(res);
           requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" }));
@@ -129,7 +132,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
       setResult(done);
       // Refresh the payment state: PCCP may have confirmed the transfer since.
       if (done.token) void fetchStatus(done.id, done.token).then((r) => {
-        if (r.ok) { const n = { ...done, paymentStatus: r.paymentStatus }; device.set(RESULT_KEY, n); setResult(n); }
+        if (r.ok) { const n = { ...done, paymentStatus: r.paymentStatus, feeCentavos: r.feeCentavos ?? done.feeCentavos }; device.set(RESULT_KEY, n); setResult(n); }
         else if (r.error === "payLink") { device.del(RESULT_KEY); session.del(RESULT_KEY); setResult(null); }
       });
       return;
@@ -203,11 +206,11 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, locale, startedAt, formRevision: live.revision, [HONEYPOT]: (formRef.current?.elements.namedItem(HONEYPOT) as HTMLInputElement | null)?.value || "" }),
       });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; reference?: string; token?: string; error?: string; errors?: FormErrors };
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; reference?: string; token?: string; feeCentavos?: number; error?: string; errors?: FormErrors };
       if (res.ok && body.ok && body.id && body.reference) {
         track("membership_form_submit", { type });
         const mail = systemField(def, "email");
-        const r: Result = { id: body.id, reference: body.reference, token: body.token || "", email: String((mail && values[mail.id]) || ""), paymentStatus: "awaiting" };
+        const r: Result = { id: body.id, reference: body.reference, token: body.token || "", email: String((mail && values[mail.id]) || ""), paymentStatus: "awaiting", feeCentavos: typeof body.feeCentavos === "number" ? body.feeCentavos : feeOf(def) };
         session.del(DRAFT_KEY);
         device.set(RESULT_KEY, r);
         setResult(r);
@@ -311,7 +314,7 @@ export function MembershipForm({ emailHref, email }: { emailHref?: string | null
     return (
       <div ref={top} id="application" className="grid scroll-mt-28 gap-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-14">
         {rail}
-        <div className="min-w-0">{mobileProgress}<Payment result={result} fee={fee} onReported={() => { const n: Result = { ...result, paymentStatus: "reported" }; device.set(RESULT_KEY, n); setResult(n); }}
+        <div className="min-w-0">{mobileProgress}<Payment result={result} fee={owed} onReported={() => { const n: Result = { ...result, paymentStatus: "reported" }; device.set(RESULT_KEY, n); setResult(n); }}
           onNew={() => { device.del(RESULT_KEY); session.del(RESULT_KEY); session.del(DRAFT_KEY); setResult(null); setValues({}); setStep(0); setReached(0); setStartedAt(String(Date.now())); scrollTop(); }} /></div>
       </div>
     );

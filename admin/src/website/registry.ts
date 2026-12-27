@@ -144,8 +144,7 @@ export const DATA_SCHEMA: Record<DataKey, { label: string; hint?: string; field:
     field: { t: "list", label: "Membership", fixed: true, title: (v) => short(lt((v as { name?: unknown }).name)),
       item: { t: "obj", fields: {
         slug: { t: "hidden" }, benefits: { t: "hidden" }, name: loc("Name"), description: loc("Who it is for", { nullable: true }),
-        eligibility: loc("Eligibility", { nullable: true, multiline: true }), fee: loc("Fee as shown", { nullable: true, hint: "For example PHP 30,000. The amount charged on the payment screen is set in the code." }),
-        feeVisible: { t: "bool", label: "Show the fee on the website" },
+        eligibility: loc("Eligibility", { nullable: true, multiline: true }), feeVisible: { t: "bool", label: "Show the fee on the website", hint: "The amount is set in Membership, Application form, Payment." },
       } } },
   },
   membershipBenefits: { label: "Benefits", field: { t: "list", label: "Benefits", title: (v) => short(lt(v)), make: () => ({ en: "", pl: "" }), item: loc("Benefit", { multiline: true }) } },

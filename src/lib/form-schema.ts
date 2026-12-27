@@ -53,7 +53,13 @@ export type Section = {
   fields: Field[];
 };
 export type Step = { id: string; title: Loc; intro?: Loc; kind?: "review"; sections: Section[] };
-export type FormDefinition = { schema: 1; steps: Step[] };
+/** feeCentavos: the membership fee for every type, set in the builder's Payment step; absent means the original fee. */
+export type FormDefinition = { schema: 1; steps: Step[]; feeCentavos?: number };
+
+/** The original fee, PHP 30,000 (confirmed by the client on 2026-12-21), and the range the admin may set. */
+export const DEFAULT_FEE_CENTAVOS = 3_000_000;
+export const FEE_LIMITS = { min: 100_00, max: 1_000_000_00 } as const; // PHP 100 to PHP 1,000,000, whole pesos
+export const feeOf = (d: FormDefinition): number => d.feeCentavos ?? DEFAULT_FEE_CENTAVOS;
 
 export type Answers = Record<string, string | boolean | string[]>;
 export type FormErrorCode = "required" | "requiredCheck" | "requiredChoice" | "email" | "phone" | "url" | "date" | "number" | "tooLong" | "choice";
@@ -402,6 +408,11 @@ export function sanitizeForm(input: unknown): FormDefinition | string {
   const t = typeField(out)!;
   t.system = "membershipType";
   if (stepOfField(out, t.id) === out.steps.length - 1) return "membershipType: not in the review step";
+  const fee = (input as { feeCentavos?: unknown }).feeCentavos;
+  if (fee !== undefined) {
+    if (typeof fee !== "number" || !Number.isInteger(fee) || fee % 100 !== 0 || fee < FEE_LIMITS.min || fee > FEE_LIMITS.max) return "fee";
+    if (fee !== DEFAULT_FEE_CENTAVOS) out.feeCentavos = fee;
+  }
   return out;
 }
 

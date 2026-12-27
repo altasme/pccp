@@ -2,8 +2,7 @@
 // was given untouched, so the builder can keep an undo history of whole definitions.
 import {
   allFields, newId, sanitizeForm, takenIds,
-  type Field, type FieldType, type FormDefinition, type Loc, type Option, type Section, type Step,
-} from "../../../src/lib/form-schema";
+  type Field, type FieldType, type FormDefinition, type Loc, type Option, type Section, type Step, feeOf } from "../../../src/lib/form-schema";
 
 export type Selection = { kind: "step"; id: string } | { kind: "section"; id: string } | { kind: "field"; id: string } | null;
 export const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
@@ -274,5 +273,6 @@ export function changes(live: FormDefinition, next: FormDefinition) {
   const edited = [...b.keys()].filter((k) => a.has(k) && JSON.stringify(a.get(k)) !== JSON.stringify(b.get(k))).map((k) => b.get(k)!);
   const structure = JSON.stringify(live.steps.map((s) => [s.id, s.title, s.intro, s.sections.map((x) => [x.id, x.title, x.description, x.toggle, x.showFor, x.fields.map((f) => f.id)])]))
     !== JSON.stringify(next.steps.map((s) => [s.id, s.title, s.intro, s.sections.map((x) => [x.id, x.title, x.description, x.toggle, x.showFor, x.fields.map((f) => f.id)])]));
-  return { added, removed, edited, structure, any: added.length + removed.length + edited.length > 0 || structure };
+  const fee = feeOf(live) !== feeOf(next) ? { from: feeOf(live), to: feeOf(next) } : null;
+  return { added, removed, edited, structure, fee, any: added.length + removed.length + edited.length > 0 || structure || !!fee };
 }

@@ -129,6 +129,7 @@ describe("admin API", () => {
       broken.steps[1].sections[0].fields = broken.steps[1].sections[0].fields.filter((f) => f.id !== "email");
       expect(await call("POST", "form/publish", { definition: broken, baseRevision: 0 })).toMatchObject({ status: 422, body: { error: "invalidForm" } });
 
+      next.feeCentavos = 3_500_000; // the admin also raised the fee
       const pub = await call("POST", "form/publish", { definition: next, baseRevision: 0, summary: "Added company size" });
       expect(pub.status).toBe(200);
       expect(pub.body.revision).toBe(1);
@@ -145,9 +146,11 @@ describe("admin API", () => {
       expect(await (await send(body)).json()).toMatchObject({ error: "validation", errors: { size: "requiredChoice" } });
       const ok = await send({ ...body, size: "l" });
       expect(ok.status).toBe(201);
-      const { id } = (await ok.json()) as { id: string };
+      const { id, token, feeCentavos } = (await ok.json()) as { id: string; token: string; feeCentavos: number };
+      expect(feeCentavos).toBe(3_500_000);
       const detail = await call("GET", `applications/${id}`);
       expect(detail.body.item.data.size).toBe("l");
+      expect(detail.body.item.fee_centavos).toBe(3_500_000);
       expect(detail.body.item.snapshot.sections.flatMap((x: { fields: { id: string }[] }) => x.fields).find((f: { id: string }) => f.id === "size")).toMatchObject({ label: "Company size", options: { l: "Large" } });
       const csv = (await call("GET", "applications/export.csv")).body as string;
       expect(csv.split("\n")[0]).toContain("Company size");
@@ -157,6 +160,9 @@ describe("admin API", () => {
       expect(await (await send({ ...body, formRevision: 0 })).json()).toMatchObject({ error: "formChanged" });
 
       expect((await call("POST", "form/restore", { version: 0 })).status).toBe(200);
+      // Restoring the original fee does not change what this applicant owes.
+      const st = await handleApi(new Request(`${ORIGIN}/api/membership-applications/status`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token }) }), env);
+      expect(await st.json()).toMatchObject({ feeCentavos: 3_500_000 });
       const restored = await call("GET", "form");
       expect(restored.body.live.revision).toBe(2);
       expect(restored.body.live.definition).toEqual(defaultForm());

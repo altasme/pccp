@@ -7,10 +7,9 @@
 // needs the application's one-time token and returns its reference and payment state alone.
 import {
   defaultForm, normalizeAnswers, sanitizeForm, snapshot, systemField, typeOptions, validateAnswers, chosenType, TOGGLE_PREFIX,
-  type FormDefinition,
-} from "../src/lib/form-schema";
+  type FormDefinition, feeOf } from "../src/lib/form-schema";
 import {
-  API_PATH, HONEYPOT, MEMBERSHIP_FEE_CENTAVOS, MIN_FILL_MS, PAYMENT_API_PATH, STATUS_API_PATH,
+  API_PATH, HONEYPOT, MIN_FILL_MS, PAYMENT_API_PATH, STATUS_API_PATH,
   normalizePayment, shortRef, validatePayment,
 } from "../src/lib/membership-form";
 
@@ -128,13 +127,13 @@ async function apply(request: Request, env: ApiEnv, url: URL): Promise<Response>
        VALUES (?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?, ?, 'awaiting', ?, ?, ?, ?, ?, ?)`,
     ).bind(
       id, reference, new Date().toISOString(), locale, type, value("fullName"), value("email"), value("organization"),
-      MEMBERSHIP_FEE_CENTAVOS, JSON.stringify(stored), FORM_VERSION, await sha256(payToken), ipHash, (request.headers.get("User-Agent") || "").slice(0, 300),
+      feeOf(def), JSON.stringify(stored), FORM_VERSION, await sha256(payToken), ipHash, (request.headers.get("User-Agent") || "").slice(0, 300),
       form.revision, JSON.stringify(snapshot(def, form.revision, type)), typeLabel,
     ).run();
   } catch {
     return fail(503, "unavailable");
   }
-  return isForm ? back(`sent=${encodeURIComponent(reference)}`) : json(201, { ok: true, id, reference, token: payToken });
+  return isForm ? back(`sent=${encodeURIComponent(reference)}`) : json(201, { ok: true, id, reference, token: payToken, feeCentavos: feeOf(def) });
 }
 
 /** Pay later: the applicant's link carries the application id and its token; this returns what the payment screen

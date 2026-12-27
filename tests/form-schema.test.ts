@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_FEE_CENTAVOS, feeOf,
   defaultForm, normalizeAnswers, sanitizeForm, snapshot, validateAnswers, answerText, TOGGLE_PREFIX, typeOptions,
   type FormDefinition,
 } from "../src/lib/form-schema";
@@ -98,5 +99,14 @@ describe("edited forms", () => {
     const org = s.sections.flatMap((x) => x.fields).find((f) => f.id === "organization");
     expect(org?.label).toBe("Company or business name");
     expect(s.sections.flatMap((x) => x.fields).find((f) => f.id === "f_size")?.options).toEqual({ o_s: "Small", o_l: "Large" });
+  });
+  it("keeps the fee within whole pesos and the allowed range", () => {
+    const d = defaultForm();
+    expect(feeOf(d)).toBe(DEFAULT_FEE_CENTAVOS);
+    const ok = sanitizeForm({ ...d, feeCentavos: 3_500_000 });
+    expect(typeof ok === "object" && feeOf(ok)).toBe(3_500_000);
+    for (const bad of [3_500_050, 50, 2_000_000_000, -100, "35000", 1.5]) expect(sanitizeForm({ ...d, feeCentavos: bad })).toBe("fee");
+    const same = sanitizeForm({ ...d, feeCentavos: DEFAULT_FEE_CENTAVOS });
+    expect(typeof same === "object" && "feeCentavos" in same).toBe(false); // the original fee is not stored twice
   });
 });

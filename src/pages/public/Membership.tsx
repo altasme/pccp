@@ -1,4 +1,6 @@
-import { text as formText, typeOptions } from "../../lib/form-schema";
+import { feeOf, text as formText, typeOptions } from "../../lib/form-schema";
+import { PAYMENT } from "../../content/site";
+import { formatMoney } from "../../lib/format";
 import { currentForm } from "../../content/runtime";
 import { MembershipForm } from "../../components/forms/MembershipForm";
 import { useTranslation } from "react-i18next";
@@ -63,7 +65,8 @@ export function Membership() {
         <div className="container-x">
           {categories.slice(0, 1).map((c) => {
             const elig = pickAny(c.eligibility, locale);
-            const fee = c.fee && c.feeVisible ? pickText(c.fee, locale) : null;
+            // The amount comes from the published application form, so the page always shows the fee actually charged.
+            const fee = c.feeVisible ? formatMoney(feeOf(currentForm().definition), PAYMENT.currency, locale) : null;
             return (
               <Reveal as="article" key={c.slug} className="grid gap-12 border-t-2 border-navy pt-10 lg:grid-cols-12 lg:gap-8">
                 <div className="lg:col-span-5">

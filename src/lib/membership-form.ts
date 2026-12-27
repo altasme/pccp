@@ -2,8 +2,10 @@
 // Worker API (worker/api.ts). The questions themselves are a form definition that PCCP edits in the admin's form
 // builder (src/lib/form-schema.ts); the original questions follow PCCP's own Google Form (2026), supplied by the client.
 
-// One fee for every membership type, PHP 30,000 (confirmed by the client on 2026-12-21).
-export const MEMBERSHIP_FEE_CENTAVOS = 3_000_000;
+import { DEFAULT_FEE_CENTAVOS } from "./form-schema";
+
+// The original fee. The fee in force is part of the published form (feeOf in form-schema.ts), edited in the admin.
+export const MEMBERSHIP_FEE_CENTAVOS = DEFAULT_FEE_CENTAVOS;
 
 export type ErrorCode = "required" | "date" | "tooLong";
 type Rule = { max: number; optional?: boolean; kind?: "date" };
