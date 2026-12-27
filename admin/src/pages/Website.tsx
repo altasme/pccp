@@ -1,6 +1,6 @@
 import { ExternalLink, History, Image as ImageIcon, RotateCcw, Search, Type, Undo2, UploadCloud, Database, AlertTriangle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { IMAGE_SLOTS, type ImageSlot } from "../../../src/content/images";
 import { defaultData, defaultI18n, type DataKey } from "../../../src/content/runtime";
 import { api, ApiError } from "../api";
@@ -211,8 +211,12 @@ function PageEditor({ page, draft, published, setText, setData, setImage }: {
   page: SitePage; draft: Content; published: Content;
   setText: (ns: string, key: string, loc: "en" | "pl", v: string) => void; setData: (k: DataKey, v: unknown) => void; setImage: (s: ImageSlot, v: string) => void;
 }) {
-  const [q, setQ] = useState("");
-  const [tab, setTab] = useState<"text" | "images" | "content">(page.data.length ? "content" : "text");
+  // Other admin pages can open a given tab and search, for example the form builder's Payment step.
+  const [params] = useSearchParams();
+  const wanted = params.get("tab");
+  const [q, setQ] = useState(params.get("find") ?? "");
+  const [tab, setTab] = useState<"text" | "images" | "content">(
+    wanted === "text" || (wanted === "images" && page.images.length) || (wanted === "content" && page.data.length) ? (wanted as "text" | "images" | "content") : page.data.length ? "content" : "text");
   const rows = useMemo(() => page.text.flatMap((src) => keysFor(src).map((k) => ({ ns: src.ns, key: k }))), [page]);
   const needle = q.trim().toLowerCase();
   const visible = rows.filter(({ ns, key }) => !needle || key.toLowerCase().includes(needle) || LOCS.some((l) => String(draft.i18n?.[l]?.[ns]?.[key] ?? FLAT[l]?.[ns]?.[key] ?? "").toLowerCase().includes(needle)));

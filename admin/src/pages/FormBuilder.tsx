@@ -1,9 +1,9 @@
 import {
   ArrowDown, ArrowUp, Calendar, CheckSquare, ChevronDown, CircleDot, Copy, Eye, GripVertical, History, Layers,
-  Lock, Monitor, PencilRuler, Plus, Redo2, RotateCcw, Smartphone, SquareCheck, Trash2, Undo2, Upload, X,
+  Banknote, ExternalLink, Landmark, Lock, Monitor, PencilRuler, Plus, Redo2, RotateCcw, Smartphone, SquareCheck, Trash2, Undo2, Upload, X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { takenIds, typeOptions, type Field, type FieldType, type FormDefinition, type Loc, type Section } from "../../../src/lib/form-schema";
 import { api, ApiError } from "../api";
 import {
@@ -33,7 +33,8 @@ export function FormBuilder() {
   const [future, setFuture] = useState<FormDefinition[]>([]);
   const lastKey = useRef<{ key: string; at: number } | null>(null);
   const [sel, setSel] = useState<Selection>(null);
-  const [stepIdx, setStepIdx] = useState(0);
+  const [stepIdx, setStepIdx] = useState(0); // def.steps.length means the payment screen
+  const navigate = useNavigate();
   const [lang, setLang] = useState<Lang>("en");
   const [view, setView] = useState<"edit" | "preview">("edit");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
@@ -102,7 +103,7 @@ export function FormBuilder() {
   useEffect(() => {
     if (!def) return;
     if (sel && !locate(def, sel.id)) setSel(null);
-    if (stepIdx > def.steps.length - 1) setStepIdx(def.steps.length - 1);
+    if (stepIdx > def.steps.length) setStepIdx(def.steps.length - 1);
   }, [def, sel, stepIdx]);
   const select = (s: Selection) => {
     setSel(s);
@@ -126,7 +127,7 @@ export function FormBuilder() {
 
   /* ---------- Adding, removing, moving ---------- */
   const addAt = (type: FieldType | "section", target?: { sectionId: string; index: number }) => {
-    if (!def) return;
+    if (!def || (!target && stepIdx >= def.steps.length)) return;
     const taken = takenIds(def);
     if (type === "section") {
       const sec = blankSection(taken);
@@ -261,6 +262,15 @@ export function FormBuilder() {
     endDrag();
   };
 
+  /** Saves the draft at once (instead of after the usual pause), then opens another admin page. */
+  const leaveTo = async (to: string) => {
+    if (def && data && (save === "pending" || save === "saving")) {
+      try { await api("form/draft", { method: "POST", json: { definition: def, baseRevision: data.live.revision } }); }
+      catch { toast("bad", "Your latest change could not be saved. Try again in a moment."); return; }
+    }
+    navigate(to);
+  };
+
   /* ---------- Publish, discard, history ---------- */
   const discard = async () => {
     if (!data) return;
@@ -274,6 +284,7 @@ export function FormBuilder() {
   if (!data || !def) return <div className="grid h-64 place-items-center"><Spinner /></div>;
 
   const step = def.steps[stepIdx];
+  const onPayment = stepIdx >= def.steps.length;
   const answered = data.applicationsByRevision.find((x) => x.revision === data.live.revision)?.n ?? 0;
   const status = differs
     ? <Badge tone="warn" dot>Unpublished changes</Badge>
@@ -323,16 +334,18 @@ export function FormBuilder() {
             {pick(s.title, lang) || "Untitled step"}
           </button>
         ))}
+        <button type="button" role="tab" aria-selected={onPayment} onClick={() => { setStepIdx(def.steps.length); setSel(null); }}
+          className={`group flex flex-none items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${onPayment ? "border-red text-navy" : "border-transparent text-slate hover:text-navy"}`}>
+          <span className={`grid h-6 w-6 place-items-center rounded-full text-xs tabular-nums ${onPayment ? "bg-red text-white" : "bg-warm text-slate group-hover:text-navy"}`}>{def.steps.length + 1}</span>
+          Payment
+        </button>
         </div>
-        <span className="flex flex-none items-center gap-2 border-b-2 border-transparent px-3 py-3 text-sm font-semibold text-mute" title="The payment screen comes after the form and is set on the Website page (bank details).">
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-warm text-xs"><Lock size={12} /></span>Payment
-        </span>
         <button type="button" onClick={addStep} className="ml-1 flex flex-none items-center gap-1.5 self-center rounded-lg px-3 py-1.5 text-sm font-semibold text-navy hover:bg-warm"><Plus size={15} />Add step</button>
       </div>
 
       <div className="flex min-h-0 flex-1">
         {/* Palette */}
-        {view === "edit" && (
+        {view === "edit" && !onPayment && (
           <aside className="scroll-thin hidden w-60 flex-none overflow-y-auto border-r border-line-soft bg-white p-4 xl:block" aria-label="Add to the form">
             <Palette onAdd={(t) => addAt(t)} onDragStart={onDragStartNew} onDragEnd={endDrag} disabledSection={step?.kind === "review"} />
           </aside>
@@ -355,7 +368,9 @@ export function FormBuilder() {
             </div>
           ) : (
             <div className="mx-auto max-w-3xl px-4 py-6 lg:px-8 lg:py-8" onDragEnd={endDrag}>
+              {onPayment && <PaymentScreen def={def} lang={lang} onEdit={(to) => void leaveTo(to)} />}
               {/* Add button for screens without the palette */}
+              {!onPayment && (
               <div className="relative mb-4 xl:hidden">
                 <Button size="sm" variant="navy" icon={<Plus size={15} />} onClick={() => setPaletteOpen((o) => !o)} aria-expanded={paletteOpen}>Add a question</Button>
                 {paletteOpen && (
@@ -364,6 +379,7 @@ export function FormBuilder() {
                   </div>
                 )}
               </div>
+              )}
               {step && (
                 <>
                   <StepHeader def={def} index={stepIdx} lang={lang} selected={sel?.kind === "step" && sel.id === step.id} onSelect={() => select({ kind: "step", id: step.id })} />
@@ -732,5 +748,51 @@ function HistoryDialog({ open, onOpenChange, live, dirty, onRestored }: { open: 
         </ol>
       )}
     </Modal>
+  );
+}
+
+/* ---------- Payment screen (after the form) ---------- */
+function PaymentScreen({ def, lang, onEdit }: { def: FormDefinition; lang: Lang; onEdit: (to: string) => void }) {
+  const types = typeOptions(def).map((t) => pick(t.label, lang)).join(", ");
+  const row = (label: string, value: string) => (
+    <div className="flex items-baseline justify-between gap-4 border-b border-line-soft py-2.5 text-sm last:border-0"><span className="text-slate">{label}</span><span className="font-semibold text-ink">{value}</span></div>
+  );
+  return (
+    <div className="grid gap-4">
+      <div className="rounded-xl bg-white px-6 py-5">
+        <span className="text-xs font-semibold uppercase tracking-[0.08em] text-mute">Step {def.steps.length + 1} of {def.steps.length + 1}, after the form is sent</span>
+        <h2 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy">Payment</h2>
+        <p className="mt-1.5 text-sm text-slate">Applicants see this once their application is saved. It shows their reference, the fee and PCCP's bank details, gives them a personal link to pay later, and lets them report their transfer, which marks the application "Payment reported" in Applications.</p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <button type="button" onClick={() => onEdit("/website/apply?tab=content")} className="group rounded-xl border-2 border-transparent bg-white p-5 text-left transition-colors hover:border-navy">
+          <span className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-lg bg-navy text-white"><Landmark size={18} /></span>
+            <span className="min-w-0 flex-1"><span className="block font-bold text-navy">Bank details</span><span className="block text-xs text-slate">Account name, number, bank, SWIFT and branch</span></span>
+            <ExternalLink size={16} className="text-mute group-hover:text-navy" />
+          </span>
+          <span className="mt-4 inline-flex text-sm font-semibold text-red">Edit in Website, Apply and payment</span>
+        </button>
+        <button type="button" onClick={() => onEdit("/website/apply?tab=text&find=form.pay")} className="group rounded-xl border-2 border-transparent bg-white p-5 text-left transition-colors hover:border-navy">
+          <span className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-lg bg-navy text-white"><PencilRuler size={18} /></span>
+            <span className="min-w-0 flex-1"><span className="block font-bold text-navy">Wording of the screen</span><span className="block text-xs text-slate">Headings, the pay-later text and buttons, in English and Polish</span></span>
+            <ExternalLink size={16} className="text-mute group-hover:text-navy" />
+          </span>
+          <span className="mt-4 inline-flex text-sm font-semibold text-red">Edit in Website, Apply and payment</span>
+        </button>
+      </div>
+
+      <div className="rounded-xl bg-white p-6">
+        <h3 className="mb-2 text-sm">What the applicant sees</h3>
+        {row("Reference", "PCCP-1A2B3C4D (example)")}
+        {row("Membership fee", "PHP 30,000")}
+        {row("Membership types", types)}
+        {row("Payment method", "Bank transfer")}
+        <p className="mt-4 flex gap-2 rounded-lg bg-warm px-3 py-2.5 text-xs text-slate"><Banknote size={15} className="flex-none text-mute" />
+          The fee is stored with every application, so it is changed by a developer, not here. The screen's layout stays the same so payment links and payment reports keep working.</p>
+      </div>
+    </div>
   );
 }
