@@ -112,7 +112,7 @@ export function News() {
               <button key={k} type="button" onClick={() => setFilter(k)} className={`rounded-md px-3 py-1.5 ${filter === k ? "bg-navy text-white" : "text-slate hover:text-navy"}`}>{l}</button>
             ))}
           </div>
-          <label className="relative w-64 max-w-full">
+          <label className="relative w-full sm:w-64">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-mute" />
             <input className="input !h-9 !py-1.5 !pl-9 text-sm" placeholder="Search articles" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search articles" />
           </label>

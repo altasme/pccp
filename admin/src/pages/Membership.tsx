@@ -71,24 +71,24 @@ export function Applications() {
       <PageHeader title="Membership applications" description="Every application sent through the website, with its payment report. Review, record the Board's decision and confirm payments here."
         actions={<a href="/api/admin/applications/export.csv" className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-navy no-underline hover:bg-warm"><Download size={16} />Export CSV</a>} />
 
-      <div className="mb-4 flex flex-wrap gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-line-soft">
+      <div className="scroll-thin mb-4 flex gap-1 overflow-x-auto rounded-xl bg-white p-1 shadow-sm ring-1 ring-line-soft sm:flex-wrap">
         {[["", "All", all], ...Object.entries(STATUS).map(([k, v]) => [k, v.label, counts[k] ?? 0])].map(([k, label, n]) => (
           <button key={String(k)} type="button" onClick={() => set("status", String(k))}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${status === k ? "bg-navy text-white" : "text-slate hover:bg-warm hover:text-navy"}`}>
+            className={`inline-flex flex-none items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${status === k ? "bg-navy text-white" : "text-slate hover:bg-warm hover:text-navy"}`}>
             {label}<span className={`rounded-full px-1.5 text-xs ${status === k ? "bg-white/20" : "bg-warm"}`}>{n}</span>
           </button>
         ))}
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="relative min-w-[16rem] flex-1">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+        <label className="relative col-span-2 sm:min-w-[16rem] sm:flex-1">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-mute" />
           <input className="input !pl-9" placeholder="Search name, email, organization or reference" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search applications" />
         </label>
-        <select className="input !w-auto" value={payment} onChange={(e) => set("payment", e.target.value)} aria-label="Payment">
+        <select className="input sm:!w-auto" value={payment} onChange={(e) => set("payment", e.target.value)} aria-label="Payment">
           <option value="">Any payment</option>{Object.entries(PAYMENT).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </select>
-        <select className="input !w-auto" value={type} onChange={(e) => set("type", e.target.value)} aria-label="Membership type">
+        <select className="input sm:!w-auto" value={type} onChange={(e) => set("type", e.target.value)} aria-label="Membership type">
           <option value="">Any type</option>{(data?.types?.length ? data.types.map((x) => [x.id, x.label || TYPE[x.id] || x.id]) : Object.entries(TYPE)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </div>
@@ -98,10 +98,32 @@ export function Applications() {
           : !data ? <Spinner /> : data.items.length === 0 ? (
             <Empty icon={<Users size={22} />} title={all ? "No applications match" : "No applications yet"} body={all ? "Try another filter or search." : "Applications sent from the website's Apply page appear here."} />
           ) : (
-            <div className="scroll-thin overflow-x-auto" tabIndex={0} role="region" aria-label="Applications">
-              <table className="w-full min-w-[54rem] text-left text-sm">
+            <>
+            {/* Phones: one card per application */}
+            <ul className="divide-y divide-line-soft md:hidden" aria-label="Applications">
+              {data.items.map((r) => (
+                <li key={r.id}>
+                  <Link to={`/membership/${r.id}`} className="block px-4 py-3.5 no-underline transition-colors active:bg-warm/60">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="min-w-0">
+                        <span className="block truncate font-semibold text-ink">{r.full_name}</span>
+                        <span className="block truncate text-xs text-slate">{r.organization || r.email}</span>
+                      </span>
+                      <span className="flex-none text-xs text-mute" title={fmtDate(r.created_at, true)}>{fmtRelative(r.created_at)}</span>
+                    </span>
+                    <span className="mt-1 block text-xs text-slate">{typeLabel(r)} · <span className="font-mono">{r.reference}</span></span>
+                    <span className="mt-2 flex flex-wrap gap-1.5">
+                      <Badge tone={PAYMENT[r.payment_status]?.tone}>{PAYMENT[r.payment_status]?.label ?? r.payment_status}</Badge>
+                      <Badge tone={STATUS[r.status]?.tone} dot>{STATUS[r.status]?.label ?? r.status}</Badge>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="scroll-thin hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Applications">
+              <table className="w-full text-left text-sm">
                 <thead className="border-b border-line-soft bg-warm/60 text-xs font-semibold uppercase tracking-wide text-mute">
-                  <tr><th className="px-5 py-3">Applicant</th><th className="px-4 py-3">Type</th><th className="px-4 py-3">Reference</th><th className="px-4 py-3">Submitted</th><th className="px-4 py-3">Payment</th><th className="px-5 py-3">Status</th></tr>
+                  <tr><th className="px-5 py-3">Applicant</th><th className="px-4 py-3">Type</th><th className="hidden px-4 py-3 xl:table-cell">Reference</th><th className="px-4 py-3">Submitted</th><th className="px-4 py-3">Payment</th><th className="px-5 py-3">Status</th></tr>
                 </thead>
                 <tbody className="divide-y divide-line-soft">
                   {data.items.map((r) => (
@@ -111,7 +133,7 @@ export function Applications() {
                         <p className="text-xs text-slate">{r.organization || r.email}</p>
                       </td>
                       <td className="px-4 py-3.5 text-slate">{typeLabel(r)}</td>
-                      <td className="px-4 py-3.5 font-mono text-xs text-slate">{r.reference}</td>
+                      <td className="hidden px-4 py-3.5 font-mono text-xs text-slate xl:table-cell">{r.reference}</td>
                       <td className="px-4 py-3.5 text-slate" title={fmtDate(r.created_at, true)}>{fmtRelative(r.created_at)}</td>
                       <td className="px-4 py-3.5"><Badge tone={PAYMENT[r.payment_status]?.tone}>{PAYMENT[r.payment_status]?.label ?? r.payment_status}</Badge></td>
                       <td className="px-5 py-3.5"><Badge tone={STATUS[r.status]?.tone} dot>{STATUS[r.status]?.label ?? r.status}</Badge></td>
@@ -120,6 +142,7 @@ export function Applications() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
       </div>
       {data && data.total > data.items.length && <p className="mt-3 text-sm text-slate">Showing {data.items.length} of {data.total}. Narrow the search to find others, or export everything.</p>}

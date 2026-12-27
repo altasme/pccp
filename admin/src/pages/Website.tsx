@@ -175,7 +175,21 @@ export function Website() {
 
       <div className="grid flex-1 lg:grid-cols-[17rem_1fr]">
         {/* Page list */}
-        <nav aria-label="Website pages" className="border-b border-line-soft bg-white px-3 py-5 lg:border-b-0 lg:border-r">
+        {/* Small screens: a page picker instead of the long list */}
+        <div className="border-b border-line-soft bg-white px-4 py-3 lg:hidden">
+          <label htmlFor="page-picker" className="mb-1.5 block text-xs font-bold uppercase tracking-[0.08em] text-mute">Page</label>
+          <select id="page-picker" className="input" value={page.id} onChange={(e) => nav(`/website/${e.target.value}`)}>
+            {groups.map((g) => (
+              <optgroup key={g} label={g}>
+                {SITE_PAGES.filter((p) => p.group === g).map((p) => {
+                  const changes = pageChanges(p, draft, published);
+                  return <option key={p.id} value={p.id}>{p.label}{changes > 0 ? " (unpublished changes)" : ""}</option>;
+                })}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        <nav aria-label="Website pages" className="hidden border-r border-line-soft bg-white px-3 py-5 lg:block">
           {groups.map((g) => (
             <div key={g} className="mb-5">
               <p className="px-3 pb-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-mute">{g}</p>
@@ -255,16 +269,16 @@ function PageEditor({ page, draft, published, setText, setData, setImage }: {
       </div>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line-soft">
-        <div className="flex gap-1" role="tablist">
+        <div className="scroll-thin -mx-1 flex max-w-full gap-1 overflow-x-auto px-1" role="tablist">
           {tabs.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} type="button" onClick={() => setTab(t.id)}
-              className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-sm font-semibold transition-colors ${tab === t.id ? "border-red text-navy" : "border-transparent text-slate hover:text-navy"}`}>
+              className={`-mb-px inline-flex flex-none items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-semibold transition-colors sm:px-3.5 ${tab === t.id ? "border-red text-navy" : "border-transparent text-slate hover:text-navy"}`}>
               {t.icon}{t.label}<span className="rounded-full bg-warm px-1.5 text-[0.6875rem] text-slate">{t.n}</span>
             </button>
           ))}
         </div>
         {tab === "text" && (
-          <label className="relative mb-2 w-72 max-w-full">
+          <label className="relative mb-2 w-full sm:w-72">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-mute" />
             <input className="input !h-9 !py-1.5 !pl-9 text-sm" placeholder="Find text on this page" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find text on this page" />
           </label>

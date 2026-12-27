@@ -94,6 +94,7 @@ ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run
 | Security headers | live responses | 2026-12-26 | CSP, HSTS, X-Frame-Options SAMEORIGIN with `frame-ancestors 'self'` (so the form builder's preview can show the Apply page; other sites still cannot frame it; the admin itself stays `frame-ancestors 'none'`), nosniff, Referrer-Policy, Permissions-Policy; immutable caching for assets |
 
 **Not verified:** real iPhone and Android phones, Safari and Firefox, a screen reader pass, measured (field) LCP on the production host.
+- **Admin on phones and tablets (2026-12-27):** every admin screen, the menu, dialogs and the form builder's question panel were checked at 320, 360, 390, 430, 768, 1024, 1280 and 1440 px: nothing is wider than the screen, and axe finds no issues on the phone screens. On phones the Website editor uses a page picker, and applications and the activity log show as cards.
 
 ## 7. Launch-integrity status
 

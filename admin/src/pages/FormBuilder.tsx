@@ -58,6 +58,8 @@ export function FormBuilder() {
     } catch { setLoadError(true); }
   }, []);
   useEffect(() => { void load(); }, [load]);
+  // On narrow screens the step tabs scroll sideways: keep the current one in view.
+  useEffect(() => { document.querySelector<HTMLElement>('[aria-label="Steps of the form"] [aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" }); }, [stepIdx]);
 
   /** Every edit goes through here: it keeps the undo history (typing in one box counts as one step) and autosaves. */
   const change = useCallback((next: FormDefinition, key?: string) => {
@@ -326,7 +328,7 @@ export function FormBuilder() {
 
       {/* Step tabs */}
       <div className="scroll-thin flex items-stretch gap-1 overflow-x-auto border-b border-line-soft bg-white px-4 lg:px-6">
-        <div role="tablist" aria-label="Steps of the form" className="flex items-stretch gap-1">
+        <div role="tablist" aria-label="Steps of the form" className="flex flex-none items-stretch gap-1">
         {def.steps.map((s, i) => (
           <button key={s.id} type="button" role="tab" aria-selected={i === stepIdx} onClick={() => { setStepIdx(i); setSel({ kind: "step", id: s.id }); }}
             className={`group flex flex-none items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${i === stepIdx ? "border-red text-navy" : "border-transparent text-slate hover:text-navy"}`}>
@@ -607,7 +609,7 @@ function Mock({ f, lang }: { f: Field; lang: Lang }) {
       );
     case "membershipType":
       return (
-        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+        <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] gap-2">
           {(f.options ?? []).map((o) => (
             <div key={o.id} className="rounded-md border border-line px-3 py-2.5">
               <p className="text-[0.8125rem] font-bold text-navy">{pick(o.label, lang)}</p>

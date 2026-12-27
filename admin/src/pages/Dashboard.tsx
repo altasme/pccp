@@ -73,9 +73,11 @@ export function Dashboard({ user }: { user: User }) {
                 <li key={a.id}>
                   <Link to={`/membership/${a.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 no-underline hover:bg-warm/60">
                     <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-navy/[0.07] text-sm font-bold text-navy">{a.full_name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
-                    <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-ink">{a.full_name}</span><span className="block truncate text-xs text-slate">{a.organization || TYPE[a.membership_type]} · {fmtRelative(a.created_at)}</span></span>
-                    <Badge tone={PAYMENT[a.payment_status]?.tone}>{PAYMENT[a.payment_status]?.label}</Badge>
-                    <Badge tone={STATUS[a.status]?.tone} dot>{STATUS[a.status]?.label}</Badge>
+                    <span className="min-w-0 flex-1 basis-40"><span className="block truncate text-sm font-semibold text-ink">{a.full_name}</span><span className="block truncate text-xs text-slate">{a.organization || TYPE[a.membership_type]} · {fmtRelative(a.created_at)}</span></span>
+                    <span className="flex w-full flex-wrap gap-1.5 pl-[3.25rem] sm:w-auto sm:pl-0">
+                      <Badge tone={PAYMENT[a.payment_status]?.tone}>{PAYMENT[a.payment_status]?.label}</Badge>
+                      <Badge tone={STATUS[a.status]?.tone} dot>{STATUS[a.status]?.label}</Badge>
+                    </span>
                   </Link>
                 </li>
               ))}

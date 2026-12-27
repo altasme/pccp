@@ -33,8 +33,21 @@ export function Account({ user, onUser }: { user: User; onUser: (u: User) => voi
         <section className="card overflow-hidden">
           <h2 className="border-b border-line-soft px-5 py-4 text-base">Activity log</h2>
           {!log ? <Spinner /> : log.length === 0 ? <p className="px-5 py-10 text-center text-sm text-slate">No activity yet.</p> : (
-            <div className="scroll-thin overflow-x-auto" tabIndex={0} role="region" aria-label="Activity log">
-              <table className="w-full min-w-[40rem] text-left text-sm">
+            <>
+            <ul className="divide-y divide-line-soft md:hidden" aria-label="Activity log">
+              {log.map((e, i) => (
+                <li key={i} className="px-5 py-3 text-sm">
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="font-semibold text-ink">{ACTION[e.action] ?? e.action}</span>
+                    <span className="flex-none text-xs text-mute" title={fmtDate(e.at, true)}>{fmtRelative(e.at)}</span>
+                  </span>
+                  <span className="mt-1 flex items-start gap-2 text-xs text-slate"><Badge tone="navy">{e.username ?? "system"}</Badge>
+                    <span className="min-w-0 break-words pt-0.5">{[e.target, e.detail].filter(Boolean).join(" · ")}</span></span>
+                </li>
+              ))}
+            </ul>
+            <div className="scroll-thin hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Activity log">
+              <table className="w-full text-left text-sm">
                 <thead className="bg-warm/60 text-xs font-semibold uppercase tracking-wide text-mute"><tr><th className="px-5 py-2.5">When</th><th className="px-4 py-2.5">Who</th><th className="px-4 py-2.5">What</th><th className="px-5 py-2.5">Details</th></tr></thead>
                 <tbody className="divide-y divide-line-soft">
                   {log.map((e, i) => (
@@ -42,12 +55,13 @@ export function Account({ user, onUser }: { user: User; onUser: (u: User) => voi
                       <td className="whitespace-nowrap px-5 py-3 text-slate" title={fmtDate(e.at, true)}>{fmtRelative(e.at)}</td>
                       <td className="px-4 py-3"><Badge tone="navy">{e.username ?? "system"}</Badge></td>
                       <td className="px-4 py-3 text-ink">{ACTION[e.action] ?? e.action}</td>
-                      <td className="max-w-[26rem] truncate px-5 py-3 text-slate" title={[e.target, e.detail].filter(Boolean).join(" · ")}>{[e.target, e.detail].filter(Boolean).join(" · ")}</td>
+                      <td className="px-5 py-3 text-slate"><span className="block max-w-[14rem] truncate lg:max-w-[22rem] xl:max-w-[30rem]" title={[e.target, e.detail].filter(Boolean).join(" · ")}>{[e.target, e.detail].filter(Boolean).join(" · ")}</span></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </section>
       </div>
