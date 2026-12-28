@@ -3,24 +3,15 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { api, ApiError, type User } from "../api";
 import { Button, Field, Notice } from "../ui";
 
-function AuthFrame({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+/** Sign-in and first password change: the PCCP logo and the form, centred, nothing else. */
+function AuthFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="grid min-h-full lg:grid-cols-[1fr_minmax(28rem,36rem)]">
-      <div className="relative hidden overflow-hidden bg-navy-deep lg:block">
-        <img src="/assets/hero/slide-1-1672.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-navy-deep/30" />
-        <div className="relative flex h-full flex-col justify-end p-14 text-white">
-          <p className="font-display text-[2.5rem] font-extrabold leading-[1.1] tracking-[-0.03em]">The website, members and news of the Polish Chamber of Commerce in the Philippines, in one place.</p>
-          {aside ?? <p className="mt-5 max-w-lg text-white/75">Edit any page, review membership applications and publish news. Every change goes live with one click.</p>}
-        </div>
+    <main className="flex min-h-full items-center justify-center bg-white px-6 py-12">
+      <div className="rise w-full max-w-sm">
+        <img src="/brand/pccp-logo-320.webp" alt="PCCP" className="mb-10 h-14 w-auto" />
+        {children}
       </div>
-      <main className="flex items-center justify-center bg-white px-6 py-12 sm:px-12">
-        <div className="w-full max-w-sm rise">
-          <img src="/brand/pccp-logo-320.webp" alt="PCCP" className="mb-10 h-14 w-auto" />
-          {children}
-        </div>
-      </main>
-    </div>
+    </main>
   );
 }
 
@@ -116,10 +107,11 @@ export function PasswordForm({ user, onDone, submitLabel = "Change password" }: 
 
 export function ForcedPasswordChange({ user, onDone, onLogout }: { user: User; onDone: (u: User) => void; onLogout: () => void }) {
   return (
-    <AuthFrame aside={<p className="mt-5 max-w-lg text-white/75">The temporary password was shared to get you started. Replace it with one only you know before you continue.</p>}>
+    <AuthFrame>
       <span className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-ok-soft text-ok"><ShieldCheck size={22} /></span>
       <h1 className="text-[1.75rem] font-extrabold tracking-[-0.03em]">Set your own password</h1>
       <p className="mt-1.5 text-slate">Signed in as <strong className="text-ink">{user.username}</strong>. Choose a new password to continue.</p>
+      <p className="mt-3 text-sm text-slate">The temporary password was shared to get you started. Replace it with one only you know before you continue.</p>
       <div className="mt-8"><PasswordForm user={user} onDone={onDone} submitLabel="Save password and continue" /></div>
       <button type="button" onClick={onLogout} className="mt-6 text-sm font-semibold text-slate hover:text-navy">Sign out</button>
     </AuthFrame>
