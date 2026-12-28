@@ -1,8 +1,8 @@
-import { ExternalLink, Globe, Image as ImageIcon, LayoutDashboard, LogOut, Menu, Newspaper, UserCircle, Users, X } from "lucide-react";
+import { CircleUserRound, ExternalLink, Globe, Image as ImageIcon, LayoutDashboard, LogOut, Menu, Newspaper, UserCircle, Users, X } from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { api, setUnauthenticatedHandler, type User } from "./api";
-import { Account } from "./pages/Account";
+import { Account, AccountSecurity } from "./pages/Account";
 import { ForcedPasswordChange, Login } from "./pages/Auth";
 import { Dashboard } from "./pages/Dashboard";
 import { Media } from "./pages/Media";
@@ -18,6 +18,7 @@ const NAV: { to: string; label: string; icon: ReactNode; end?: boolean }[] = [
   { to: "/membership", label: "Membership", icon: <Users size={18} /> },
   { to: "/news", label: "News", icon: <Newspaper size={18} /> },
   { to: "/media", label: "Photos", icon: <ImageIcon size={18} /> },
+  { to: "/account", label: "Account", icon: <CircleUserRound size={18} /> },
 ];
 
 function Shell({ user, onLogout, children }: { user: User; onLogout: () => void; children: ReactNode }) {
@@ -44,9 +45,9 @@ function Shell({ user, onLogout, children }: { user: User; onLogout: () => void;
       </nav>
       <div className="border-t border-line-soft p-3">
         <a href="/en/" target="_blank" rel="noopener" className="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate no-underline hover:bg-warm hover:text-navy"><ExternalLink size={18} />View website</a>
-        <NavLink to="/account" className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2 no-underline transition-colors ${isActive ? "bg-warm" : "hover:bg-warm"}`}>
+        <NavLink to="/account/security" className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2 no-underline transition-colors ${isActive ? "bg-warm" : "hover:bg-warm"}`}>
           <span className="grid h-8 w-8 place-items-center rounded-full bg-red text-xs font-bold text-white">{initials}</span>
-          <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-ink">{user.displayName || user.username}</span><span className="block text-xs text-mute">Account and activity</span></span>
+          <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-ink">{user.displayName || user.username}</span><span className="block text-xs text-mute">Sign-in and activity</span></span>
           <UserCircle size={16} className="text-mute" />
         </NavLink>
         <button type="button" onClick={onLogout} className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate hover:bg-warm hover:text-navy"><LogOut size={18} />Sign out</button>
@@ -103,7 +104,8 @@ export function App() {
                   <Route path="/membership/:id" element={<ApplicationDetail />} />
                   <Route path="/news" element={<News />} />
                   <Route path="/media" element={<Media />} />
-                  <Route path="/account" element={<Account user={user} onUser={setUser} />} />
+                  <Route path="/account" element={<Account />} />
+                  <Route path="/account/security" element={<AccountSecurity user={user} onUser={setUser} />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Shell>

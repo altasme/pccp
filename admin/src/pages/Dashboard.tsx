@@ -110,7 +110,7 @@ export function Dashboard({ user }: { user: User }) {
 
           {d.activity.length > 0 && (
             <section className="card p-5">
-              <div className="mb-3 flex items-center justify-between"><h2 className="text-base">Recent activity</h2><Link to="/account" className="text-xs font-semibold no-underline">All activity</Link></div>
+              <div className="mb-3 flex items-center justify-between"><h2 className="text-base">Recent activity</h2><Link to="/account/security" className="text-xs font-semibold no-underline">All activity</Link></div>
               <ol className="grid gap-3">
                 {d.activity.map((a, i) => (
                   <li key={i} className="flex gap-3 text-sm">
