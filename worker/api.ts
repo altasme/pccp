@@ -10,10 +10,12 @@ import {
   type FormDefinition, feeOf } from "../src/lib/form-schema";
 import {
   API_PATH, HONEYPOT, MIN_FILL_MS, PAYMENT_API_PATH, STATUS_API_PATH,
-  normalizePayment, shortRef, validatePayment,
+  RECEIPT, normalizePayment, shortRef, sniffReceipt, validatePayment, type ReceiptError,
 } from "../src/lib/membership-form";
 
-export interface ApiEnv { DB?: D1Like }
+/** Receipts are kept in the media bucket under receipts/, which the public media route never serves. */
+type R2Like = { put(key: string, body: ArrayBuffer, opts?: unknown): Promise<unknown>; delete(keys: string | string[]): Promise<unknown> };
+export interface ApiEnv { DB?: D1Like; MEDIA?: R2Like }
 type Stmt = { run(): Promise<{ meta?: { changes?: number } } | unknown>; first<T>(): Promise<T | null> };
 type D1Like = { prepare(q: string): { bind(...v: unknown[]): Stmt } };
 
@@ -156,25 +158,63 @@ async function status(request: Request, env: ApiEnv): Promise<Response> {
   }
 }
 
+/** Stored with the application: where the receipt is and what the applicant uploaded. */
+export type ReceiptRecord = { key: string; name: string; type: string; size: number; at: string };
+
+/** The payment report: date of transfer, optional payer name and the receipt, sent as multipart form data.
+ *  The receipt may be replaced until PCCP confirms the payment; the earlier file is then deleted. */
 async function reportPayment(request: Request, env: ApiEnv): Promise<Response> {
-  if (!(request.headers.get("Content-Type") || "").includes("application/json")) return json(415, { ok: false, error: "invalid" });
-  const raw = await readBody(request, false);
-  if (raw instanceof Response) return raw;
-  const id = typeof raw.id === "string" ? raw.id : "";
-  const tok = typeof raw.token === "string" ? raw.token : "";
+  if (!(request.headers.get("Content-Type") || "").includes("multipart/form-data")) return json(415, { ok: false, error: "invalid" });
+  const length = Number(request.headers.get("Content-Length") || 0);
+  if (length > RECEIPT.maxBytes + 64_000) return json(413, { ok: false, error: "validation", errors: { receipt: "receiptSize" } });
+  let form: FormData;
+  try { form = await request.formData(); } catch { return json(400, { ok: false, error: "invalid" }); }
+  const text = (k: string) => { const v = form.get(k); return typeof v === "string" ? v : ""; };
+  const id = text("id"), tok = text("token");
   if (!/^[0-9a-f-]{36}$/.test(id) || tok.length < 20) return json(403, { ok: false, error: "forbidden" });
-  const report = normalizePayment(raw);
-  const errors = validatePayment(report);
+
+  const report = normalizePayment({ paidOn: text("paidOn"), payerName: text("payerName") });
+  const errors: Record<string, string> = { ...validatePayment(report) };
+  const file = form.get(RECEIPT.field);
+  let bytes: ArrayBuffer | null = null;
+  let type: string | null = null;
+  const fail = (e: ReceiptError) => { errors.receipt = e; };
+  if (!file || typeof file === "string" || !file.size) fail("receiptMissing");
+  else if (file.size > RECEIPT.maxBytes) fail("receiptSize");
+  else {
+    bytes = await file.arrayBuffer();
+    type = sniffReceipt(new Uint8Array(bytes.slice(0, 16)));
+    if (!type) fail("receiptType");
+  }
   if (Object.keys(errors).length) return json(422, { ok: false, error: "validation", errors });
-  if (!env.DB) return json(503, { ok: false, error: "unavailable" });
+  if (!env.DB || !env.MEDIA || !bytes || !type) return json(503, { ok: false, error: "unavailable" });
+
+  const tokenHash = await sha256(tok);
+  let previous: string | null = null;
+  try {
+    const row = await env.DB.prepare("SELECT payment_receipt FROM membership_applications WHERE id = ? AND payment_token_hash = ? AND payment_status IN ('awaiting', 'reported')")
+      .bind(id, tokenHash).first<{ payment_receipt: string | null }>();
+    if (!row) return json(403, { ok: false, error: "forbidden" });
+    if (row.payment_receipt) previous = (JSON.parse(row.payment_receipt) as ReceiptRecord).key;
+  } catch { return json(503, { ok: false, error: "unavailable" }); }
+
+  const name = (typeof file === "object" && file && "name" in file ? String((file as File).name) : "receipt")
+    .replace(/[^\p{L}\p{N} ._()-]/gu, "_").slice(0, 120) || "receipt";
+  const now = new Date().toISOString();
+  const record: ReceiptRecord = { key: `receipts/${id}/${crypto.randomUUID()}.${RECEIPT.types[type]}`, name, type, size: bytes.byteLength, at: now };
+  try {
+    await env.MEDIA.put(record.key, bytes, { httpMetadata: { contentType: type, cacheControl: "private, no-store" }, customMetadata: { application: id } });
+  } catch { return json(503, { ok: false, error: "unavailable" }); }
   try {
     const r = (await env.DB.prepare(
-      `UPDATE membership_applications SET payment_status = 'reported', payment_reported_at = ?, payment_date = ?, payment_reference = ?, payment_payer = ?
+      `UPDATE membership_applications SET payment_status = 'reported', payment_reported_at = ?, payment_date = ?, payment_payer = ?, payment_receipt = ?
        WHERE id = ? AND payment_token_hash = ? AND payment_status IN ('awaiting', 'reported')`,
-    ).bind(new Date().toISOString(), report.paidOn, report.bankReference, report.payerName || null, id, await sha256(tok)).run()) as { meta?: { changes?: number } };
-    if (!r?.meta?.changes) return json(403, { ok: false, error: "forbidden" });
+    ).bind(now, report.paidOn, report.payerName || null, JSON.stringify(record), id, tokenHash).run()) as { meta?: { changes?: number } };
+    if (!r?.meta?.changes) { await env.MEDIA.delete(record.key).catch(() => {}); return json(403, { ok: false, error: "forbidden" }); }
   } catch {
+    await env.MEDIA.delete(record.key).catch(() => {});
     return json(503, { ok: false, error: "unavailable" });
   }
-  return json(200, { ok: true });
+  if (previous && previous !== record.key) await env.MEDIA.delete(previous).catch(() => {});
+  return json(200, { ok: true, receipt: { name: record.name, size: record.size } });
 }

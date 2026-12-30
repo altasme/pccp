@@ -163,6 +163,9 @@
       "url": "Enter a website address like company.com.",
       "date": "Enter the date of the transfer.",
       "tooLong": "This is too long. Please shorten it.",
+      "receiptMissing": "Upload your payment receipt.",
+      "receiptType": "Upload a JPG, PNG, WebP or PDF file.",
+      "receiptSize": "This file is larger than 10 MB. Upload a smaller photo or PDF.",
       "requiredChoice": "Please choose an answer.",
       "choice": "Please choose one of the answers listed.",
       "number": "Enter a number in the range shown.",
@@ -212,22 +215,30 @@
       "print": "Print or save these details",
       "emailed": "Keep this page or your reference: PCCP will also contact you at {{email}}.",
       "report": {
-        "title": "Already paid? Tell us.",
-        "lede": "Once you have made the transfer, send us its details. It helps PCCP match your payment quickly.",
-        "submit": "Send payment details",
+        "title": "Already paid? Upload your receipt.",
+        "lede": "Once you have made the transfer, upload your payment receipt as confirmation of payment. It helps PCCP match your payment quickly.",
+        "submit": "Send payment receipt",
         "sending": "Sending",
-        "done": "Thank you. Your payment details are recorded against {{ref}}.",
+        "done": "Thank you. Your payment receipt is recorded against {{ref}}. PCCP will confirm once the payment is received.",
+        "replace": "Upload a different receipt",
         "paidTitle": "Payment confirmed",
         "confirmed": "PCCP has received the membership fee for {{ref}}. Thank you."
       },
       "fields": {
         "paidOn": "Date of transfer",
-        "bankReference": "Bank transaction reference",
+        "receipt": "Payment receipt",
         "payerName": "Name on the paying account"
       },
       "hints": {
-        "bankReference": "The confirmation or transaction number from your bank.",
+        "receipt": "A photo, screenshot or PDF of your bank's transfer confirmation. JPG, PNG, WebP or PDF, up to 10 MB.",
         "payerName": "Only if it differs from the name on your application."
+      },
+      "receipt": {
+        "choose": "Upload receipt",
+        "drop": "Choose a file, or drag it here",
+        "change": "Choose another file",
+        "remove": "Remove",
+        "keep": "Keep the receipt already sent"
       },
       "later": "Not ready to pay now? Keep your reference and the account details; you can make the transfer later."
     },

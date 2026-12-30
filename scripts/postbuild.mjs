@@ -65,7 +65,7 @@ const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data: blob:", // blob: shows the chosen payment receipt before it is sent
   "font-src 'self' data:",
   "connect-src 'self' https://cloudflareinsights.com",
   // 'self' (not 'none'): the admin's form builder shows the Apply page in a frame on the same site.

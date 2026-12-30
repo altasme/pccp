@@ -356,6 +356,9 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.errors.url` | Enter a website address like company.com. | Wpisz adres strony, np. firma.com. |
 | `form.errors.date` | Enter the date of the transfer. | Podaj datę przelewu. |
 | `form.errors.tooLong` | This is too long. Please shorten it. | Ten tekst jest za długi. Skróć go. |
+| `form.errors.receiptMissing` | Upload your payment receipt. | Prześlij potwierdzenie płatności. |
+| `form.errors.receiptType` | Upload a JPG, PNG, WebP or PDF file. | Prześlij plik JPG, PNG, WebP lub PDF. |
+| `form.errors.receiptSize` | This file is larger than 10 MB. Upload a smaller photo or PDF. | Ten plik ma ponad 10 MB. Prześlij mniejsze zdjęcie lub PDF. |
 | `form.errors.requiredChoice` | Please choose an answer. | Wybierz odpowiedź. |
 | `form.errors.choice` | Please choose one of the answers listed. | Wybierz jedną z podanych odpowiedzi. |
 | `form.errors.number` | Enter a number in the range shown. | Wpisz liczbę z podanego zakresu. |
@@ -402,18 +405,24 @@ Regenerate with `node scripts/draft-pl.mjs`. Status for every row: draft.
 | `form.pay.copyLabel` | Copy {{what}} | Kopiuj: {{what}} |
 | `form.pay.print` | Print or save these details | Wydrukuj lub zapisz dane |
 | `form.pay.emailed` | Keep this page or your reference: PCCP will also contact you at {{email}}. | Zachowaj tę stronę lub numer referencyjny: PCCP skontaktuje się z Tobą także pod adresem {{email}}. |
-| `form.pay.report.title` | Already paid? Tell us. | Już zapłacono? Daj nam znać. |
-| `form.pay.report.lede` | Once you have made the transfer, send us its details. It helps PCCP match your payment quickly. | Po wykonaniu przelewu prześlij nam jego dane. Dzięki temu PCCP szybko powiąże płatność z wnioskiem. |
-| `form.pay.report.submit` | Send payment details | Wyślij dane płatności |
+| `form.pay.report.title` | Already paid? Upload your receipt. | Już zapłacono? Prześlij potwierdzenie. |
+| `form.pay.report.lede` | Once you have made the transfer, upload your payment receipt as confirmation of payment. It helps PCCP match your payment quickly. | Po wykonaniu przelewu prześlij potwierdzenie płatności. Dzięki temu PCCP szybko powiąże płatność z wnioskiem. |
+| `form.pay.report.submit` | Send payment receipt | Wyślij potwierdzenie płatności |
 | `form.pay.report.sending` | Sending | Wysyłanie |
-| `form.pay.report.done` | Thank you. Your payment details are recorded against {{ref}}. | Dziękujemy. Dane płatności zostały zapisane dla wniosku {{ref}}. |
+| `form.pay.report.done` | Thank you. Your payment receipt is recorded against {{ref}}. PCCP will confirm once the payment is received. | Dziękujemy. Potwierdzenie płatności zostało zapisane dla wniosku {{ref}}. PCCP potwierdzi otrzymanie płatności. |
+| `form.pay.report.replace` | Upload a different receipt | Prześlij inne potwierdzenie |
 | `form.pay.report.paidTitle` | Payment confirmed | Płatność potwierdzona |
 | `form.pay.report.confirmed` | PCCP has received the membership fee for {{ref}}. Thank you. | PCCP otrzymała składkę członkowską dla wniosku {{ref}}. Dziękujemy. |
 | `form.pay.fields.paidOn` | Date of transfer | Data przelewu |
-| `form.pay.fields.bankReference` | Bank transaction reference | Numer transakcji w banku |
+| `form.pay.fields.receipt` | Payment receipt | Potwierdzenie płatności |
 | `form.pay.fields.payerName` | Name on the paying account | Nazwa rachunku, z którego wysłano przelew |
-| `form.pay.hints.bankReference` | The confirmation or transaction number from your bank. | Numer potwierdzenia lub transakcji z Twojego banku. |
+| `form.pay.hints.receipt` | A photo, screenshot or PDF of your bank's transfer confirmation. JPG, PNG, WebP or PDF, up to 10 MB. | Zdjęcie, zrzut ekranu lub PDF potwierdzenia przelewu z banku. JPG, PNG, WebP lub PDF, do 10 MB. |
 | `form.pay.hints.payerName` | Only if it differs from the name on your application. | Tylko jeśli różni się od nazwy we wniosku. |
+| `form.pay.receipt.choose` | Upload receipt | Prześlij potwierdzenie |
+| `form.pay.receipt.drop` | Choose a file, or drag it here | Wybierz plik lub przeciągnij go tutaj |
+| `form.pay.receipt.change` | Choose another file | Wybierz inny plik |
+| `form.pay.receipt.remove` | Remove | Usuń |
+| `form.pay.receipt.keep` | Keep the receipt already sent | Zachowaj wysłane potwierdzenie |
 | `form.pay.later` | Not ready to pay now? Keep your reference and the account details; you can make the transfer later. | Nie możesz zapłacić teraz? Zachowaj numer referencyjny i dane konta; przelew możesz wykonać później. |
 | `form.after.0` | You transfer the membership fee with your reference. | Przelewasz składkę członkowską, podając numer referencyjny. |
 | `form.after.1` | The Board of the Chamber reviews your application in accordance with the Statutes. | Zarząd Izby rozpatruje Twój wniosek zgodnie ze Statutem. |

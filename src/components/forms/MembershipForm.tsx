@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Eye, Link2, Loader2, Mail, Printer, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Eye, FileText, Link2, Loader2, Mail, Printer, RotateCcw, Upload, X } from "lucide-react";
 import {
-  API_PATH, HONEYPOT, PAYMENT_API_PATH, PAYMENT_FIELDS, STATUS_API_PATH,
-  normalizePayment, parsePayFragment, payLink, validatePayment,
-  type PaymentErrors, type PaymentField,
+  API_PATH, HONEYPOT, PAYMENT_API_PATH, PAYMENT_FIELDS, RECEIPT, STATUS_API_PATH,
+  checkReceiptFile, normalizePayment, parsePayFragment, payLink, validatePayment,
+  type PaymentErrors, type PaymentField, type ReceiptError,
 } from "../../lib/membership-form";
 import {
   TOGGLE_PREFIX, answerText, chosenType, feeOf, fieldRequired, fieldShown, helpOf, isInput, labelOf, maxOf, normalizeAnswers,
@@ -632,8 +632,10 @@ function Payment({ result, fee, onReported, onNew }: { result: Result; fee: stri
   useEffect(() => { if (result.token) setLink(payLink(window.location.origin, locale, result.id, result.token)); }, [result.id, result.token, locale]);
   const paid = result.paymentStatus === "confirmed";
   const reported = result.paymentStatus === "reported";
-  const [vals, setVals] = useState<Record<PaymentField, string>>({ paidOn: "", bankReference: "", payerName: "" });
-  const [errs, setErrs] = useState<PaymentErrors>({});
+  const [vals, setVals] = useState<Record<PaymentField, string>>({ paidOn: "", payerName: "" });
+  const [errs, setErrs] = useState<PaymentErrors & { receipt?: ReceiptError }>({});
+  const [receipt, setReceipt] = useState<File | null>(null);
+  const [replacing, setReplacing] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("unavailable");
   const b = PAYMENT.bank;
@@ -641,14 +643,24 @@ function Payment({ result, fee, onReported, onNew }: { result: Result; fee: stri
   const report = async (e: React.FormEvent) => {
     e.preventDefault();
     const p = normalizePayment(vals);
-    const v = validatePayment(p);
-    if (Object.keys(v).length) { setErrs(v); return; }
+    const v: PaymentErrors & { receipt?: ReceiptError } = validatePayment(p);
+    const r = checkReceiptFile(receipt);
+    if (r) v.receipt = r;
+    if (Object.keys(v).length) {
+      setErrs(v);
+      requestAnimationFrame(() => document.getElementById(`p-${v.paidOn ? "paidOn" : v.receipt ? "receipt" : "payerName"}`)?.focus());
+      return;
+    }
     setErrs({});
     setState("sending");
     try {
-      const res = await fetch(PAYMENT_API_PATH, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...p, id: result.id, token: result.token }) });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: PaymentErrors };
-      if (res.ok && body.ok) { setState("done"); onReported(); track("membership_payment_report"); return; }
+      const fd = new FormData();
+      fd.set("id", result.id); fd.set("token", result.token);
+      fd.set("paidOn", p.paidOn); fd.set("payerName", p.payerName);
+      fd.set(RECEIPT.field, receipt as File);
+      const res = await fetch(PAYMENT_API_PATH, { method: "POST", body: fd });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: PaymentErrors & { receipt?: ReceiptError } };
+      if (res.ok && body.ok) { setState("done"); setReplacing(false); onReported(); track("membership_payment_report"); return; }
       if (body.errors) { setErrs(body.errors); setState("idle"); return; }
       setErr(body.error === "forbidden" ? "forbidden" : "unavailable");
       setState("error");
@@ -738,22 +750,30 @@ function Payment({ result, fee, onReported, onNew }: { result: Result; fee: stri
           <p role="status" className="mt-4 flex items-start gap-3 text-[1.0125rem] text-ink">
             <Check aria-hidden className="mt-1 h-5 w-5 flex-none text-navy" />{t("form.pay.report.confirmed", { ref: result.reference })}
           </p>
-        ) : state === "done" || (reported && state === "idle" && !vals.paidOn) ? (
-          <p role="status" className="mt-4 flex items-start gap-3 text-[1.0125rem] text-ink">
-            <Check aria-hidden className="mt-1 h-5 w-5 flex-none text-navy" />{t("form.pay.report.done", { ref: result.reference })}
-          </p>
+        ) : (state === "done" || reported) && !replacing ? (
+          <div role="status" className="mt-4">
+            <p className="flex items-start gap-3 text-[1.0125rem] text-ink">
+              <Check aria-hidden className="mt-1 h-5 w-5 flex-none text-navy" />{t("form.pay.report.done", { ref: result.reference })}
+            </p>
+            <button type="button" className="mt-4 text-[0.95rem] font-semibold text-navy underline underline-offset-4 hover:text-red"
+              onClick={() => { setReplacing(true); setState("idle"); setReceipt(null); setErrs({}); }}>{t("form.pay.report.replace")}</button>
+          </div>
         ) : (
           <form onSubmit={report} noValidate className="mt-2">
             <p className="max-w-2xl text-[1.0125rem] text-slate">{t("form.pay.report.lede")}</p>
             {state === "error" && <p role="alert" className="mt-5 bg-red/[0.07] px-5 py-4 text-red-deep">{t(`form.errors.${err}`)}</p>}
             <div className="mt-6 grid gap-x-6 gap-y-6 md:grid-cols-2">
+              <div className="md:col-span-2">
+                <ReceiptInput file={receipt} error={errs.receipt}
+                  onChange={(f) => { setReceipt(f); setErrs((x) => ({ ...x, receipt: f ? checkReceiptFile(f) ?? undefined : undefined })); }} />
+              </div>
               {(Object.keys(PAYMENT_FIELDS) as PaymentField[]).map((f) => {
                 const id = `p-${f}`;
                 const optional = f === "payerName";
                 const hint = t(`form.pay.hints.${f}`, { defaultValue: "" });
                 const desc = [hint ? `${id}-hint` : "", errs[f] ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
                 return (
-                  <div key={f} className={`min-w-0 ${f === "payerName" ? "md:col-span-2" : ""}`}>
+                  <div key={f} className="min-w-0">
                     <label htmlFor={id} className="block text-[0.95rem] font-semibold text-ink">
                       {t(`form.pay.fields.${f}`)}{optional ? <span className="ml-2 text-sm font-medium text-slate">({t("form.optional")})</span> : <Req />}
                     </label>
@@ -772,7 +792,8 @@ function Payment({ result, fee, onReported, onNew }: { result: Result; fee: stri
               <button type="submit" disabled={state === "sending"} className="btn btn-primary disabled:cursor-wait disabled:opacity-80">
                 {state === "sending" ? <><Loader2 aria-hidden className="h-4 w-4 animate-spin" />{t("form.pay.report.sending")}</> : t("form.pay.report.submit")}
               </button>
-              {!link && <p className="max-w-md text-sm text-slate">{t("form.pay.later")}</p>}
+              {replacing && <button type="button" className="text-[0.95rem] font-semibold text-slate underline underline-offset-4 hover:text-navy" onClick={() => { setReplacing(false); setReceipt(null); setErrs({}); }}>{t("form.pay.receipt.keep")}</button>}
+              {!link && !replacing && <p className="max-w-md text-sm text-slate">{t("form.pay.later")}</p>}
             </div>
           </form>
         )}
@@ -837,6 +858,54 @@ function NoJsMessages({ fee }: { fee: string }) {
       </div>
       <div id="application-error" tabIndex={-1} className="mb-8 hidden bg-red/[0.07] px-5 py-4 text-red-deep target:block">{t("form.errors.unavailable")}</div>
     </>
+  );
+}
+
+/** The payment receipt picker: a large drop area with a real file input, then the chosen file with a preview. */
+function ReceiptInput({ file, error, onChange }: { file: File | null; error?: ReceiptError; onChange: (f: File | null) => void }) {
+  const { t } = useTranslation("membership");
+  const input = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
+  useEffect(() => {
+    if (!file || !file.type.startsWith("image/")) { setPreview(null); return; }
+    const u = URL.createObjectURL(file); setPreview(u);
+    return () => URL.revokeObjectURL(u);
+  }, [file]);
+  const size = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+  const desc = ["p-receipt-hint", error ? "p-receipt-err" : ""].filter(Boolean).join(" ");
+  return (
+    <div>
+      <p id="p-receipt-label" className="block text-[0.95rem] font-semibold text-ink">{t("form.pay.fields.receipt")}<Req /></p>
+      <p id="p-receipt-hint" className="mt-1 text-sm text-slate">{t("form.pay.hints.receipt")}</p>
+      <input ref={input} id="p-receipt" name={RECEIPT.field} type="file" accept={RECEIPT.accept} className="peer sr-only"
+        aria-labelledby="p-receipt-label" aria-describedby={desc} aria-invalid={error ? true : undefined}
+        onChange={(e) => { onChange(e.target.files?.[0] ?? null); e.target.value = ""; }} />
+      {file ? (
+        <div className={`mt-3 flex items-center gap-4 border bg-white p-3 pr-4 ${error ? "border-red" : "border-line"}`}>
+          {preview
+            ? <img src={preview} alt="" className="h-16 w-16 flex-none border border-line bg-warm object-cover object-top" />
+            : <span className="grid h-16 w-16 flex-none place-items-center bg-warm text-navy"><FileText aria-hidden className="h-7 w-7" /></span>}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-semibold text-ink">{file.name}</span>
+            <span className="block text-sm text-slate">{size(file.size)}</span>
+          </span>
+          <button type="button" onClick={() => input.current?.click()} className="hidden text-sm font-semibold text-navy underline underline-offset-4 hover:text-red sm:inline">{t("form.pay.receipt.change")}</button>
+          <button type="button" onClick={() => onChange(null)} aria-label={`${t("form.pay.receipt.remove")}: ${file.name}`}
+            className="grid h-10 w-10 flex-none place-items-center text-slate hover:bg-warm hover:text-red-deep"><X aria-hidden className="h-5 w-5" /></button>
+        </div>
+      ) : (
+        <label htmlFor="p-receipt"
+          onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+          onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) onChange(f); }}
+          className={`mt-3 flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-8 text-center transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy ${over ? "border-navy bg-navy/[0.04]" : error ? "border-red bg-red/[0.03]" : "border-line bg-warm/40 hover:border-navy/50"}`}>
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-navy text-white"><Upload aria-hidden className="h-5 w-5" /></span>
+          <span className="font-semibold text-navy">{t("form.pay.receipt.choose")}</span>
+          <span className="text-sm text-slate">{t("form.pay.receipt.drop")}</span>
+        </label>
+      )}
+      {error && <ErrorMsg id="p-receipt-err">{t(`form.errors.${error}`)}</ErrorMsg>}
+    </div>
   );
 }
 

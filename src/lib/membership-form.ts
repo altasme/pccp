@@ -17,12 +17,38 @@ function checkText(v: string, rule: Rule, optional: boolean): ErrorCode | undefi
   return undefined;
 }
 
-/** The applicant's own report of a bank transfer, sent from the payment screen after submission. */
+/** The applicant's own report of a bank transfer, sent from the payment screen after submission, with a receipt. */
 export const PAYMENT_FIELDS = {
   paidOn: { max: 10, kind: "date" },
-  bankReference: { max: 100 },
   payerName: { max: 200, optional: true },
 } as const satisfies Record<string, Rule>;
+
+/** The payment receipt: a photo, screenshot or PDF of the transfer confirmation, checked by its first bytes. */
+export const RECEIPT = {
+  field: "receipt",
+  maxBytes: 10 * 1024 * 1024,
+  accept: "image/jpeg,image/png,image/webp,application/pdf",
+  types: { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/pdf": "pdf" } as Record<string, string>,
+} as const;
+export type ReceiptError = "receiptMissing" | "receiptType" | "receiptSize";
+
+/** The real type of a receipt from its first bytes, or null when it is not one of the accepted kinds. */
+export function sniffReceipt(head: Uint8Array): keyof typeof RECEIPT.types | null {
+  const at = (sig: number[], off = 0) => sig.every((b, i) => head[off + i] === b);
+  if (at([0xff, 0xd8, 0xff])) return "image/jpeg";
+  if (at([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "image/png";
+  if (at([0x52, 0x49, 0x46, 0x46]) && at([0x57, 0x45, 0x42, 0x50], 8)) return "image/webp";
+  if (at([0x25, 0x50, 0x44, 0x46, 0x2d])) return "application/pdf"; // %PDF-
+  return null;
+}
+
+/** Checks a chosen receipt in the browser before it is sent: presence, size and the file's declared type. */
+export function checkReceiptFile(file: { size: number; type: string } | null | undefined): ReceiptError | null {
+  if (!file || !file.size) return "receiptMissing";
+  if (file.size > RECEIPT.maxBytes) return "receiptSize";
+  if (file.type && !(file.type in RECEIPT.types)) return "receiptType";
+  return null;
+}
 export type PaymentField = keyof typeof PAYMENT_FIELDS;
 export type PaymentReport = Record<PaymentField, string>;
 export type PaymentErrors = Partial<Record<PaymentField, ErrorCode>>;

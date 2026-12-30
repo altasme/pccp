@@ -5,6 +5,7 @@
 //   GET    content | content/history          POST content (save and publish) | content/restore
 //   GET    applications[?status&payment&type&q] | applications/:id | applications/export.csv
 //   PATCH  applications/:id                   DELETE applications/:id
+//   GET    applications/:id/receipt[?download=1]   (the applicant's payment receipt, admins only)
 //   GET    news                               POST news | PUT news/:slug | POST news/:slug/visibility | DELETE news/:slug
 //   GET    media                              POST media | DELETE media/:id
 //   GET    form | form/history                POST form/draft | DELETE form/draft | POST form/publish | form/restore
@@ -88,7 +89,9 @@ export async function handleAdmin(request: Request, env: SiteEnv): Promise<Respo
     const app = route.match(/^applications\/([0-9a-f-]{36})$/);
     if (app && method === "GET") return getApplication(db, app[1]);
     if (app && method === "PATCH") return updateApplication(db, s, app[1], request);
-    if (app && method === "DELETE") return deleteApplication(db, s, app[1], request);
+    if (app && method === "DELETE") return deleteApplication(db, env, s, app[1], request);
+    const rc = route.match(/^applications\/([0-9a-f-]{36})\/receipt$/);
+    if (rc && method === "GET") return applicationReceipt(db, env, rc[1], url);
     if (route === "news" && method === "GET") return listNews(db);
     if (route === "news" && method === "POST") return createNews(db, s, request);
     const n = route.match(/^news\/([a-z0-9-]{1,120})(\/visibility)?$/);
@@ -252,13 +255,15 @@ async function listApplications(db: D1, url: URL) {
 }
 
 async function getApplication(db: D1, id: string) {
-  const row = await db.prepare(`SELECT ${LIST_COLS}, data, form_version, form_revision, form_snapshot, payment_reference, payment_payer, notes, reviewed_by, status_changed_at, user_agent FROM membership_applications WHERE id = ?`)
-    .bind(id).first<Record<string, unknown> & { data: string; form_snapshot: string | null; membership_type: string }>();
+  const row = await db.prepare(`SELECT ${LIST_COLS}, data, form_version, form_revision, form_snapshot, payment_reference, payment_payer, payment_receipt, notes, reviewed_by, status_changed_at, user_agent FROM membership_applications WHERE id = ?`)
+    .bind(id).first<Record<string, unknown> & { data: string; form_snapshot: string | null; membership_type: string; payment_receipt: string | null }>();
   if (!row) return json(404, { error: "notFound" });
   // Applications sent before the form builder answered the built-in form.
   const snap = row.form_snapshot ? (JSON.parse(row.form_snapshot) as Snapshot) : snapshot(BUILT_IN_FORM, 0, row.membership_type);
   const history = await db.prepare("SELECT at, username, action, detail FROM admin_audit WHERE target = ? ORDER BY id DESC LIMIT 30").bind(row.reference).all();
-  return json(200, { item: { ...row, form_snapshot: undefined, snapshot: snap, data: JSON.parse(row.data) }, history: history.results });
+  const rec = row.payment_receipt ? (JSON.parse(row.payment_receipt) as { name: string; type: string; size: number; at: string }) : null;
+  const receipt = rec ? { name: rec.name, type: rec.type, size: rec.size, at: rec.at } : null;
+  return json(200, { item: { ...row, form_snapshot: undefined, payment_receipt: undefined, receipt, snapshot: snap, data: JSON.parse(row.data) }, history: history.results });
 }
 
 async function updateApplication(db: D1, s: Session, id: string, request: Request) {
@@ -289,12 +294,36 @@ async function updateApplication(db: D1, s: Session, id: string, request: Reques
   return getApplication(db, id);
 }
 
-async function deleteApplication(db: D1, s: Session, id: string, request: Request) {
+/** Streams an applicant's payment receipt to a signed-in admin. Only the four checked file types are ever stored,
+ *  and they are served with nosniff and a locked-down policy, so a receipt can only be viewed, never run. */
+async function applicationReceipt(db: D1, env: SiteEnv, id: string, url: URL) {
+  const row = await db.prepare("SELECT reference, payment_receipt FROM membership_applications WHERE id = ?").bind(id).first<{ reference: string; payment_receipt: string | null }>();
+  if (!row?.payment_receipt || !env.MEDIA) return json(404, { error: "notFound" });
+  const rec = JSON.parse(row.payment_receipt) as { key: string; name: string; type: string };
+  if (!rec.key.startsWith(`receipts/${id}/`)) return json(404, { error: "notFound" });
+  const obj = await env.MEDIA.get(rec.key);
+  if (!obj) return json(404, { error: "notFound" });
+  const ext = rec.key.split(".").pop();
+  const file = `${row.reference}-receipt.${ext}`;
+  return new Response(obj.body, {
+    headers: {
+      "Content-Type": rec.type,
+      "Content-Disposition": `${url.searchParams.get("download") ? "attachment" : "inline"}; filename="${file}"`,
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; object-src 'self'",
+    },
+  });
+}
+
+async function deleteApplication(db: D1, env: SiteEnv, s: Session, id: string, request: Request) {
   const b = await body<{ confirmReference?: string }>(request);
-  const cur = await db.prepare("SELECT reference FROM membership_applications WHERE id = ?").bind(id).first<{ reference: string }>();
+  const cur = await db.prepare("SELECT reference, payment_receipt FROM membership_applications WHERE id = ?").bind(id).first<{ reference: string; payment_receipt: string | null }>();
   if (!cur) return json(404, { error: "notFound" });
   if (b?.confirmReference !== cur.reference) return json(422, { error: "confirm" });
   await db.prepare("DELETE FROM membership_applications WHERE id = ?").bind(id).run();
+  // The receipt goes with the application.
+  if (cur.payment_receipt && env.MEDIA) await env.MEDIA.delete((JSON.parse(cur.payment_receipt) as { key: string }).key).catch(() => {});
   await audit(db, s, "application.delete", cur.reference, "Deleted with all its data");
   return json(200, { ok: true });
 }
@@ -305,7 +334,7 @@ const csvCell = (v: unknown) => {
   return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
 };
 async function exportApplications(db: D1, s: Session) {
-  const r = await db.prepare(`SELECT ${LIST_COLS}, data, form_snapshot, payment_reference, payment_payer, notes FROM membership_applications ORDER BY created_at DESC`)
+  const r = await db.prepare(`SELECT ${LIST_COLS}, data, form_snapshot, payment_reference, payment_payer, payment_receipt, notes FROM membership_applications ORDER BY created_at DESC`)
     .all<Record<string, unknown> & { data: string; form_snapshot: string | null; membership_type: string }>();
   // One column per question ever asked: the live form's order first, then questions that only older forms had.
   const cols: { id: string; label: string }[] = [];
@@ -318,7 +347,7 @@ async function exportApplications(db: D1, s: Session) {
     add(snap);
     return { row, snap, d: JSON.parse(row.data) as Record<string, unknown> };
   });
-  const head = ["reference", "created_at", "status", "membership_type", "fee_php", "payment_status", "payment_date", "payment_reference", "payment_payer", "payment_confirmed_at", "locale", ...cols.map((c) => c.label), "notes"];
+  const head = ["reference", "created_at", "status", "membership_type", "fee_php", "payment_status", "payment_date", "payment_receipt", "payment_reference", "payment_payer", "payment_confirmed_at", "locale", ...cols.map((c) => c.label), "notes"];
   const lines = [head.map(csvCell).join(",")];
   const show = (snap: Snapshot, id: string, v: unknown) => {
     const f = snap.sections.flatMap((x) => x.fields).find((x) => x.id === id);
@@ -329,7 +358,7 @@ async function exportApplications(db: D1, s: Session) {
     return f?.options ? name(String(v)) : v;
   };
   for (const { row, snap, d } of rows) {
-    lines.push([row.reference, row.created_at, row.status, row.membership_type_label || row.membership_type, Number(row.fee_centavos) / 100, row.payment_status, row.payment_date, row.payment_reference, row.payment_payer, row.payment_confirmed_at, row.locale,
+    lines.push([row.reference, row.created_at, row.status, row.membership_type_label || row.membership_type, Number(row.fee_centavos) / 100, row.payment_status, row.payment_date, row.payment_receipt ? "Uploaded (view in admin)" : "", row.payment_reference, row.payment_payer, row.payment_confirmed_at, row.locale,
       ...cols.map((c) => show(snap, c.id, d[c.id])), row.notes].map(csvCell).join(","));
   }
   await audit(db, s, "applications.export", "", `${r.results.length} rows`);

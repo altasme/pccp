@@ -9,7 +9,7 @@ type Row = {
   id: string; reference: string; created_at: string; status: string; locale: string; membership_type: string; membership_type_label: string | null; full_name: string; email: string; organization: string;
   fee_centavos: number; payment_status: string; payment_reported_at: string | null; payment_date: string | null; payment_confirmed_at: string | null; reviewed_at: string | null;
 };
-type Detail = Row & { data: Record<string, unknown>; snapshot: Snapshot; form_version: number; form_revision: number; payment_reference: string | null; payment_payer: string | null; notes: string | null; reviewed_by: string | null; status_changed_at: string | null; user_agent: string | null };
+type Detail = Row & { data: Record<string, unknown>; snapshot: Snapshot; form_version: number; form_revision: number; payment_reference: string | null; payment_payer: string | null; receipt: { name: string; type: string; size: number; at: string } | null; notes: string | null; reviewed_by: string | null; status_changed_at: string | null; user_agent: string | null };
 
 export const STATUS: Record<string, { label: string; tone: "info" | "warn" | "ok" | "bad" | "neutral" }> = {
   new: { label: "New", tone: "info" }, in_review: { label: "In review", tone: "warn" }, approved: { label: "Approved", tone: "ok" },
@@ -151,6 +151,28 @@ export function Applications() {
 }
 
 
+/** The payment receipt the applicant uploaded: a preview for photos, and links to open or download it. */
+function Receipt({ id, reference, receipt }: { id: string; reference: string; receipt: NonNullable<Detail["receipt"]> }) {
+  const src = `/api/admin/applications/${id}/receipt`;
+  const image = receipt.type.startsWith("image/");
+  const size = receipt.size >= 1024 * 1024 ? `${(receipt.size / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(receipt.size / 1024))} KB`;
+  return (
+    <div className="mt-4 border-t border-line-soft pt-4">
+      <p className="mb-2 text-sm font-semibold text-ink">Payment receipt</p>
+      <a href={src} target="_blank" rel="noopener" className="group block overflow-hidden rounded-lg border border-line-soft no-underline hover:border-navy/40">
+        {image
+          ? <img src={src} alt={`Payment receipt for ${reference}`} className="max-h-72 w-full bg-warm object-contain" />
+          : <span className="flex items-center gap-3 bg-warm px-4 py-5 text-navy"><FileText size={22} /><span className="font-semibold">PDF receipt</span></span>}
+      </a>
+      <p className="mt-2 truncate text-xs text-slate" title={receipt.name}>{receipt.name} · {size} · uploaded {fmtDate(receipt.at, true)}</p>
+      <div className="mt-2.5 flex flex-wrap gap-2">
+        <a href={src} target="_blank" rel="noopener" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[0.8125rem] font-semibold text-navy no-underline hover:bg-warm"><ExternalLink size={14} />Open</a>
+        <a href={`${src}?download=1`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[0.8125rem] font-semibold text-navy no-underline hover:bg-warm"><Download size={14} />Download</a>
+      </div>
+    </div>
+  );
+}
+
 export function ApplicationDetail() {
   const { id = "" } = useParams();
   const [d, setD] = useState<{ item: Detail; history: { at: string; username: string; action: string; detail: string }[] } | null>(null);
@@ -198,8 +220,8 @@ export function ApplicationDetail() {
     if (!text || f.type === "consent") return null;
     if (f.type === "textarea") return (
       <div key={f.id} className="py-4">
-        <p className="text-sm font-semibold text-navy">{f.label}</p>
-        <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink">{text}</p>
+        <dt className="text-sm font-semibold text-navy">{f.label}</dt>
+        <dd className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink">{text}</dd>
       </div>
     );
     const link = f.type === "email" ? `mailto:${text}` : f.type === "phone" ? `tel:${text.replace(/[^\d+]/g, "")}` : f.type === "url" ? (/^https?:/i.test(text) ? text : `https://${text}`) : null;
@@ -277,13 +299,14 @@ export function ApplicationDetail() {
               {a.payment_reported_at && <>
                 <div className="flex justify-between gap-3"><dt className="text-slate">Reported</dt><dd>{fmtDate(a.payment_reported_at, true)}</dd></div>
                 <div className="flex justify-between gap-3"><dt className="text-slate">Transfer date</dt><dd>{fmtDate(a.payment_date)}</dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-slate">Bank reference</dt><dd className="font-mono text-xs">{a.payment_reference}</dd></div>
+                {a.payment_reference && <div className="flex justify-between gap-3"><dt className="text-slate">Bank reference</dt><dd className="font-mono text-xs">{a.payment_reference}</dd></div>}
                 {a.payment_payer && <div className="flex justify-between gap-3"><dt className="text-slate">Paid by</dt><dd>{a.payment_payer}</dd></div>}
               </>}
               {a.payment_confirmed_at && <div className="flex justify-between gap-3"><dt className="text-slate">Confirmed</dt><dd>{fmtDate(a.payment_confirmed_at, true)}</dd></div>}
             </dl>
+            {a.receipt && <Receipt id={a.id} reference={a.reference} receipt={a.receipt} />}
             {!a.payment_reported_at && a.payment_status === "awaiting" && <p className="mt-3 text-xs text-mute">The applicant has not reported a transfer yet. If PCCP received the fee, set it to Paid.</p>}
-            {a.payment_status === "reported" && <p className="mt-3 text-xs text-warn">Check the transfer in PCCP's BDO account, then set the fee to Paid.</p>}
+            {a.payment_status === "reported" && <p className="mt-3 text-xs text-warn">Check the receipt against PCCP's BDO account, then set the fee to Paid.</p>}
           </section>
 
           {d.history.length > 0 && (

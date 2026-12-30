@@ -238,7 +238,8 @@ describe("password rules", () => {
 
 describe("pay later", () => {
   it("saves the application at submit and reopens it from the personal payment link", async () => {
-    const { db } = d1();
+    const { db, raw: payRaw } = d1();
+    await seed(payRaw, "Temporary#Pass1");
     const apply = await handleApi(new Request(`${ORIGIN}/api/membership-applications`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -263,10 +264,51 @@ describe("pay later", () => {
     expect(await ok.json()).toMatchObject({ ok: true, reference, paymentStatus: "awaiting", feeCentavos: 3_000_000 });
     expect((await status("z".repeat(32))).status).toBe(403);
 
-    const report = await handleApi(new Request(`${ORIGIN}/api/membership-applications/payment`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, token, paidOn: "2026-12-21", bankReference: "BDO-1" }),
-    }), { DB: db });
-    expect(report.status).toBe(200);
+    // In-memory media bucket: receipts are stored privately under receipts/.
+    const store = new Map<string, { bytes: ArrayBuffer; type: string }>();
+    const MEDIA = {
+      put: async (k: string, v: ArrayBuffer, o?: { httpMetadata?: { contentType?: string } }) => { store.set(k, { bytes: v, type: o?.httpMetadata?.contentType ?? "" }); },
+      get: async (k: string) => { const o = store.get(k); return o ? { body: new Blob([o.bytes]).stream(), httpEtag: "e", size: o.bytes.byteLength } : null; },
+      delete: async (k: string | string[]) => { for (const x of [k].flat()) store.delete(x); },
+    };
+    const pay = (bytes: Uint8Array<ArrayBuffer>, name: string) => {
+      const fd = new FormData();
+      fd.set("id", id); fd.set("token", token); fd.set("paidOn", "2026-12-21");
+      fd.set("receipt", new Blob([bytes]), name);
+      return handleApi(new Request(`${ORIGIN}/api/membership-applications/payment`, { method: "POST", body: fd }), { DB: db, MEDIA });
+    };
+    const PDF = new TextEncoder().encode("%PDF-1.4 receipt");
+    const JPG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 9, 9, 9]);
+    expect((await pay(PDF, "bdo-transfer.pdf")).status).toBe(200);
     expect(await (await status(token)).json()).toMatchObject({ paymentStatus: "reported" });
+    const first = [...store.keys()];
+    expect(first).toHaveLength(1);
+    // A second upload replaces the first; the earlier file is deleted.
+    expect((await pay(JPG, "photo.jpg")).status).toBe(200);
+    expect(store.size).toBe(1);
+    expect(store.has(first[0])).toBe(false);
+
+    // The admin sees and opens the receipt; nobody signed out can.
+    env = { DB: db, MEDIA } as unknown as typeof env;
+    const anon = await handleAdmin(new Request(`${ORIGIN}/api/admin/applications/${id}/receipt`), env);
+    expect(anon.status).toBe(401);
+    cookie = "";
+    expect((await call("POST", "login", { username: "admin", password: "Temporary#Pass1" })).status).toBe(200);
+    expect((await call("POST", "password", { current: "Temporary#Pass1", next: "Kraków-Manila 2026" })).status).toBe(200);
+    const detail = await call("GET", `applications/${id}`);
+    expect(detail.body.item.receipt).toMatchObject({ name: "photo.jpg", type: "image/jpeg", size: JPG.length });
+    expect(detail.body.item).not.toHaveProperty("payment_receipt");
+    const view = await handleAdmin(new Request(`${ORIGIN}/api/admin/applications/${id}/receipt?download=1`, { headers: { Cookie: cookie } }), env);
+    expect(view.status).toBe(200);
+    expect(view.headers.get("Content-Type")).toBe("image/jpeg");
+    expect(view.headers.get("Content-Disposition")).toBe(`attachment; filename="${reference}-receipt.jpg"`);
+    expect(view.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(new Uint8Array(await view.arrayBuffer())).toEqual(JPG);
+    const csv = await call("GET", "applications/export.csv");
+    expect(csv.body).toContain("Uploaded (view in admin)");
+
+    // Deleting the application deletes its receipt.
+    expect((await call("DELETE", `applications/${id}`, { confirmReference: reference })).status).toBe(200);
+    expect(store.size).toBe(0);
   });
 });

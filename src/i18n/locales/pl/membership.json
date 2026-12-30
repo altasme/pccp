@@ -163,6 +163,9 @@
       "url": "Wpisz adres strony, np. firma.com.",
       "date": "Podaj datę przelewu.",
       "tooLong": "Ten tekst jest za długi. Skróć go.",
+      "receiptMissing": "Prześlij potwierdzenie płatności.",
+      "receiptType": "Prześlij plik JPG, PNG, WebP lub PDF.",
+      "receiptSize": "Ten plik ma ponad 10 MB. Prześlij mniejsze zdjęcie lub PDF.",
       "requiredChoice": "Wybierz odpowiedź.",
       "choice": "Wybierz jedną z podanych odpowiedzi.",
       "number": "Wpisz liczbę z podanego zakresu.",
@@ -212,22 +215,30 @@
       "print": "Wydrukuj lub zapisz dane",
       "emailed": "Zachowaj tę stronę lub numer referencyjny: PCCP skontaktuje się z Tobą także pod adresem {{email}}.",
       "report": {
-        "title": "Już zapłacono? Daj nam znać.",
-        "lede": "Po wykonaniu przelewu prześlij nam jego dane. Dzięki temu PCCP szybko powiąże płatność z wnioskiem.",
-        "submit": "Wyślij dane płatności",
+        "title": "Już zapłacono? Prześlij potwierdzenie.",
+        "lede": "Po wykonaniu przelewu prześlij potwierdzenie płatności. Dzięki temu PCCP szybko powiąże płatność z wnioskiem.",
+        "submit": "Wyślij potwierdzenie płatności",
         "sending": "Wysyłanie",
-        "done": "Dziękujemy. Dane płatności zostały zapisane dla wniosku {{ref}}.",
+        "done": "Dziękujemy. Potwierdzenie płatności zostało zapisane dla wniosku {{ref}}. PCCP potwierdzi otrzymanie płatności.",
+        "replace": "Prześlij inne potwierdzenie",
         "paidTitle": "Płatność potwierdzona",
         "confirmed": "PCCP otrzymała składkę członkowską dla wniosku {{ref}}. Dziękujemy."
       },
       "fields": {
         "paidOn": "Data przelewu",
-        "bankReference": "Numer transakcji w banku",
+        "receipt": "Potwierdzenie płatności",
         "payerName": "Nazwa rachunku, z którego wysłano przelew"
       },
       "hints": {
-        "bankReference": "Numer potwierdzenia lub transakcji z Twojego banku.",
+        "receipt": "Zdjęcie, zrzut ekranu lub PDF potwierdzenia przelewu z banku. JPG, PNG, WebP lub PDF, do 10 MB.",
         "payerName": "Tylko jeśli różni się od nazwy we wniosku."
+      },
+      "receipt": {
+        "choose": "Prześlij potwierdzenie",
+        "drop": "Wybierz plik lub przeciągnij go tutaj",
+        "change": "Wybierz inny plik",
+        "remove": "Usuń",
+        "keep": "Zachowaj wysłane potwierdzenie"
       },
       "later": "Nie możesz zapłacić teraz? Zachowaj numer referencyjny i dane konta; przelew możesz wykonać później."
     },

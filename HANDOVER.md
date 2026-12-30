@@ -56,7 +56,7 @@ ADMIN_USERNAME=admin ADMIN_TEMP_PASSWORD='...' CLOUDFLARE_ACCOUNT_ID=... npm run
 | Switch | Phase 1 spec | Now | Status |
 |---|---|---|---|
 | Content source | static files | static files until the first admin publish, then published content from D1, rendered at the edge | Done |
-| Forms | email links | membership application stored in D1, payment report through a private link | Done (scope change) |
+| Forms | email links | membership application stored in D1, payment report with an uploaded receipt (stored privately in R2) through a private link | Done (scope change) |
 | Admin | absent | `/admin`, one role | Done (scope change) |
 | Application form | fixed questions | edited in the admin form builder; each application stores the questions it answered | Done (scope change) |
 | Site URL | preview | preview; set `VITE_SITE_URL=https://pccp.ph` at the cutover | Open |
